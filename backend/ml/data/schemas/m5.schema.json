@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "M5 bullet",
+ "type": "object",
+ "properties": {
+  "text": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source": {
+   "enum": [
+    "synthetic",
+    "hand",
+    "opted_in"
+   ]
+  },
+  "split": {
+   "enum": [
+    "train",
+    "dev",
+    "test"
+   ]
+  },
+  "label": {
+   "enum": [
+    "weak",
+    "ok",
+    "strong"
+   ]
+  },
+  "has_result": {
+   "enum": [
+    0,
+    1
+   ]
+  },
+  "has_metric": {
+   "enum": [
+    0,
+    1
+   ]
+  },
+  "starts_with_verb": {
+   "enum": [
+    0,
+    1
+   ]
+  },
+  "vague": {
+   "enum": [
+    0,
+    1
+   ]
+  }
+ },
+ "required": [
+  "text",
+  "source",
+  "split",
+  "label"
+ ]
+}

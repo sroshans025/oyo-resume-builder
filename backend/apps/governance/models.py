@@ -27,6 +27,7 @@ class ShareGrant(TimeStampedModel):
     recipient_email = models.EmailField(blank=True, help_text="If set, only this signed-in user can open the link.")
     scope = models.CharField(max_length=10, choices=Scope.choices, default=Scope.VIEW)
     include_contact = models.BooleanField(default=False)
+    allow_download = models.BooleanField(default=False, help_text="Let viewers download the resume as a PDF.")
     expires_at = models.DateTimeField()
     revoked_at = models.DateTimeField(null=True, blank=True)
     last_accessed_at = models.DateTimeField(null=True, blank=True)

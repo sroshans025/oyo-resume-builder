@@ -1,8 +1,8 @@
-"""End-to-end smoke test for the main Infyro user journeys.
+"""End-to-end smoke test for the main AI Resume Builder user journeys.
 
-Runs against a live dev stack (Django on :8000, Vite on :5173) in a real browser.
+Runs against a live dev stack (`npm run dev`) in a real browser.
 
-    pip install playwright            # in any venv; uses your installed Chrome
+    pip install playwright            # in any venv; uses your installed Chrome (or Edge)
     python e2e/smoke_test.py --base http://localhost:5173 --out ./e2e-screens
 
 Creates a fresh, uniquely-named test account each run. It fails (non-zero exit)
@@ -45,7 +45,7 @@ def main():
     ap.add_argument("--base", default="http://localhost:5173")
     ap.add_argument("--out", default="e2e-screens")
     ap.add_argument("--headed", action="store_true")
-    ap.add_argument("--channel", default="chrome")
+    ap.add_argument("--channel", default="", help="chrome or msedge (default: whichever is installed)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -53,7 +53,17 @@ def main():
     email = f"e2e-{int(time.time())}@example.com"
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel=args.channel, headless=not args.headed)
+        browser = None
+        for channel in [args.channel] if args.channel else ["chrome", "msedge"]:
+            try:
+                browser = p.chromium.launch(channel=channel, headless=not args.headed)
+                break
+            except Exception as exc:
+                if args.channel:
+                    raise
+                print(f"  ({channel} not available: {str(exc).splitlines()[0][:80]})")
+        if browser is None:
+            sys.exit("No supported browser found. Install Chrome or Edge, or run: playwright install chromium")
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
         page = ctx.new_page()
         STATE["page"], STATE["out"] = page, out
@@ -70,7 +80,7 @@ def main():
 
         step("Landing page")
         page.goto(args.base + "/")
-        expect(page.get_by_role("heading", name=re.compile("Build a stronger resume"))).to_be_visible()
+        expect(page.get_by_role("heading", name=re.compile("A resume that reads well"))).to_be_visible()
         shot("01-home", full=True)
         for path in ["/features", "/pricing", "/about", "/templates", "/privacy", "/does-not-exist"]:
             page.goto(args.base + path)
@@ -132,8 +142,12 @@ def main():
         expect(page.get_by_role("status").filter(has_text="Saved")).to_be_visible(timeout=10000)
 
         step("Template switch + export PDF")
-        page.get_by_role("button", name=re.compile("Clarity|Launch|Template")).click()
-        page.get_by_role("menuitem", name=re.compile("Meridian")).click()
+        page.get_by_role("tab", name="Design").click()
+        page.get_by_role("button", name=re.compile("Meridian template")).click()
+        expect(page.get_by_role("button", name=re.compile("Meridian template"))).to_have_attribute("aria-pressed", "true")
+        page.get_by_role("tab", name="Review").click()
+        expect(page.get_by_text("ATS compatibility", exact=True)).to_be_visible(timeout=10000)
+        shot("04b-review-panel")
         page.get_by_role("button", name="Export").click()
         with page.expect_download() as dl:
             page.get_by_role("menuitem", name=re.compile("PDF")).click()
@@ -143,7 +157,7 @@ def main():
 
         step("Health check")
         page.get_by_role("button", name="More actions").click()
-        page.get_by_role("menuitem", name="Run health check").click()
+        page.get_by_role("menuitem", name="Save a full health report").click()
         page.wait_for_url(re.compile(r"/app/reports/\d+"))
         expect(page.get_by_text("Resume quality estimate", exact=True)).to_be_visible()
         shot("05-health-report", full=True)
@@ -202,7 +216,7 @@ def main():
 
         step("Dashboard, vault, settings, dark mode")
         page.goto(args.base + "/app")
-        expect(page.get_by_role("heading", name="Your resumes")).to_be_visible(timeout=10000)
+        expect(page.get_by_role("heading", name="Recent resumes")).to_be_visible(timeout=10000)
         shot("11-dashboard", full=True)
         page.goto(args.base + "/app/vault")
         expect(page.get_by_text(re.compile("Resume PDF")).first).to_be_visible()

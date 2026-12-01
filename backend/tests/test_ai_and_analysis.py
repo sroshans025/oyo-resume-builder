@@ -1,11 +1,13 @@
+from pathlib import Path
 from unittest import mock
 
 import pytest
 
 from apps.intelligence import health, jobmatch, lexicon
+from apps.intelligence.ai import provider as P
 from apps.intelligence.ai import schemas as S
 from apps.intelligence.ai.guardrails import PLACEHOLDER, enforce_facts, fence, injection_suspected
-from apps.intelligence.ai.provider import AIError, AnthropicProvider
+from apps.intelligence.ai.provider import AIError, AIProvider
 from apps.intelligence.models import AIRequestLog
 
 pytestmark = pytest.mark.django_db
@@ -77,46 +79,57 @@ def test_ai_endpoint_cannot_read_other_users_resume(other_client, resume):
     assert other_client.post("/api/ai/summary/", {"resume_id": resume}, format="json").status_code == 404
 
 
-def test_external_provider_requires_consent_then_falls_back_on_errors(client, user, settings):
-    settings.AI_PROVIDER = "anthropic"
-    settings.ANTHROPIC_API_KEY = "test-key"
-    from apps.intelligence.ai import provider as P
+class StandInProvider(AIProvider):
+    """Stands in for a future in-house generative provider registered in REGISTRY."""
 
+    name = "inhouse-test"
+    label = "In-house test provider"
+
+    def available(self):
+        return True
+
+
+def test_offline_is_the_only_shipped_provider_and_no_third_party_sdk_loads(client, settings):
+    import sys
+
+    settings.AI_PROVIDER = "anthropic"  # an old configuration value must fall back, not fail
+    P._PROVIDERS.clear()
+    assert P.REGISTRY == {"offline": P.OfflineProvider}
+    status = client.get("/api/ai/status/").json()
+    assert status["mode"] == "offline" and status["external"] is False
+    r = client.post("/api/ai/bullet/", {"text": "Worked on onboarding emails"}, format="json").json()
+    assert r["mode"] == "offline" and r["notice"] is None
+    assert "anthropic" not in sys.modules
+    reqs = Path(__file__).resolve().parents[1] / "requirements.txt"
+    assert "anthropic" not in reqs.read_text().lower()
+    P._PROVIDERS.clear()
+
+
+def test_external_provider_requires_consent_and_is_fact_checked(client, user, settings, monkeypatch):
+    monkeypatch.setitem(P.REGISTRY, "inhouse-test", StandInProvider)
+    settings.AI_PROVIDER = "inhouse-test"
     P._PROVIDERS.clear()
     r = client.post("/api/ai/bullet/", {"text": "Worked on onboarding emails"}, format="json").json()
     assert r["mode"] == "offline" and r["notice"]["code"] == "consent_required"
 
     user.profile.ai_consent = True
     user.profile.save()
-    with mock.patch.object(
-        AnthropicProvider, "generate", side_effect=AIError("timeout", "The AI provider took too long to respond.")
-    ):
+    with mock.patch.object(StandInProvider, "generate", side_effect=AIError("timeout", "The provider took too long.")):
         r = client.post("/api/ai/bullet/", {"text": "Worked on onboarding emails"}, format="json").json()
     assert r["mode"] == "offline" and r["notice"]["code"] == "ai_timeout"
 
-    malformed_then_ok = S.BulletOut(
-        suggestions=[S.Suggestion(text="Improved onboarding emails, raising sign-ups by 25%")]
+    fabricated = S.BulletOut(
+        suggestions=[S.Suggestion(text="Improved onboarding emails with Kubernetes, raising sign-ups by 25%")]
     )
-    with mock.patch.object(AnthropicProvider, "generate", return_value=malformed_then_ok):
+    with mock.patch.object(StandInProvider, "generate", return_value=fabricated) as gen:
         r = client.post("/api/ai/bullet/", {"text": "Worked on onboarding emails"}, format="json").json()
+    assert gen.call_args.kwargs["task"] == "bullet" and gen.call_args.kwargs["schema"] is S.BulletOut
     assert r["mode"] == "ai"
-    assert "25%" not in r["result"]["suggestions"][0]["text"]  # fabricated metric removed
+    assert "25%" not in r["result"]["suggestions"][0]["text"]  # unsupported metric replaced
+    flagged = next(w for w in r["warnings"] if w["code"] == "unsupported_skills")
+    assert "Kubernetes" in flagged["skills"]
+    assert AIRequestLog.objects.filter(owner=user, provider="inhouse-test").exists()
     P._PROVIDERS.clear()
-
-
-def test_anthropic_provider_maps_malformed_output_to_aierror(settings):
-    settings.ANTHROPIC_API_KEY = "k"
-    p = AnthropicProvider()
-    fake = mock.Mock(stop_reason="end_turn", parsed_output=None)
-    p._client = mock.Mock()
-    p._client.messages.parse.return_value = fake
-    with pytest.raises(AIError) as exc:
-        p.generate(system="s", user="u", schema=S.BulletOut)
-    assert exc.value.code == "malformed"
-    p._client.messages.parse.return_value = mock.Mock(stop_reason="refusal", parsed_output=None)
-    with pytest.raises(AIError) as exc:
-        p.generate(system="s", user="u", schema=S.BulletOut)
-    assert exc.value.code == "refused"
 
 
 def test_quota_enforced(client, settings):

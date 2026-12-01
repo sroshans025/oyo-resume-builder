@@ -1,0 +1,202 @@
+{"source": "hand", "spans": [[24, 30], [35, 41]], "split": "test", "text": "Built REST endpoints in Python and Django for the billing team"}
+{"source": "hand", "spans": [[16, 26], [31, 40]], "split": "test", "text": "Experience with Kubernetes and Terraform in production"}
+{"source": "hand", "spans": [[7, 10], [39, 48]], "split": "test", "text": "Strong SQL skills and familiarity with Snowflake"}
+{"source": "hand", "spans": [[21, 28], [53, 59]], "split": "test", "text": "Managed campaigns in HubSpot and reported results in Looker"}
+{"source": "hand", "spans": [[24, 31], [36, 41]], "split": "test", "text": "Designed floor plans in AutoCAD and Revit"}
+{"source": "hand", "spans": [[28, 35]], "split": "test", "text": "Handled customer tickets in Zendesk with a 95% satisfaction score"}
+{"source": "hand", "spans": [[24, 41], [46, 55]], "split": "test", "text": "Created brand assets in Adobe Illustrator and Photoshop"}
+{"source": "hand", "spans": [[34, 43]], "split": "test", "text": "Maintained the company website on WordPress"}
+{"source": "hand", "spans": [[30, 39]], "split": "test", "text": "Automated email journeys with Mailchimp"}
+{"source": "hand", "spans": [[25, 30], [37, 39]], "split": "test", "text": "Built 3D environments in Unity using C#"}
+{"source": "hand", "spans": [[16, 19], [24, 28]], "split": "test", "text": "Experience with k8s and Helm is a plus"}
+{"source": "hand", "spans": [[15, 17], [22, 24]], "split": "test", "text": "Proficiency in JS and TS"}
+{"source": "hand", "spans": [[18, 28], [53, 58]], "split": "test", "text": "Modelled parts in SolidWorks and ran stress tests in ANSYS"}
+{"source": "hand", "spans": [[23, 27], [32, 42]], "split": "test", "text": "Reconciled accounts in Xero and QuickBooks"}
+{"source": "hand", "spans": [[25, 29], [44, 54]], "split": "test", "text": "Charted patient notes in Epic and performed phlebotomy"}
+{"source": "hand", "spans": [[15, 19]], "split": "test", "text": "Ran payroll in Sage"}
+{"source": "hand", "spans": [[7, 13], [27, 33]], "split": "test", "text": "Set up Stripe payments and Twilio SMS alerts"}
+{"source": "hand", "spans": [[27, 36], [58, 62]], "split": "test", "text": "Wrote component stories in Storybook and styled them with Sass"}
+{"source": "hand", "spans": [[21, 25], [47, 54]], "split": "test", "text": "Bundled the app with Vite after migrating from Webpack"}
+{"source": "hand", "spans": [[16, 21], [26, 32]], "split": "test", "text": "Tracked work in Asana and Trello"}
+{"source": "hand", "spans": [], "split": "test", "text": "Go-to person for onboarding new hires"}
+{"source": "hand", "spans": [], "split": "test", "text": "We go live with the new system in March"}
+{"source": "hand", "spans": [], "split": "test", "text": "Excel at building relationships with clients"}
+{"source": "hand", "spans": [], "split": "test", "text": "Express delivery coordinated with three couriers"}
+{"source": "hand", "spans": [], "split": "test", "text": "Led the spring recruitment campaign"}
+{"source": "hand", "spans": [], "split": "test", "text": "Worked at Amazon as a warehouse associate"}
+{"source": "hand", "spans": [], "split": "test", "text": "Senior Software Engineer at Google"}
+{"source": "hand", "spans": [], "split": "test", "text": "Strong communication and leadership skills"}
+{"source": "hand", "spans": [], "split": "test", "text": "Built a dashboard"}
+{"source": "hand", "spans": [], "split": "test", "text": "Reduced costs by 20% across the region"}
+{"source": "hand", "spans": [[18, 20], [25, 29]], "split": "test", "text": "Wrote services in Go and Rust"}
+{"source": "hand", "spans": [[17, 18], [23, 29]], "split": "test", "text": "Data analysis in R and Python"}
+{"source": "hand", "spans": [[20, 21]], "split": "test", "text": "Firmware written in C for microcontrollers"}
+{"source": "hand", "spans": [[18, 23], [28, 35]], "split": "test", "text": "Built iOS apps in Swift and SwiftUI"}
+{"source": "hand", "spans": [[20, 24], [30, 41]], "split": "test", "text": "Backend services in Java with Spring Boot"}
+{"source": "hand", "spans": [[17, 24], [29, 36]], "split": "test", "text": "Familiarity with Express and Node.js"}
+{"source": "hand", "spans": [[9, 14], [42, 45]], "split": "test", "text": "Advanced Excel including pivot tables and VBA"}
+{"source": "hand", "spans": [[22, 30], [35, 42]], "split": "test", "text": "Created dashboards in Power BI and Tableau"}
+{"source": "hand", "spans": [[21, 27], [31, 41]], "split": "test", "text": "Deployed models with MLflow on Databricks"}
+{"source": "hand", "spans": [[35, 42], [47, 59]], "split": "test", "text": "Fine-tuned transformer models with PyTorch and Hugging Face"}
+{"source": "hand", "spans": [[24, 29], [35, 45]], "split": "test", "text": "Streamed events through Kafka into ClickHouse"}
+{"source": "hand", "spans": [[28, 35], [40, 43]], "split": "test", "text": "Orchestrated pipelines with Airflow and dbt"}
+{"source": "hand", "spans": [[24, 34], [36, 43], [48, 57]], "split": "test", "text": "Monitored services with Prometheus, Grafana and PagerDuty"}
+{"source": "hand", "spans": [[18, 21], [28, 42]], "split": "test", "text": "Infrastructure on AWS using CloudFormation"}
+{"source": "hand", "spans": [[16, 30], [35, 43]], "split": "test", "text": "CI pipelines in GitHub Actions and CircleCI"}
+{"source": "hand", "spans": [[20, 27], [32, 38]], "split": "test", "text": "Tested the API with Postman and Newman"}
+{"source": "hand", "spans": [[20, 30], [35, 42]], "split": "test", "text": "End-to-end tests in Playwright and Cypress"}
+{"source": "hand", "spans": [[16, 20], [25, 46]], "split": "test", "text": "Unit tests with Jest and React Testing Library"}
+{"source": "hand", "spans": [[24, 31], [37, 41]], "split": "test", "text": "Built the mobile app in Flutter with Dart"}
+{"source": "hand", "spans": [[22, 27], [32, 43]], "split": "test", "text": "State management with Redux and React Query"}
+{"source": "hand", "spans": [[23, 35]], "split": "test", "text": "Styled components with Tailwind CSS"}
+{"source": "hand", "spans": [[19, 29], [46, 53]], "split": "test", "text": "Content managed in Contentful and deployed to Netlify"}
+{"source": "hand", "spans": [[13, 29], [34, 42]], "split": "test", "text": "Analytics in Google Analytics and Mixpanel"}
+{"source": "hand", "spans": [[17, 27]], "split": "test", "text": "Ran A/B tests in Optimizely"}
+{"source": "hand", "spans": [[23, 28], [33, 39]], "split": "test", "text": "Designed prototypes in Figma and Framer"}
+{"source": "hand", "spans": [[10, 23], [28, 45]], "split": "test", "text": "Conducted user research and usability testing"}
+{"source": "hand", "spans": [[19, 23], [42, 52]], "split": "test", "text": "Planned sprints in Jira and documented in Confluence"}
+{"source": "hand", "spans": [[9, 14]], "split": "test", "text": "Followed Scrum with two-week sprints"}
+{"source": "hand", "spans": [[6, 23]], "split": "test", "text": "Wrote technical writing guides for the public API"}
+{"source": "hand", "spans": [[10, 13], [27, 37]], "split": "test", "text": "Managed a CRM migration to Salesforce"}
+{"source": "hand", "spans": [[26, 31], [36, 45]], "split": "test", "text": "Built financial models in Excel for budgeting"}
+{"source": "hand", "spans": [[23, 27], [32, 36]], "split": "test", "text": "Prepared reports under IFRS and GAAP"}
+{"source": "hand", "spans": [[5, 8], [13, 24]], "split": "test", "text": "Used SAP for procurement and inventory"}
+{"source": "hand", "spans": [[8, 17]], "split": "test", "text": "Applied Six Sigma to reduce defects"}
+{"source": "hand", "spans": [[10, 23], [28, 44]], "split": "test", "text": "Supported Microsoft 365 and Active Directory users"}
+{"source": "hand", "spans": [[11, 16], [30, 35]], "split": "test", "text": "Configured Cisco switches and VLANs"}
+{"source": "hand", "spans": [[25, 30], [35, 40]], "split": "test", "text": "Hardened servers running Linux and Nginx"}
+{"source": "hand", "spans": [[23, 27], [32, 42]], "split": "test", "text": "Wrote shell scripts in Bash and PowerShell"}
+{"source": "hand", "spans": [[22, 35], [50, 62]], "split": "test", "text": "Created animations in After Effects and edited in Premiere Pro"}
+{"source": "hand", "spans": [[28, 37]], "split": "test", "text": "Recorded and mixed audio in Logic Pro"}
+{"source": "hand", "spans": [[21, 37]], "split": "test", "text": "Taught lessons using Google Classroom"}
+{"source": "hand", "spans": [[26, 31]], "split": "test", "text": "Built lesson resources in Canva"}
+{"source": "hand", "spans": [[27, 30], [35, 40]], "split": "test", "text": "Coordinated logistics with SAP and Excel"}
+{"source": "hand", "spans": [[15, 24], [46, 50]], "split": "test", "text": "Ran surveys in Qualtrics and analysed them in SPSS"}
+{"source": "hand", "spans": [[24, 29]], "split": "test", "text": "Analysed experiments in Stata"}
+{"source": "hand", "spans": [[5, 11], [16, 24]], "split": "test", "text": "Used MATLAB and Simulink for control systems"}
+{"source": "hand", "spans": [[29, 37]], "split": "test", "text": "Developed smart contracts in Solidity"}
+{"source": "hand", "spans": [[24, 30], [34, 44]], "split": "test", "text": "Migrated databases from Oracle to PostgreSQL"}
+{"source": "hand", "spans": [[19, 24]], "split": "test", "text": "Cached hot keys in Redis"}
+{"source": "hand", "spans": [[21, 34]], "split": "test", "text": "Indexed documents in Elasticsearch"}
+{"source": "hand", "spans": [[17, 25], [30, 32]], "split": "test", "text": "Stored events in DynamoDB and S3"}
+{"source": "hand", "spans": [[30, 40]], "split": "test", "text": "Built serverless functions on AWS Lambda"}
+{"source": "hand", "spans": [[12, 17], [22, 25]], "split": "test", "text": "Implemented OAuth and JWT authentication"}
+{"source": "hand", "spans": [[9, 16]], "split": "test", "text": "Designed GraphQL schemas for the mobile team"}
+{"source": "hand", "spans": [[6, 10]], "split": "test", "text": "Built gRPC services between microservices"}
+{"source": "hand", "spans": [[6, 13]], "split": "test", "text": "Wrote Ansible playbooks for server setup"}
+{"source": "hand", "spans": [[4, 10], [25, 28]], "split": "test", "text": "Ran Docker containers on ECS"}
+{"source": "hand", "spans": [[15, 25]], "split": "test", "text": "Managed DNS in Cloudflare"}
+{"source": "hand", "spans": [[16, 19], [23, 30]], "split": "test", "text": "Experience with Vue or Angular is a bonus"}
+{"source": "hand", "spans": [[13, 20], [25, 30]], "split": "test", "text": "Knowledge of Next.js and Remix"}
+{"source": "hand", "spans": [[17, 23], [28, 37]], "split": "test", "text": "Familiarity with Svelte and SvelteKit"}
+{"source": "hand", "spans": [[16, 23], [28, 36]], "split": "test", "text": "Built APIs with FastAPI and Pydantic"}
+{"source": "hand", "spans": [[17, 23], [28, 36]], "split": "test", "text": "Async tasks with Celery and RabbitMQ"}
+{"source": "hand", "spans": [[22, 28]], "split": "test", "text": "Packaged the CLI with Poetry"}
+{"source": "hand", "spans": [[29, 35]], "split": "test", "text": "Wrote type-safe queries with Prisma"}
+{"source": "hand", "spans": [[27, 34], [39, 42]], "split": "test", "text": "Built the admin panel with Laravel and PHP"}
+{"source": "hand", "spans": [[20, 33], [39, 46]], "split": "test", "text": "Shipped features in Ruby on Rails with Sidekiq"}
+{"source": "hand", "spans": [[23, 31]], "split": "test", "text": "Built desktop tools in Electron"}
+{"source": "hand", "spans": [[24, 29]], "split": "test", "text": "Embedded analytics with D3.js"}
+{"source": "hand", "spans": [[22, 28]], "split": "test", "text": "Processed images with OpenCV"}
+{"source": "hand", "spans": [[20, 29], [34, 38]], "split": "test", "text": "Built chatbots with LangChain and LLMs"}
+{"source": "hand", "spans": [[6, 24]], "split": "test", "text": "Wrote prompt engineering guidelines for the support team"}
+{"source": "hand", "spans": [[17, 29]], "split": "test", "text": "Labelled data in Label Studio"}
+{"source": "hand", "spans": [[23, 39]], "split": "test", "text": "Tracked experiments in Weights & Biases"}
+{"source": "hand", "spans": [[37, 44], [49, 57]], "split": "test", "text": "Trained gradient boosted models with XGBoost and LightGBM"}
+{"source": "hand", "spans": [[29, 40]], "split": "test", "text": "Built forecasting models for time series demand"}
+{"source": "hand", "spans": [[10, 20]], "split": "test", "text": "Performed regression analysis on sales data"}
+{"source": "hand", "spans": [[11, 15]], "split": "test", "text": "Calculated KPIs for the leadership team"}
+{"source": "hand", "spans": [[4, 19]], "split": "test", "text": "Ran market research interviews with 30 customers"}
+{"source": "hand", "spans": [[4, 26]], "split": "test", "text": "Led stakeholder management for the ERP rollout"}
+{"source": "hand", "spans": [[10, 28]], "split": "test", "text": "Delivered project management for three launches"}
+{"source": "hand", "spans": [[8, 19]], "split": "test", "text": "Handled negotiation with suppliers"}
+{"source": "hand", "spans": [[5, 27], [37, 43], [48, 57]], "split": "test", "text": "Grew social media marketing reach on TikTok and Instagram"}
+{"source": "hand", "spans": [[9, 12]], "split": "test", "text": "Improved SEO rankings for 40 pages"}
+{"source": "hand", "spans": [[21, 38]], "split": "test", "text": "Wrote blog posts for content marketing"}
+{"source": "hand", "spans": [[9, 25], [30, 38]], "split": "test", "text": "Provided customer support via Intercom"}
+{"source": "hand", "spans": [[8, 24], [44, 53]], "split": "test", "text": "Managed customer success for 60 accounts in Gainsight"}
+{"source": "hand", "spans": [[8, 19], [33, 44]], "split": "test", "text": "Created wireframing sketches and prototyping flows"}
+{"source": "hand", "spans": [[8, 21]], "split": "test", "text": "Applied accessibility standards across the site"}
+{"source": "hand", "spans": [[12, 29]], "split": "test", "text": "Implemented responsive design for mobile users"}
+{"source": "hand", "spans": [[10, 13], [19, 25]], "split": "test", "text": "Practised TDD with Pytest"}
+{"source": "hand", "spans": [[26, 32]], "split": "test", "text": "Reviewed pull requests on GitHub"}
+{"source": "hand", "spans": [[4, 15]], "split": "test", "text": "Ran code review sessions for juniors"}
+{"source": "hand", "spans": [[6, 11]], "split": "test", "text": "Built CI/CD pipelines for six services"}
+{"source": "hand", "spans": [[11, 24], [30, 43]], "split": "test", "text": "Introduced observability with OpenTelemetry"}
+{"source": "hand", "spans": [[10, 29]], "split": "test", "text": "Worked on distributed systems at scale"}
+{"source": "hand", "spans": [[8, 18], [23, 38]], "split": "test", "text": "Studied algorithms and data structures"}
+{"source": "hand", "spans": [[22, 46]], "split": "test", "text": "Optimised queries for performance optimization"}
+{"source": "hand", "spans": [[8, 24]], "split": "test", "text": "Applied machine learning to fraud detection"}
+{"source": "hand", "spans": [[6, 19], [31, 46]], "split": "test", "text": "Built deep learning models for computer vision"}
+{"source": "hand", "spans": [[10, 13]], "split": "test", "text": "Worked on NLP for support tickets"}
+{"source": "hand", "spans": [], "split": "test", "text": "Responsible for the office move"}
+{"source": "hand", "spans": [], "split": "test", "text": "Helped organise the Christmas party"}
+{"source": "hand", "spans": [], "split": "test", "text": "Worked closely with the marketing team"}
+{"source": "hand", "spans": [], "split": "test", "text": "Managed a team of eight nurses"}
+{"source": "hand", "spans": [], "split": "test", "text": "Volunteered at the local food bank"}
+{"source": "hand", "spans": [], "split": "test", "text": "Mentored two junior analysts"}
+{"source": "hand", "spans": [], "split": "test", "text": "Presented results to the board every quarter"}
+{"source": "hand", "spans": [[4, 10]], "split": "test", "text": "Our Python team grew from 3 to 12"}
+{"source": "hand", "spans": [], "split": "test", "text": "The Apple account was our largest client"}
+{"source": "hand", "spans": [], "split": "test", "text": "Partnered with Microsoft on a joint webinar"}
+{"source": "hand", "spans": [], "split": "test", "text": "Delivered training in London and Manchester"}
+{"source": "hand", "spans": [], "split": "test", "text": "Joined Stripe as an account executive"}
+{"source": "hand", "spans": [], "split": "test", "text": "Hired 20 people in 2023"}
+{"source": "hand", "spans": [], "split": "test", "text": "Fluent in English and Spanish"}
+{"source": "hand", "spans": [], "split": "test", "text": "Bachelor's degree in Computer Science"}
+{"source": "hand", "spans": [], "split": "test", "text": "Graduated with first class honours"}
+{"source": "hand", "spans": [], "split": "test", "text": "Excellent attention to detail"}
+{"source": "hand", "spans": [[14, 20]], "split": "test", "text": "Familiar with Notion for documentation"}
+{"source": "hand", "spans": [[5, 10], [15, 30]], "split": "test", "text": "Used Slack and Microsoft Teams daily"}
+{"source": "hand", "spans": [[24, 30]], "split": "test", "text": "Built integrations with Zapier"}
+{"source": "hand", "spans": [[19, 26]], "split": "test", "text": "Designed emails in Klaviyo"}
+{"source": "hand", "spans": [[16, 26], [31, 39]], "split": "test", "text": "Ran paid ads on Google Ads and Meta Ads"}
+{"source": "hand", "spans": [[23, 30]], "split": "test", "text": "Built landing pages in Webflow"}
+{"source": "hand", "spans": [[23, 30]], "split": "test", "text": "Ran an online store on Shopify"}
+{"source": "hand", "spans": [[19, 32], [37, 48]], "split": "test", "text": "Created reports in Google Sheets and Data Studio"}
+{"source": "hand", "spans": [[16, 34]], "split": "test", "text": "Wrote macros in Google Apps Script"}
+{"source": "hand", "spans": [[19, 37]], "split": "test", "text": "Built pipelines in Azure Data Factory"}
+{"source": "hand", "spans": [[15, 21], [26, 32]], "split": "test", "text": "Hosted apps on Heroku and Vercel"}
+{"source": "hand", "spans": [[5, 13]], "split": "test", "text": "Used Firebase for authentication"}
+{"source": "hand", "spans": [[20, 24]], "split": "test", "text": "Scheduled jobs with cron"}
+{"source": "hand", "spans": [[15, 18]], "split": "test", "text": "Edited code in Vim"}
+{"source": "hand", "spans": [[22, 37]], "split": "test", "text": "Debugged issues using Chrome DevTools"}
+{"source": "hand", "spans": [[17, 19], [24, 30]], "split": "test", "text": "Load tested with k6 and JMeter"}
+{"source": "hand", "spans": [[26, 30]], "split": "test", "text": "Scanned dependencies with Snyk"}
+{"source": "hand", "spans": [[19, 34]], "split": "test", "text": "Managed secrets in HashiCorp Vault"}
+{"source": "hand", "spans": [[18, 24]], "split": "test", "text": "Built ETL jobs in Talend"}
+{"source": "hand", "spans": [[17, 22]], "split": "test", "text": "Modelled data in Erwin"}
+{"source": "hand", "spans": [[4, 9]], "split": "test", "text": "Ran Agile ceremonies for two teams"}
+{"source": "hand", "spans": [[8, 19]], "split": "test", "text": "Created roadmapping documents each quarter"}
+{"source": "hand", "spans": [[30, 52]], "split": "test", "text": "Gathered requirements through requirements gathering workshops"}
+{"source": "hand", "spans": [[9, 21]], "split": "test", "text": "Improved supply chain visibility"}
+{"source": "hand", "spans": [[8, 23]], "split": "test", "text": "Managed risk management registers"}
+{"source": "hand", "spans": [[10, 20]], "split": "test", "text": "Worked on compliance with GDPR"}
+{"source": "hand", "spans": [[12, 22]], "split": "test", "text": "Coordinated operations across three sites"}
+{"source": "hand", "spans": [[4, 14]], "split": "test", "text": "Led recruiting for the engineering team"}
+{"source": "hand", "spans": [[10, 27]], "split": "test", "text": "Conducted business analysis for the CRM project"}
+{"source": "hand", "spans": [[6, 18]], "split": "test", "text": "Wrote unit testing guidelines"}
+{"source": "hand", "spans": [[6, 21]], "split": "test", "text": "Built test automation frameworks"}
+{"source": "hand", "spans": [[9, 19]], "split": "test", "text": "Designed API design standards"}
+{"source": "hand", "spans": [[12, 19]], "split": "test", "text": "Implemented caching layers"}
+{"source": "hand", "spans": [[9, 17]], "split": "test", "text": "Hardened security for the payments platform"}
+{"source": "hand", "spans": [[11, 21]], "split": "test", "text": "Configured networking for the new office"}
+{"source": "hand", "spans": [[6, 13]], "split": "test", "text": "Wrote Haskell for a compiler project"}
+{"source": "hand", "spans": [[16, 19], [25, 29]], "split": "test", "text": "Built a game in Lua with LÖVE"}
+{"source": "hand", "spans": [[21, 27], [32, 40]], "split": "test", "text": "Developed plugins in Kotlin for IntelliJ"}
+{"source": "hand", "spans": [[6, 10]], "split": "test", "text": "Wrote Perl scripts to parse logs"}
+{"source": "hand", "spans": [[24, 30], [35, 48]], "split": "test", "text": "Built web scrapers with Scrapy and BeautifulSoup"}
+{"source": "hand", "spans": [[21, 31], [36, 43]], "split": "test", "text": "Visualised data with Matplotlib and Seaborn"}
+{"source": "hand", "spans": [[17, 24]], "split": "test", "text": "Ran notebooks in Jupyter"}
+{"source": "hand", "spans": [[27, 35]], "split": "test", "text": "Shared dashboards built in Metabase"}
+{"source": "hand", "spans": [[5, 10]], "split": "test", "text": "Used Excel daily for scheduling"}
+{"source": "hand", "spans": [[10, 27], [32, 44]], "split": "test", "text": "Expert in Microsoft Project and Primavera P6"}
+{"source": "hand", "spans": [[21, 27], [32, 36]], "split": "test", "text": "Surveyed sites using ArcGIS and QGIS"}
+{"source": "hand", "spans": [[20, 25], [45, 55]], "split": "test", "text": "Built BIM models in Revit and coordinated in Navisworks"}
+{"source": "hand", "spans": [[7, 13]], "split": "test", "text": "Taught Python to Year 10 students"}
+{"source": "hand", "spans": [[5, 13]], "split": "test", "text": "Used SystmOne for patient records"}
+{"source": "hand", "spans": [[17, 20]], "split": "test", "text": "Prescribed under PGD protocols"}
+{"source": "hand", "spans": [[17, 22]], "split": "test", "text": "Trained staff on Datix incident reporting"}
+{"source": "hand", "spans": [[19, 25]], "split": "test", "text": "Ran a café till on Square"}
+{"source": "hand", "spans": [[20, 29]], "split": "test", "text": "Booked shipments in Cargowise"}
+{"source": "hand", "spans": [[25, 38]], "split": "test", "text": "Managed warehouses using Manhattan WMS"}

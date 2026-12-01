@@ -1,0 +1,72 @@
+{"related": ["MySQL", "SQL Server", "Oracle", "SQLite", "SQL"], "skill": "PostgreSQL", "source": "hand", "split": "test", "text": "PostgreSQL"}
+{"related": ["PostgreSQL", "SQL Server", "SQLite", "Oracle", "SQL"], "skill": "MySQL", "source": "hand", "split": "test", "text": "MySQL"}
+{"related": ["DynamoDB", "Cassandra", "Redis", "Elasticsearch"], "skill": "MongoDB", "source": "hand", "split": "test", "text": "MongoDB"}
+{"related": ["Caching", "MongoDB", "DynamoDB", "Message queues"], "skill": "Redis", "source": "hand", "split": "test", "text": "Redis"}
+{"related": ["BigQuery", "Redshift", "Databricks", "Data warehousing"], "skill": "Snowflake", "source": "hand", "split": "test", "text": "Snowflake"}
+{"related": ["Snowflake", "Redshift", "Data warehousing", "SQL"], "skill": "BigQuery", "source": "hand", "split": "test", "text": "BigQuery"}
+{"related": ["Snowflake", "BigQuery", "Data warehousing"], "skill": "Redshift", "source": "hand", "split": "test", "text": "Redshift"}
+{"related": ["Message queues", "Spark", "Airflow", "Distributed systems"], "skill": "Kafka", "source": "hand", "split": "test", "text": "Kafka"}
+{"related": ["dbt", "ETL", "Spark", "Databricks"], "skill": "Airflow", "source": "hand", "split": "test", "text": "Airflow"}
+{"related": ["Airflow", "ETL", "Data modeling", "SQL", "Snowflake"], "skill": "dbt", "source": "hand", "split": "test", "text": "dbt"}
+{"related": ["Power BI", "Looker", "Data visualization"], "skill": "Tableau", "source": "hand", "split": "test", "text": "Tableau"}
+{"related": ["Tableau", "Looker", "Excel", "Data visualization"], "skill": "Power BI", "source": "hand", "split": "test", "text": "Power BI"}
+{"related": ["Tableau", "Power BI", "Data visualization"], "skill": "Looker", "source": "hand", "split": "test", "text": "Looker"}
+{"related": ["Google Sheets", "Power BI", "Financial modeling"], "skill": "Excel", "source": "hand", "split": "test", "text": "Excel"}
+{"related": ["NumPy", "Data analysis", "Python", "SQL"], "skill": "Pandas", "source": "hand", "split": "test", "text": "Pandas"}
+{"related": ["Pandas", "MATLAB", "Python"], "skill": "NumPy", "source": "hand", "split": "test", "text": "NumPy"}
+{"related": ["Machine learning", "Pandas", "PyTorch", "TensorFlow", "Regression"], "skill": "scikit-learn", "source": "hand", "split": "test", "text": "scikit-learn"}
+{"related": ["TensorFlow", "Keras", "Deep learning"], "skill": "PyTorch", "source": "hand", "split": "test", "text": "PyTorch"}
+{"related": ["PyTorch", "Keras", "Deep learning"], "skill": "TensorFlow", "source": "hand", "split": "test", "text": "TensorFlow"}
+{"related": ["scikit-learn", "Deep learning", "Statistics", "Feature engineering", "Regression"], "skill": "Machine learning", "source": "hand", "split": "test", "text": "Machine learning"}
+{"related": ["PyTorch", "TensorFlow", "Keras", "Computer vision", "NLP"], "skill": "Deep learning", "source": "hand", "split": "test", "text": "Deep learning"}
+{"related": ["LLMs", "Hugging Face", "Deep learning", "Machine learning"], "skill": "NLP", "source": "hand", "split": "test", "text": "NLP"}
+{"related": ["Prompt engineering", "Generative AI", "NLP", "LangChain", "Hugging Face"], "skill": "LLMs", "source": "hand", "split": "test", "text": "LLMs"}
+{"related": ["Vue", "Angular", "Svelte", "Next.js", "Redux", "JavaScript", "TypeScript"], "skill": "React", "source": "hand", "split": "test", "text": "React"}
+{"related": ["React", "Angular", "Svelte", "JavaScript"], "skill": "Vue", "source": "hand", "split": "test", "text": "Vue"}
+{"related": ["React", "Vue", "TypeScript"], "skill": "Angular", "source": "hand", "split": "test", "text": "Angular"}
+{"related": ["React", "Vue", "Node.js"], "skill": "Next.js", "source": "hand", "split": "test", "text": "Next.js"}
+{"related": ["JavaScript", "Node.js"], "skill": "TypeScript", "source": "hand", "split": "test", "text": "TypeScript"}
+{"related": ["TypeScript", "Node.js", "React"], "skill": "JavaScript", "source": "hand", "split": "test", "text": "JavaScript"}
+{"related": ["Express", "NestJS", "JavaScript", "TypeScript"], "skill": "Node.js", "source": "hand", "split": "test", "text": "Node.js"}
+{"related": ["Node.js", "NestJS", "FastAPI", "Flask"], "skill": "Express", "source": "hand", "split": "test", "text": "Express"}
+{"related": ["Flask", "FastAPI", "Django REST Framework", "Python", "Ruby on Rails"], "skill": "Django", "source": "hand", "split": "test", "text": "Django"}
+{"related": ["Django", "FastAPI", "Express"], "skill": "Flask", "source": "hand", "split": "test", "text": "Flask"}
+{"related": ["Flask", "Django", "Express"], "skill": "FastAPI", "source": "hand", "split": "test", "text": "FastAPI"}
+{"related": ["Java", ".NET", "Django"], "skill": "Spring", "source": "hand", "split": "test", "text": "Spring"}
+{"related": ["Kotlin", "Scala", "C#", "Spring"], "skill": "Java", "source": "hand", "split": "test", "text": "Java"}
+{"related": ["Java", "Swift", "Dart"], "skill": "Kotlin", "source": "hand", "split": "test", "text": "Kotlin"}
+{"related": ["Kotlin", "Dart", "Flutter"], "skill": "Swift", "source": "hand", "split": "test", "text": "Swift"}
+{"related": ["React Native", "Dart", "Swift", "Kotlin"], "skill": "Flutter", "source": "hand", "split": "test", "text": "Flutter"}
+{"related": ["Flutter", "React", "Swift", "Kotlin"], "skill": "React Native", "source": "hand", "split": "test", "text": "React Native"}
+{"related": ["R", "Java", "Go"], "skill": "Python", "source": "hand", "split": "test", "text": "Python"}
+{"related": ["Rust", "Python", "Java", "C++"], "skill": "Go", "source": "hand", "split": "test", "text": "Go"}
+{"related": ["Go", "C++", "C"], "skill": "Rust", "source": "hand", "split": "test", "text": "Rust"}
+{"related": ["C", "Rust", "C#"], "skill": "C++", "source": "hand", "split": "test", "text": "C++"}
+{"related": [".NET", "Java", "C++"], "skill": "C#", "source": "hand", "split": "test", "text": "C#"}
+{"related": ["Azure", "GCP", "Serverless"], "skill": "AWS", "source": "hand", "split": "test", "text": "AWS"}
+{"related": ["AWS", "GCP"], "skill": "Azure", "source": "hand", "split": "test", "text": "Azure"}
+{"related": ["AWS", "Azure", "BigQuery"], "skill": "GCP", "source": "hand", "split": "test", "text": "GCP"}
+{"related": ["Kubernetes", "Linux", "CI/CD"], "skill": "Docker", "source": "hand", "split": "test", "text": "Docker"}
+{"related": ["Docker", "Terraform", "Microservices"], "skill": "Kubernetes", "source": "hand", "split": "test", "text": "Kubernetes"}
+{"related": ["Ansible", "Infrastructure as Code", "Kubernetes"], "skill": "Terraform", "source": "hand", "split": "test", "text": "Terraform"}
+{"related": ["GitHub Actions", "GitLab CI", "CI/CD"], "skill": "Jenkins", "source": "hand", "split": "test", "text": "Jenkins"}
+{"related": ["Jenkins", "GitLab CI", "CI/CD"], "skill": "GitHub Actions", "source": "hand", "split": "test", "text": "GitHub Actions"}
+{"related": ["Grafana", "Datadog", "Observability"], "skill": "Prometheus", "source": "hand", "split": "test", "text": "Prometheus"}
+{"related": ["Prometheus", "Datadog", "Observability"], "skill": "Grafana", "source": "hand", "split": "test", "text": "Grafana"}
+{"related": ["Pytest", "JUnit", "Cypress", "Unit testing"], "skill": "Jest", "source": "hand", "split": "test", "text": "Jest"}
+{"related": ["Playwright", "Selenium", "Test automation"], "skill": "Cypress", "source": "hand", "split": "test", "text": "Cypress"}
+{"related": ["Playwright", "Cypress", "Test automation"], "skill": "Selenium", "source": "hand", "split": "test", "text": "Selenium"}
+{"related": ["Jest", "JUnit", "Unit testing"], "skill": "Pytest", "source": "hand", "split": "test", "text": "Pytest"}
+{"related": ["Prototyping", "Wireframing", "UI design"], "skill": "Figma", "source": "hand", "split": "test", "text": "Figma"}
+{"related": ["User research", "UI design", "Prototyping", "Wireframing"], "skill": "UX design", "source": "hand", "split": "test", "text": "UX design"}
+{"related": ["UX design", "Market research", "A/B testing"], "skill": "User research", "source": "hand", "split": "test", "text": "User research"}
+{"related": ["Agile", "Kanban", "Jira"], "skill": "Scrum", "source": "hand", "split": "test", "text": "Scrum"}
+{"related": ["Confluence", "Agile", "Scrum"], "skill": "Jira", "source": "hand", "split": "test", "text": "Jira"}
+{"related": ["Product management", "Stakeholder management", "Agile", "Roadmapping"], "skill": "Project management", "source": "hand", "split": "test", "text": "Project management"}
+{"related": ["Roadmapping", "Project management", "User research"], "skill": "Product management", "source": "hand", "split": "test", "text": "Product management"}
+{"related": ["SEO", "Content marketing", "Social media marketing", "Google Analytics"], "skill": "Digital marketing", "source": "hand", "split": "test", "text": "Digital marketing"}
+{"related": ["Content marketing", "Digital marketing", "Google Analytics"], "skill": "SEO", "source": "hand", "split": "test", "text": "SEO"}
+{"related": ["Negotiation", "CRM", "Customer success"], "skill": "Sales", "source": "hand", "split": "test", "text": "Sales"}
+{"related": ["Budgeting", "Financial modeling", "ERP", "Excel"], "skill": "Accounting", "source": "hand", "split": "test", "text": "Accounting"}
+{"related": ["Regression", "A/B testing", "R", "Data analysis"], "skill": "Statistics", "source": "hand", "split": "test", "text": "Statistics"}
+{"related": ["Statistics", "Data analysis", "User research"], "skill": "A/B testing", "source": "hand", "split": "test", "text": "A/B testing"}

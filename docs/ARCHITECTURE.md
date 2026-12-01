@@ -1,4 +1,4 @@
-# Architecture & key decisions
+# Architecture & key decisions — AI Resume Builder (Infyro)
 
 ## Overview
 
@@ -8,8 +8,8 @@ Browser (React SPA)
    ▼
 Django REST API ── business logic per app ──► PostgreSQL
    │        │                                 Private file storage (local dir / S3-compatible)
-   │        ├─► AI service ─► provider adapter ─► Anthropic API  (only with user consent)
-   │        │                └─► offline rule-based assistant (default / fallback)
+   │        ├─► Writing assistant: AI service ─► offline rule/template assistant (only provider)
+   │        ├─► Analysis: rules ◄─► ml_runtime ─► in-house models (NumPy artefacts, optional, gated)
    │        └─► Celery tasks (parsing, reminders, file purge) ─► Redis broker
    │                         (eager in-process mode when no broker is configured)
 ```
@@ -23,10 +23,13 @@ Layers are separated by module, not by service:
 | Rendering / exports | `apps/resumes/renderers.py` |
 | Document processing | `apps/documents/validation.py`, `parsing.py`, `tasks.py` |
 | Private storage + signed links | `apps/documents/storage.py` |
-| AI provider integration | `apps/intelligence/ai/provider.py` |
+| Provider interface + registry (offline assistant only) | `apps/intelligence/ai/provider.py` |
 | AI orchestration (consent, quota, fencing, validation, fallback, logging) | `apps/intelligence/ai/service.py` |
 | Fact preservation & prompt-injection guardrails | `apps/intelligence/ai/guardrails.py` |
 | Deterministic analysis | `apps/intelligence/health.py`, `jobmatch.py`, `lexicon.py`, `apps/career/rubric.py` |
+| In-house models (training, evaluation, artefacts) | `backend/ml/` — see [ML.md](ML.md) |
+| Model loading with fail-closed fallback | `apps/intelligence/ml_runtime.py` |
+| Opted-in training data (de-identified) | `apps/intelligence/ml_data.py` |
 
 ## Decisions
 
@@ -41,11 +44,15 @@ Layers are separated by module, not by service:
 4. **Templates affect typography only.** All templates are single-column with standard headings; the same `style`
    object drives the browser preview and the ReportLab/python-docx renderers, so switching is lossless and exports
    match the preview. PDF fonts are resolved at runtime (DejaVu → Arial → bundled Vera) for Unicode coverage.
-5. **Deterministic first, AI second.** Health checks, job matching and the interview rubric are rule-based and
-   explainable. AI is used for writing drafts and narrative feedback, never for scores. The rubric is authoritative;
-   AI feedback is told not to contradict it.
-6. **The app works with no AI.** The offline assistant implements every AI feature from the user's own text and is
-   labelled as such. The live provider is used only when configured **and** the user has consented.
+5. **Rules first, models where they measurably help.** Health checks, job matching, parsing and the interview rubric
+   are rule-based and explainable. In-house models (M1–M6) may replace individual rule decisions only when
+   `ML_ENABLED` is on, the model passed its evaluation gate on held-out hand-written data, and its confidence clears a
+   threshold; otherwise the rule decides. Every finding, requirement and rubric records which engine decided, and each
+   report records model versions.
+6. **No third-party AI.** There are no external AI APIs, hosted services or pretrained/downloaded weights. Writing
+   help is the offline rule/template assistant. The `AIProvider` interface remains so a future in-house generative
+   provider can be registered; it would automatically inherit consent gating, schema validation, `enforce_facts` and
+   metadata-only logging.
 7. **Owner scoping everywhere.** `OwnedViewSetMixin` filters every queryset by `owner` and stamps it on create;
    `OwnedPrimaryKeyRelatedField` stops users linking objects they don't own (for example another user's resume version).
    Another user's IDs return 404, not 403, so their existence isn't revealed.
@@ -90,18 +97,18 @@ Required/preferred labels are used only when the job description's headings or w
 specifics), clarity (sentence length, filler words) and completeness (length and outcome), each scored 1–5 with the
 observed signals shown.
 
-## AI safety controls
+## Assistant & model safety controls
 
-- System prompt rules: use only the candidate's facts, mark missing facts with placeholders, treat fenced content as
-  data, never infer sensitive traits, never claim to know employer ATS rules or promise outcomes.
 - Untrusted text (resumes, job descriptions, notes, answers) is wrapped in tags. Closing tags inside the text are
   stripped so it can't escape the fence, and instruction-like phrases are detected and reported to the user.
-- Structured outputs via `messages.parse` with Pydantic schemas, re-validated server-side; max-tokens, refusal and
-  malformed output map to `AIError`, which falls back to offline output with a notice.
+- Every assistant output (offline or a registered provider) is validated against a Pydantic schema; a provider's
+  failures map to `AIError`, which falls back to offline output with a notice.
 - Every result is post-processed by `enforce_facts`: unsupported numbers become `[add a real metric]`, and
   unsupported hard skills are flagged.
-- Per-user daily quota and per-minute throttle; minimal context per request; metadata-only logging with prompt
-  version.
+- Per-user daily quota and per-minute throttle; metadata-only logging with the assistant version.
+- Models never generate text. Models are optional, checksum-verified on load, NumPy-only at runtime (no pickle),
+  and their failures fall back to the rules. Semantic skill relations (M4) can only produce "verify", never
+  "demonstrated". The fact checker always uses the deterministic lexicon.
 
 ## Assumptions (where the report was silent)
 

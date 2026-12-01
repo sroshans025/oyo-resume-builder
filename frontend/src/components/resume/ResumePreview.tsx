@@ -1,16 +1,47 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Item, ResumeContent, Section, TemplateStyle } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/* A4 at 96 dpi. Margins mirror the PDF renderer (17mm comfortable, 14mm compact). */
-export const PAGE_W = 794;
-export const PAGE_H = 1123;
-const MM = 3.7795;
+/*
+ * Browser rendition of backend/apps/resumes/renderers.py. Sizes below are the
+ * renderer's point values converted at 96 dpi, so line wrapping and page count
+ * track the exported PDF closely. Keep the two in sync.
+ */
+const PT = 96 / 72;
+const MM = 96 / 25.4;
+export const PAGE_SIZES = { a4: { w: 794, h: 1123, label: "A4" }, letter: { w: 816, h: 1056, label: "US Letter" } } as const;
+/** @deprecated kept for older imports; prefer PAGE_SIZES[style.page_size]. */
+export const PAGE_W = PAGE_SIZES.a4.w;
+export const PAGE_H = PAGE_SIZES.a4.h;
+
+const METRICS = {
+  compact: { base: 9.6, leading: 1.28, margin: 14, sectionGap: 9, itemGap: 4 },
+  comfortable: { base: 10.2, leading: 1.36, margin: 17, sectionGap: 12, itemGap: 6 },
+  spacious: { base: 10.6, leading: 1.45, margin: 19, sectionGap: 15, itemGap: 8 },
+} as const;
+const FONTS = {
+  sans: 'Arial, "Liberation Sans", "Helvetica Neue", Helvetica, sans-serif',
+  serif: '"Times New Roman", "Liberation Serif", Times, serif',
+};
+const INK = "#0b1220";
+const BODY = "#1e293b";
+const MUTED = "#475569";
 
 export const DEFAULT_STYLE: TemplateStyle = {
   font: "sans", accent: "#1f2937", heading: "caps-rule", density: "comfortable", align: "left", name_size: 22,
+  header: "stacked", date_align: "inline", font_scale: 1, page_size: "a4",
 };
+
+export function withDefaults(style?: Partial<TemplateStyle> | null): TemplateStyle {
+  return { ...DEFAULT_STYLE, ...(style ?? {}) } as TemplateStyle;
+}
+
+function mix(hex: string, other: string, t: number) {
+  const a = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const b = [1, 3, 5].map((i) => parseInt(other.slice(i, i + 2), 16));
+  return `#${a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, "0")).join("")}`;
+}
 
 function dateRange(item: Item) {
   const end = item.current ? "Present" : item.end;
@@ -18,7 +49,7 @@ function dateRange(item: Item) {
   return item.start || end || "";
 }
 
-function itemHeading(type: string, it: Item): [string, string, string] {
+export function itemHeading(type: string, it: Item): [string, string, string] {
   switch (type) {
     case "experience":
     case "volunteering":
@@ -35,6 +66,12 @@ function itemHeading(type: string, it: Item): [string, string, string] {
       return [it.language, it.proficiency, ""];
     case "publications":
       return [it.title, it.publisher, it.date];
+    case "references":
+      return [
+        it.name,
+        [[it.title, it.organization].filter(Boolean).join(", "), it.relationship, it.email, it.phone].filter(Boolean).join(" · "),
+        "",
+      ];
     default:
       return [it.title, it.organization || it.subtitle, it.date];
   }
@@ -46,85 +83,149 @@ export function sectionHasContent(s: Section) {
   return !!s.data.items?.length;
 }
 
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
 export function ResumeDocument({
   content,
-  style = DEFAULT_STYLE,
+  style: rawStyle,
   highlightKey,
   className,
+  print = false,
 }: {
   content: ResumeContent;
-  style?: TemplateStyle;
+  style?: Partial<TemplateStyle>;
   highlightKey?: string | null;
   className?: string;
+  /** Print mode drops the page padding; @page margins provide it instead. */
+  print?: boolean;
 }) {
-  const compact = style.density === "compact";
-  const base = compact ? 12.6 : 13.4;
-  const pad = (compact ? 14 : 17) * MM;
-  const center = style.align === "center";
-  const headingCaps = style.heading !== "bold";
+  const style = withDefaults(rawStyle);
+  const m = METRICS[style.density] ?? METRICS.comfortable;
+  const scale = style.font_scale || 1;
+  const base = m.base * scale;
+  const lead = base * m.leading;
+  const pad = m.margin * MM;
+  const band = style.header === "band";
+  const split = style.header === "split";
+  const center = style.align === "center" && style.header === "stacked";
+  const ruled = style.heading !== "bold";
+  const fontFamily = FONTS[style.font] ?? FONTS.sans;
   const p = content.personal;
   const contact = [
     p.show_email !== false && p.email,
     p.show_phone !== false && p.phone,
     p.show_location !== false && p.location,
-    ...p.links.map((l) => l.url.replace(/^https?:\/\//, "")),
+    ...p.links.filter((l) => l.url).map((l) => displayUrl(l.url)),
   ].filter(Boolean) as string[];
-  const fontFamily = style.font === "serif" ? "var(--font-serif)" : "var(--font-sans)";
-  const vars = { "--accent": style.accent, fontFamily, fontSize: base, lineHeight: compact ? 1.32 : 1.42, padding: pad } as CSSProperties;
+  const nameSize = style.name_size * Math.sqrt(scale);
+  const sz = (pt: number) => pt * PT;
+
+  const name = (
+    <h1 style={{ fontSize: sz(nameSize), lineHeight: 1.2, fontWeight: 700, color: band ? "#fff" : INK, letterSpacing: 0 }}>
+      {p.full_name || <span style={{ color: band ? "rgba(255,255,255,.6)" : "#cbd5e1" }}>Your name</span>}
+    </h1>
+  );
+  const headline = p.headline && (
+    <p style={{ fontSize: sz(base + 1.4), lineHeight: `${sz(lead + 2)}px`, marginTop: sz(1), color: band ? mix(style.accent, "#ffffff", 0.82) : style.accent }}>
+      {p.headline}
+    </p>
+  );
+  let header: ReactNode;
+  if (split) {
+    header = (
+      <>
+        <div className="grid items-end" style={{ gridTemplateColumns: "60% 40%" }}>
+          <div>
+            {name}
+            {headline}
+          </div>
+          <div className="text-right" style={{ fontSize: sz(base - 0.6), lineHeight: `${sz(lead)}px`, color: MUTED }}>
+            {contact.map((c) => (
+              <div key={c} className="break-words">{c}</div>
+            ))}
+          </div>
+        </div>
+        <div style={{ height: 0.6 * PT, background: style.accent, marginTop: sz(6) }} />
+      </>
+    );
+  } else {
+    const contactLine = contact.length > 0 && (
+      <p style={{ fontSize: sz(base - 0.6), lineHeight: `${sz(lead)}px`, marginTop: sz(3), color: band ? mix(style.accent, "#ffffff", 0.9) : MUTED }}>
+        {contact.join("  ·  ")}
+      </p>
+    );
+    header = band ? (
+      <div style={{ background: style.accent, margin: print ? `0 0 0` : `${-pad}px ${-pad}px 0`, padding: `${11 * MM}px ${pad}px ${8 * MM}px` }}>
+        {name}
+        {headline}
+        {contactLine}
+      </div>
+    ) : (
+      <div className={cn(center && "text-center")}>
+        {name}
+        {headline}
+        {contactLine}
+      </div>
+    );
+  }
+
+  const vars: CSSProperties = {
+    fontFamily,
+    fontSize: sz(base),
+    lineHeight: `${sz(lead)}px`,
+    padding: print ? 0 : pad,
+    color: BODY,
+  };
 
   return (
-    <article className={cn("bg-white text-[#1e293b]", className)} style={vars} aria-label="Resume preview">
-      <header className={cn(center && "text-center")}>
-        <h1 className="font-bold leading-tight text-[#0b1220]" style={{ fontSize: style.name_size * 1.33, fontFamily }}>
-          {p.full_name || <span className="text-slate-300">Your name</span>}
-        </h1>
-        {p.headline && (
-          <p className="mt-0.5" style={{ color: "var(--accent)", fontSize: base * 1.12 }}>
-            {p.headline}
-          </p>
-        )}
-        {contact.length > 0 && (
-          <p className="mt-1.5 text-[#475569]" style={{ fontSize: base * 0.93 }}>
-            {contact.join("  ·  ")}
-          </p>
-        )}
-      </header>
+    <article className={cn("resume-doc bg-white", className)} style={vars} aria-label="Resume preview" data-template-font={style.font}>
+      <header style={{ paddingBottom: sz(4) }}>{header}</header>
       {content.sections.filter((s) => s.visible && sectionHasContent(s)).map((s) => (
         <section
           key={s.key}
-          className={cn("relative transition-colors", highlightKey === s.key && "rounded-sm bg-[#1f7fef0d] ring-1 ring-[#1f7fef40] ring-offset-4 ring-offset-white")}
-          style={{ marginTop: compact ? 11 : 15 }}
+          data-section={s.key}
+          className={cn("relative transition-[background-color,box-shadow] duration-300", highlightKey === s.key && "bg-[#2a5fd908] shadow-[0_0_0_4px_#2a5fd908,0_0_0_5px_#2a5fd933]")}
+          style={{ breakInside: "auto" }}
         >
           <h2
-            className="font-bold"
             style={{
-              color: style.heading === "bold" ? "#0b1220" : "var(--accent)",
-              fontSize: base * 1.08,
-              letterSpacing: headingCaps ? "0.06em" : undefined,
-              textTransform: headingCaps ? "uppercase" : undefined,
-              fontFamily,
+              fontWeight: 700,
+              color: ruled ? style.accent : INK,
+              fontSize: sz(base + 1),
+              lineHeight: `${sz(lead + 1)}px`,
+              paddingTop: sz(m.sectionGap),
+              marginBottom: ruled ? sz(2) : sz(3),
+              letterSpacing: 0,
+              textTransform: ruled ? "uppercase" : undefined,
+              breakAfter: "avoid",
             }}
           >
             {s.title}
           </h2>
-          {style.heading !== "bold" && (
-            <div style={{ height: style.heading === "accent-bar" ? 2 : 1, background: "var(--accent)", margin: "2px 0 6px", opacity: style.heading === "accent-bar" ? 1 : 0.7 }} />
+          {ruled && (
+            <div
+              style={{
+                height: (style.heading === "accent-bar" ? 1.4 : 0.6) * PT,
+                background: style.accent,
+                margin: `${sz(1)}px 0 ${sz(4)}px`,
+              }}
+            />
           )}
-          <SectionBody section={s} base={base} compact={compact} />
+          <SectionBody section={s} gap={sz(m.itemGap * scale)} rightDates={style.date_align === "right"} bullet={sz(base)} />
         </section>
       ))}
     </article>
   );
 }
 
-function SectionBody({ section: s, base, compact }: { section: Section; base: number; compact: boolean }) {
+function SectionBody({ section: s, gap, rightDates, bullet }: { section: Section; gap: number; rightDates: boolean; bullet: number }) {
   if (s.type === "summary" || s.type === "custom") return <p className="whitespace-pre-line">{s.data.text}</p>;
   if (s.type === "skills")
     return (
-      <div className="space-y-0.5">
+      <div>
         {s.data.groups?.filter((g) => g.skills.length).map((g) => (
           <p key={g.id}>
-            {g.name && <strong className="text-[#0b1220]">{g.name}: </strong>}
+            {g.name && <strong style={{ color: INK }}>{g.name}: </strong>}
             {g.skills.join(", ")}
           </p>
         ))}
@@ -136,19 +237,26 @@ function SectionBody({ section: s, base, compact }: { section: Section; base: nu
         const [primary, secondary, date] = itemHeading(s.type, it);
         const bullets = (it.bullets || []).filter((b: string) => b.trim());
         return (
-          <div key={it.id} style={{ marginTop: compact ? 4 : 6 }}>
-            <p>
-              <strong className="text-[#0b1220]">{primary}</strong>
-              {date && <span className="text-[#475569]">{primary ? "  ·  " : ""}{date}</span>}
-            </p>
-            {secondary && <p className="italic text-[#475569]">{secondary}</p>}
+          <div key={it.id} style={{ paddingTop: gap, breakInside: "avoid" }}>
+            {rightDates && date ? (
+              <p className="flex items-baseline justify-between gap-3">
+                <strong style={{ color: INK }}>{primary}</strong>
+                <span className="shrink-0 text-right" style={{ color: MUTED }}>{date}</span>
+              </p>
+            ) : (
+              <p>
+                <strong style={{ color: INK }}>{primary}</strong>
+                {date && <span style={{ color: MUTED }}>{primary ? "  ·  " : ""}{date}</span>}
+              </p>
+            )}
+            {secondary && <p style={{ fontStyle: "italic", color: MUTED }}>{secondary}</p>}
             {it.details && <p>{it.details}</p>}
             {it.description && <p>{it.description}</p>}
             {bullets.length > 0 && (
-              <ul className="mt-0.5 space-y-0.5" style={{ paddingLeft: 14 }}>
+              <ul style={{ paddingLeft: 11 * PT }}>
                 {bullets.map((b: string, i: number) => (
                   <li key={i} className="relative" style={{ listStyle: "none" }}>
-                    <span className="absolute" style={{ left: -11, fontSize: base * 0.9 }} aria-hidden>
+                    <span className="absolute" style={{ left: -11 * PT, fontSize: bullet }} aria-hidden>
                       •
                     </span>
                     {b}
@@ -156,7 +264,7 @@ function SectionBody({ section: s, base, compact }: { section: Section; base: nu
                 ))}
               </ul>
             )}
-            {it.link && <p className="italic text-[#475569]">{it.link}</p>}
+            {it.link && <p style={{ fontStyle: "italic", color: MUTED }}>{it.link}</p>}
           </div>
         );
       })}
@@ -165,7 +273,7 @@ function SectionBody({ section: s, base, compact }: { section: Section; base: nu
 }
 
 /**
- * Scales the A4 document to fit its container and overlays page-break guides,
+ * Scales the page to fit its container and overlays page-break guides,
  * so users can see when content spills onto a new page.
  */
 export function ScaledPreview({
@@ -178,55 +286,58 @@ export function ScaledPreview({
   className,
 }: {
   content: ResumeContent;
-  style?: TemplateStyle;
+  style?: Partial<TemplateStyle>;
   highlightKey?: string | null;
   onPages?: (n: number) => void;
   showBreaks?: boolean;
   maxScale?: number;
   className?: string;
 }) {
+  const page = PAGE_SIZES[withDefaults(style).page_size] ?? PAGE_SIZES.a4;
   const wrap = useRef<HTMLDivElement>(null);
   const doc = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.6);
-  const [height, setHeight] = useState(PAGE_H);
+  const [scale, setScale] = useState(0.5);
+  const [height, setHeight] = useState<number>(page.h);
 
   useLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setScale(Math.min(maxScale, el.clientWidth / PAGE_W)));
+    const measure = () => setScale(Math.min(maxScale, el.clientWidth / page.w));
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [maxScale]);
+  }, [maxScale, page.w]);
 
   useEffect(() => {
     const el = doc.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setHeight(Math.max(PAGE_H, el.scrollHeight)));
+    const ro = new ResizeObserver(() => setHeight(Math.max(page.h, el.scrollHeight)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [page.h]);
 
-  const pages = Math.max(1, Math.ceil((height - 2) / PAGE_H));
+  const pages = Math.max(1, Math.ceil((height - 2) / page.h));
   useEffect(() => {
     onPages?.(pages);
   }, [pages, onPages]);
 
   return (
     <div ref={wrap} className={cn("w-full", className)}>
-      <div style={{ height: pages * PAGE_H * scale }} className="relative">
+      <div style={{ height: pages * page.h * scale }} className="relative">
         <div
-          className="absolute left-0 top-0 origin-top-left overflow-hidden rounded-[3px] bg-white shadow-[0_1px_3px_rgb(0_0_0/0.08),0_18px_50px_-18px_rgb(15_23_42/0.35)] ring-1 ring-black/5"
-          style={{ width: PAGE_W, minHeight: pages * PAGE_H, transform: `scale(${scale})` }}
+          className="paper absolute left-0 top-0 origin-top-left overflow-hidden rounded-[2px]"
+          style={{ width: page.w, minHeight: pages * page.h, transform: `scale(${scale})` }}
         >
           <div ref={doc}>
             <ResumeDocument content={content} style={style} highlightKey={highlightKey} />
           </div>
           {showBreaks &&
             Array.from({ length: pages - 1 }).map((_, i) => (
-              <div key={i} className="pointer-events-none absolute inset-x-0 flex items-center" style={{ top: (i + 1) * PAGE_H }} aria-hidden>
-                <div className="h-0 flex-1 border-t-2 border-dashed border-rose-400/70" />
-                <span className="mx-2 rounded bg-rose-500 px-2 py-0.5 text-[13px] font-semibold text-white">Page {i + 2}</span>
-                <div className="h-0 flex-1 border-t-2 border-dashed border-rose-400/70" />
+              <div key={i} className="pointer-events-none absolute inset-x-0 flex items-center" style={{ top: (i + 1) * page.h }} aria-hidden>
+                <div className="h-0 flex-1 border-t border-dashed border-[#c23a2b]/60" />
+                <span className="mx-2 rounded-sm bg-[#c23a2b] px-2 py-0.5 font-mono text-[12px] text-white">page {i + 2}</span>
+                <div className="h-0 flex-1 border-t border-dashed border-[#c23a2b]/60" />
               </div>
             ))}
         </div>

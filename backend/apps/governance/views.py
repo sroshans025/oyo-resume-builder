@@ -18,7 +18,7 @@ from apps.resumes.models import Resume, Template
 from .models import Cohort, CohortMembership, Institution, ReviewComment, ShareGrant, SupportTicket, hash_token
 from .privacy import build_export, delete_account
 
-MAX_SHARE_DAYS = 30
+MAX_SHARE_DAYS = 365
 
 
 # --- Sharing -------------------------------------------------------------------------------
@@ -38,6 +38,7 @@ class ShareGrantSerializer(serializers.ModelSerializer):
             "recipient_email",
             "scope",
             "include_contact",
+            "allow_download",
             "expires_in_days",
             "expires_at",
             "revoked_at",
@@ -185,27 +186,60 @@ def shared_by_id_comment(request, pk):
     return _add_comment(grant, request)
 
 
-def _shared_payload(grant, request):
+def _shared_content(grant) -> dict:
     content = grant.resume.get_content()
     if not grant.include_contact:
         p = content["personal"]
         content["personal"] = {**p, "email": "", "phone": "", "show_email": False, "show_phone": False}
+    return content
+
+
+def _shared_payload(grant, request):
+    content = _shared_content(grant)
     ShareGrant.objects.filter(pk=grant.pk).update(access_count=grant.access_count + 1, last_accessed_at=timezone.now())
     audit(request.user if request.user.is_authenticated else None, "share.accessed", grant)
     can_comment = grant.scope == "comment" and request.user.is_authenticated
     return Response(
         {
             "title": grant.resume.title,
-            "owner_name": grant.owner.full_name or "Infyro user",
+            "owner_name": grant.owner.full_name or "AI Resume Builder user",
             "template": grant.resume.template.slug,
-            "style": grant.resume.template.style,
+            "style": grant.resume.style,
             "content": content,
             "scope": grant.scope,
+            "allow_download": grant.allow_download,
             "expires_at": grant.expires_at,
             "can_comment": can_comment,
             "comments": CommentSerializer(grant.comments.all(), many=True).data if grant.scope == "comment" else [],
         }
     )
+
+
+@extend_schema(summary="Download a shared resume as PDF (only when the owner allowed downloads)")
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def shared_resume_pdf(request, token):
+    from django.http import HttpResponse
+
+    from apps.documents.storage import safe_filename
+    from apps.resumes.renderers import render_pdf
+
+    grant, error = _grant_for(token, request)
+    if error:
+        return error
+    if not grant.allow_download:
+        return Response(
+            {"error": {"code": "forbidden", "message": "The owner hasn't enabled downloads for this link."}}, status=403
+        )
+    content = _shared_content(grant)
+    name = content["personal"].get("full_name") or grant.resume.title
+    data, _pages = render_pdf(content, grant.resume.style, title=f"{name} — Resume")
+    audit(request.user if request.user.is_authenticated else None, "share.downloaded", grant)
+    resp = HttpResponse(data, content_type="application/pdf")
+    resp["Content-Disposition"] = f'attachment; filename="{safe_filename(f"{name} Resume", "pdf")}"'
+    resp["Cache-Control"] = "private, no-store"
+    resp["X-Content-Type-Options"] = "nosniff"
+    return resp
 
 
 @extend_schema(request=CommentSerializer, summary="Leave review feedback on a shared resume")
@@ -247,7 +281,7 @@ def shared_with_me(request):
             {
                 "id": g.pk,
                 "resume_title": g.resume.title,
-                "owner_name": g.owner.full_name or "Infyro user",
+                "owner_name": g.owner.full_name or "AI Resume Builder user",
                 "scope": g.scope,
                 "expires_at": g.expires_at,
                 "token_hint": g.token_hint,

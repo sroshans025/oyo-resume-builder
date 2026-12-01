@@ -1,0 +1,6 @@
+# Training-only dependencies for the in-house models (python -m ml.train / ml.evaluate).
+# Runtime inference needs only NumPy (in requirements.txt); scikit-learn never runs in the app.
+-r requirements-dev.txt
+scikit-learn>=1.5,<2
+scipy>=1.13
+joblib>=1.4

@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import type { EvidenceStatus, Finding, Report, Requirement } from "@/lib/types";
 import { cn, formatDateTime } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/Layout";
+import { ScoredBy } from "@/components/ui/ScoredBy";
 import { Badge, Callout, ErrorState, FullPageLoader, ProgressBar, ScoreRing } from "@/components/ui/Feedback";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Tabs, TabPanel } from "@/components/ui/Overlay";
@@ -81,6 +82,7 @@ function HealthReport({ r }: { r: Report }) {
           <details className="card group p-5 text-sm">
             <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold"><Sigma className="size-4 text-brand-500" /> How this is calculated <ChevronDown className="ml-auto size-4 transition group-open:rotate-180" /></summary>
             <p className="mt-3 leading-relaxed text-muted">{r.summary?.formula}</p>
+            <ScoredBy className="mt-3" models={r.model_versions} rulesVersion={r.rules_version} />
             <p className="mt-3 text-xs leading-relaxed text-muted">{r.summary?.disclaimer}</p>
           </details>
         </aside>
@@ -120,7 +122,7 @@ function FindingCard({ f, onToggle, resolved }: { f: Finding; onToggle: () => vo
   return (
     <li className={cn("card overflow-hidden", resolved && "opacity-70")}>
       <button className="flex w-full items-start gap-3 px-5 py-4 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <span className="mt-0.5 font-display text-xs font-bold text-faint tabular-nums">#{f.priority}</span>
+        <span className="mt-0.5 font-mono text-xs font-medium text-faint tabular-nums">#{f.priority}</span>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
             <span className="font-medium">{f.title}</span>
@@ -200,6 +202,7 @@ function MatchReport({ r }: { r: Report }) {
           <details className="card group p-5 text-sm">
             <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold"><Sigma className="size-4 text-brand-500" /> How this is calculated <ChevronDown className="ml-auto size-4 transition group-open:rotate-180" /></summary>
             <p className="mt-3 leading-relaxed text-muted">{r.summary?.formula}</p>
+            <ScoredBy className="mt-3" models={r.model_versions} rulesVersion={r.rules_version} />
             <p className="mt-3 text-xs text-muted">{r.summary?.disclaimer}</p>
           </details>
           {r.summary?.jd_warnings?.map((w: string) => <Callout key={w} tone="info">{w}</Callout>)}

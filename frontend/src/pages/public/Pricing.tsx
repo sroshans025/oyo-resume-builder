@@ -46,7 +46,7 @@ export default function Pricing() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
       <div className="mx-auto max-w-2xl text-center">
         <p className="eyebrow">Pricing</p>
-        <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Plans that grow with your search</h1>
+        <h1 className="mt-3 display text-[44px] leading-[1.05] sm:text-[52px]">Plans that grow with your search</h1>
         <p className="mt-4 text-muted">Every plan keeps the same principles: your data is private, AI never invents facts, and scores are explained.</p>
       </div>
       <Callout tone="info" className="mx-auto mt-8 max-w-2xl" title="Prices are not yet set">
@@ -55,20 +55,20 @@ export default function Pricing() {
       </Callout>
       <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         {PLANS.map((p) => (
-          <div key={p.name} className={`card relative flex flex-col p-6 ${p.highlight ? "ring-2 ring-brand-500" : ""}`}>
+          <div key={p.name} className={`card relative flex flex-col p-6 ${p.highlight ? "ring-1 ring-fg border-fg" : ""}`}>
             {p.highlight && (
-              <span className="absolute -top-3 left-6 rounded-full bg-brand-500 px-2.5 py-0.5 text-[11px] font-semibold text-white">Most popular</span>
+              <span className="absolute -top-3 left-6 rounded-full bg-ink text-ink-fg px-2.5 py-0.5 text-[11px] font-semibold">Most popular</span>
             )}
             <h2 className="text-lg font-semibold">{p.name}</h2>
             <p className="mt-1 min-h-10 text-sm text-muted">{p.audience}</p>
-            <p className="mt-4 font-display text-2xl font-bold">
+            <p className="mt-4 font-mono text-2xl font-medium">
               {p.name === "Free" ? "£0" : "TBC"}
               <span className="ml-1 text-xs font-medium text-muted">{p.name === "Free" ? "forever" : "placeholder"}</span>
             </p>
             <ul className="mt-5 flex-1 space-y-2.5 text-sm">
               {p.features.map((f) => (
                 <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden /> {f}
+                  <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden /> {f}
                 </li>
               ))}
             </ul>

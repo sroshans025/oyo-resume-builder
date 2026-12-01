@@ -32,7 +32,7 @@ def dispatch_for(user=None) -> int:
         if profile is not None and profile.notify_email_reminders:
             send_mail(
                 f"Reminder: {r.title}",
-                f"Your Infyro reminder is due: {r.title}\n\nManage notification preferences: {settings.FRONTEND_URL}/app/settings",
+                f"Your AI Resume Builder reminder is due: {r.title}\n\nManage notification preferences: {settings.FRONTEND_URL}/app/settings",
                 settings.DEFAULT_FROM_EMAIL,
                 [r.owner.email],
                 fail_silently=True,

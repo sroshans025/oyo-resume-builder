@@ -14,22 +14,23 @@ export function AIStatusPill() {
   const { data } = useAIStatus();
   if (!data) return null;
   const live = data.mode === "ai" && data.consent;
-  const text = data.mode === "offline" ? "Offline assistant" : data.consent ? "Live AI" : "AI · consent off";
+  const text = data.mode === "offline" ? "Offline assistant" : data.consent ? "Extra assistant on" : "Extra assistant · consent off";
   const tip =
     data.mode === "offline"
-      ? "No AI provider is configured. Writing help uses transparent rule-based suggestions built only from your input."
+      ? "Writing help comes from the built-in offline assistant: transparent suggestions built only from your input. Nothing is sent to an external AI service."
       : data.consent
-        ? `Live AI is on (${data.label}). Only the text needed for each request is sent. ${data.usage.used}/${data.usage.limit} requests today.`
-        : "A live AI provider is available, but you haven't consented to sending content. You'll get offline suggestions until you enable it in Settings.";
+        ? `An additional writing assistant is on (${data.label}). ${data.usage.used}/${data.usage.limit} requests today.`
+        : "An additional writing assistant is available, but you haven't consented to it. You'll get offline suggestions until you enable it in Settings.";
   return (
     <Tooltip content={tip} side="bottom">
       <Link
         to="/app/settings?tab=privacy"
         className={cn(
-          "hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition sm:inline-flex",
-          live ? "border-brand-500/25 bg-brand-soft text-brand-fg" : "border-line bg-surface text-muted hover:text-fg",
+          "hidden h-7 items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition sm:inline-flex",
+          live ? "border-brand-500/25 bg-brand-soft text-brand-fg" : "border-line bg-surface text-muted hover:border-line-strong hover:text-fg",
         )}
       >
+        <span className={cn("size-1.5 rounded-full", live ? "bg-brand-500" : "bg-faint")} aria-hidden />
         {live ? <Sparkles className="size-3.5" /> : <Cpu className="size-3.5" />}
         {text}
       </Link>

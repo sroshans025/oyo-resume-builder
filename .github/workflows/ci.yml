@@ -42,6 +42,25 @@ jobs:
           SECURE_COOKIES: "1"
       - run: pytest
 
+  ml:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DJANGO_SECRET_KEY: ci-only-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements-ml.txt
+      - run: pip install -r requirements-dev.txt -r requirements-ml.txt
+      - run: python -m ml.train all --scale 0.05 --out "$RUNNER_TEMP/ml"
+      - run: python -m ml.evaluate --smoke --root "$RUNNER_TEMP/ml" --no-record
+      - run: pytest apps/intelligence apps/documents apps/career tests/test_ml_data.py
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

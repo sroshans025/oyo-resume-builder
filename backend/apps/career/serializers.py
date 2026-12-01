@@ -155,7 +155,9 @@ class PortfolioProjectSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "link_verification", "created_at", "updated_at"]
 
     def get_link_verification(self, obj):
-        return "Links are stored as you entered them. Infyro does not visit or verify repositories or websites."
+        return (
+            "Links are stored as you entered them. AI Resume Builder does not visit or verify repositories or websites."
+        )
 
     def validate_tools(self, v):
         if not isinstance(v, list) or len(v) > 30:

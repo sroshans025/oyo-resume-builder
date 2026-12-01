@@ -1,4 +1,4 @@
-"""Django settings for the Infyro AI Resume API.
+"""Django settings for the AI Resume Builder API (Infyro).
 
 All environment-specific values are read from environment variables (see
 `.env.example`). Development defaults are safe for local use only.
@@ -114,6 +114,7 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT.mkdir(exist_ok=True)  # WhiteNoise warns at startup when the folder is missing
 
 # Private file storage. Files are never served by a public URL; downloads go
 # through signed, expiring, owner-checked API links.
@@ -178,7 +179,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Infyro AI Resume API",
+    "TITLE": "AI Resume Builder API (Infyro)",
     "DESCRIPTION": "REST API for resumes, analysis, job matching, applications, interview practice and career planning.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
@@ -207,15 +208,24 @@ CELERY_BEAT_SCHEDULE = {
     "purge-expired-files": {"task": "apps.documents.tasks.purge_expired_files", "schedule": 3600.0},
 }
 
+
+# --- In-house ML models (docs/ML.md) -------------------------------------------------------
+# Off by default. When on, a model is used only if listed in ML_MODELS ("m1,m2", "gated" =
+# every model whose artefact passed its evaluation gate, or "all"), its artefact loads and
+# verifies, and the prediction clears its threshold. Otherwise the rule-based code decides.
+ML_ENABLED = env_bool("ML_ENABLED", False)
+ML_MODELS = os.getenv("ML_MODELS", "gated")
+ML_ARTEFACT_DIR = os.getenv("ML_ARTEFACT_DIR", "")
+ML_THRESHOLDS = {
+    key: float(os.getenv(f"ML_THRESHOLD_{key.upper()}", default))
+    for key, default in __import__("ml.config", fromlist=["DEFAULT_THRESHOLDS"]).DEFAULT_THRESHOLDS.items()
+}
+
 # --- AI provider ---------------------------------------------------------------
-AI_PROVIDER = os.getenv("AI_PROVIDER", "offline").strip().lower()  # offline | anthropic
-AI_MODEL = os.getenv("AI_MODEL", "claude-opus-5-5")
-AI_EFFORT = os.getenv("AI_EFFORT", "medium")
-AI_TIMEOUT_SECONDS = float(os.getenv("AI_TIMEOUT_SECONDS", 45))
-AI_MAX_RETRIES = int(os.getenv("AI_MAX_RETRIES", 2))
-AI_MAX_OUTPUT_TOKENS = int(os.getenv("AI_MAX_OUTPUT_TOKENS", 4000))
+# Writing help comes from the built-in offline assistant. AI_PROVIDER selects a registered provider
+# (apps.intelligence.ai.provider.REGISTRY); "offline" is the default and the only one shipped.
+AI_PROVIDER = os.getenv("AI_PROVIDER", "offline").strip().lower()
 AI_DAILY_REQUEST_LIMIT = int(os.getenv("AI_DAILY_REQUEST_LIMIT", 100))
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 
 # --- Email ---------------------------------------------------------------------
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
@@ -224,7 +234,7 @@ EMAIL_PORT = int(os.getenv("EMAIL_PORT", 587))
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Infyro <no-reply@localhost>")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "AI Resume Builder by Infyro <no-reply@localhost>")
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 2
 
 # --- Logging: no request bodies or resume content is ever logged ---------------

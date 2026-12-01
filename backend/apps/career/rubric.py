@@ -36,6 +36,40 @@ def _words(text):
     return [w.rstrip(".'-") for w in re.findall(r"[a-z][a-z+#.'-]*", text.lower())]
 
 
+def _model_star(sentences: list[str]) -> tuple[dict, int, dict] | None:
+    """Per-sentence STAR labels from the in-house detector (M6), falling back to the rubric
+    regexes sentence by sentence when the model isn't confident. None when M6 is unavailable."""
+    from apps.intelligence import ml_runtime
+
+    pred = ml_runtime.predictor("m6")
+    if pred is None or not sentences:
+        return None
+    from ml.models.m6_star import rule_label
+
+    thr = ml_runtime.threshold("m6")
+    star = {"situation": False, "task": False, "action": False, "result": False}
+    i_actions, used_model, labelled = 0, 0, []
+    for i, sentence in enumerate(sentences):
+        res = ml_runtime.safe_call(
+            "m6", lambda p, s=sentence, k=i: p.label(s, round(k / max(1, len(sentences) - 1), 3))
+        )
+        if res is not None and res[1] >= thr:
+            label, engine = res[0], "model"
+            used_model += 1
+        else:
+            label, engine = rule_label(sentence), "rules"
+        labelled.append({"text": sentence[:200], "label": label, "engine": engine})
+        if label in star:
+            star[label] = True
+        if label == "action" and re.search(r"\bI\b", sentence):
+            i_actions += 1
+    engine = ml_runtime.decision("m6", 1.0).as_dict() if used_model else {"engine": "rules"}
+    if used_model:
+        engine.pop("confidence", None)
+        engine["sentences_by_model"] = used_model
+    return star, i_actions, {**engine, "sentences": labelled}
+
+
 def score_answer(question: str, answer: str, focus_terms: list[str] | None = None) -> dict:
     words = _words(answer)
     n = len(words)
@@ -57,12 +91,17 @@ def score_answer(question: str, answer: str, focus_terms: list[str] | None = Non
         }
     )
 
-    star = {
-        "situation": bool(SITUATION.search(answer)),
-        "task": bool(TASK.search(answer)),
-        "action": bool(ACTION.search(answer)),
-        "result": bool(RESULT.search(answer)),
-    }
+    modelled = _model_star(sentences)
+    if modelled is not None:
+        star, model_i_actions, engine = modelled
+    else:
+        star = {
+            "situation": bool(SITUATION.search(answer)),
+            "task": bool(TASK.search(answer)),
+            "action": bool(ACTION.search(answer)),
+            "result": bool(RESULT.search(answer)),
+        }
+        engine = {"engine": "rules"}
     structure = 1 + sum(star.values())
     criteria.append(
         {
@@ -78,7 +117,7 @@ def score_answer(question: str, answer: str, focus_terms: list[str] | None = Non
 
     numbers = len(re.findall(r"\d", answer))
     specifics = len(re.findall(r"\b[A-Z][a-zA-Z+#.]{2,}\b", answer)) + numbers
-    i_actions = len(ACTION.findall(answer))
+    i_actions = model_i_actions if modelled is not None else len(ACTION.findall(answer))
     ev = 1 + min(2, specifics // 3) + min(2, i_actions)
     criteria.append(
         {
@@ -144,4 +183,5 @@ def score_answer(question: str, answer: str, focus_terms: list[str] | None = Non
         "needs_concrete_example": needs_example,
         "follow_ups": follow_ups,
         "disclaimer": "Practice guidance based on observable features of your text — not a hiring prediction.",
+        "engine": engine,
     }

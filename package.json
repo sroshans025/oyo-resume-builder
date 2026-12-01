@@ -1,0 +1,20 @@
+{
+  "name": "infyro-ai-resume-builder",
+  "private": true,
+  "version": "2.0.0",
+  "description": "AI Resume Builder by Infyro — resume builder, ATS checker and job-search workspace (Django API + React app)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "setup": "node scripts/dev.mjs --setup-only",
+    "start": "node scripts/dev.mjs --prod",
+    "build": "npm --prefix frontend run build",
+    "lint": "node scripts/tasks.mjs lint",
+    "test": "node scripts/tasks.mjs test",
+    "check": "node scripts/tasks.mjs check",
+    "seed:demo": "node scripts/dev.mjs --setup-only --seed"
+  }
+}

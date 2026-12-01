@@ -44,6 +44,8 @@ class ProfileSerializer(serializers.ModelSerializer):
             "onboarding_completed",
             "ai_consent",
             "ai_consent_at",
+            "ml_training_consent",
+            "ml_training_consent_at",
             "show_contact_in_shares",
             "notify_in_app",
             "notify_email_reminders",
@@ -54,7 +56,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "completion",
             "updated_at",
         ]
-        read_only_fields = ["ai_consent_at", "updated_at"]
+        read_only_fields = ["ai_consent_at", "ml_training_consent_at", "updated_at"]
         extra_kwargs = {
             "followup_days": {"min_value": 1, "max_value": 60},
             "weekly_application_goal": {"min_value": 0, "max_value": 100},
@@ -84,6 +86,8 @@ class ProfileSerializer(serializers.ModelSerializer):
 
         if "ai_consent" in validated and validated["ai_consent"] != instance.ai_consent:
             instance.ai_consent_at = timezone.now() if validated["ai_consent"] else None
+        if "ml_training_consent" in validated and validated["ml_training_consent"] != instance.ml_training_consent:
+            instance.ml_training_consent_at = timezone.now() if validated["ml_training_consent"] else None
         return super().update(instance, validated)
 
 

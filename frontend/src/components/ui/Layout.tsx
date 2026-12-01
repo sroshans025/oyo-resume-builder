@@ -2,20 +2,18 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTheme } from "@/lib/auth";
 
-export function Logo({ className, to = "/", variant }: { className?: string; to?: string; variant?: "light" | "dark" }) {
-  const { resolved } = useTheme();
-  const v = variant ?? (resolved === "dark" ? "dark" : "light");
+/** Brand mark + wordmark. The mark is the supplied logo; the word is set in type so it adapts to the theme. */
+export function Logo({ className, to = "/", compact }: { className?: string; to?: string; compact?: boolean; variant?: "light" | "dark" }) {
   return (
-    <Link to={to} className={cn("inline-flex shrink-0 items-center", className)} aria-label="Infyro home">
-      <img
-        src={v === "dark" ? "/brand/infyro-logo-dark.png" : "/brand/infyro-logo.png"}
-        alt="Infyro"
-        className="h-7 w-auto"
-        width={86}
-        height={28}
-      />
+    <Link to={to} className={cn("group inline-flex shrink-0 items-center gap-2", className)} aria-label="AI Resume Builder by Infyro — home">
+      <img src="/brand/infyro-mark.png" alt="" className="size-6 transition-transform duration-300 group-hover:-rotate-6" width={24} height={24} />
+      {!compact && (
+        <span className="flex flex-col leading-none">
+          <span className="text-[15.5px] font-semibold tracking-[-0.02em] text-fg">AI Resume Builder</span>
+          <span className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">by Infyro</span>
+        </span>
+      )}
     </Link>
   );
 }
@@ -34,10 +32,10 @@ export function PageHeader({
   crumbs?: { label: string; to?: string }[];
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="mb-7 flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="mb-2">
+          <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1 text-xs text-muted">
               {crumbs.map((c, i) => (
                 <li key={i} className="flex items-center gap-1">
@@ -56,9 +54,9 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        {eyebrow && <p className="eyebrow mb-1.5">{eyebrow}</p>}
-        <h1 className="text-2xl font-bold sm:text-[28px]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>}
+        {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+        <h1 className="display text-[34px] leading-[1.05] sm:text-[40px]">{title}</h1>
+        {description && <p className="mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -75,29 +73,40 @@ export function Card({ className, children, as: As = "div", ...rest }: { classNa
 
 export function CardHeader({ title, description, action, className }: { title: ReactNode; description?: ReactNode; action?: ReactNode; className?: string }) {
   return (
-    <div className={cn("flex items-start justify-between gap-3 border-b border-line px-5 py-4", className)}>
+    <div className={cn("flex items-start justify-between gap-3 border-b border-line px-5 py-3.5", className)}>
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold">{title}</h2>
-        {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
+        <h2 className="text-[14px] font-semibold">{title}</h2>
+        {description && <p className="mt-0.5 text-[12.5px] text-muted">{description}</p>}
       </div>
       {action}
     </div>
   );
 }
 
-export function Stat({ label, value, hint, to }: { label: string; value: ReactNode; hint?: ReactNode; to?: string }) {
+export function Stat({ label, value, hint, to, className }: { label: string; value: ReactNode; hint?: ReactNode; to?: string; className?: string }) {
   const body = (
     <>
-      <p className="text-xs font-medium text-muted">{label}</p>
-      <p className="mt-1.5 font-display text-2xl font-bold tabular-nums">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      <p className="eyebrow">{label}</p>
+      <p className="mt-3 font-mono text-[28px] font-medium leading-none tracking-tight tabular-nums">{value}</p>
+      {hint && <p className="mt-2 text-xs text-muted">{hint}</p>}
     </>
   );
   return to ? (
-    <Link to={to} className="card block p-4 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
+    <Link to={to} className={cn("card block p-4 transition hover:border-line-strong", className)}>
       {body}
     </Link>
   ) : (
-    <div className="card p-4">{body}</div>
+    <div className={cn("card p-4", className)}>{body}</div>
+  );
+}
+
+/** Small mono section label with a hairline, used to structure dense pages. */
+export function SectionLabel({ children, action, className }: { children: ReactNode; action?: ReactNode; className?: string }) {
+  return (
+    <div className={cn("mb-3 flex items-center gap-3", className)}>
+      <h2 className="eyebrow shrink-0">{children}</h2>
+      <span className="h-px flex-1 bg-line" aria-hidden />
+      {action}
+    </div>
   );
 }

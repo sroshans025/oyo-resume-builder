@@ -23,7 +23,7 @@ from apps.resumes.content import iter_evidence_units
 from . import lexicon
 from .health import months_between, parse_date
 
-MATCH_RULES_VERSION = "match-1.1"
+MATCH_RULES_VERSION = "match-1.2"  # 1.2: optional in-house models (M2 parsing, M4 related skills)
 WEIGHTS = {"required": 2.0, "unspecified": 1.5, "preferred": 1.0}
 POINTS = {"demonstrated": 1.0, "partial": 0.6, "verify": 0.3, "not_found": 0.0}
 STATUS_LABELS = {
@@ -130,7 +130,7 @@ def _category(text: str, skills: list[str]) -> str:
     return "skill" if skills else "other"
 
 
-def parse_job_description(text: str, title: str = "") -> dict:
+def rule_parse_job_description(text: str, title: str = "") -> dict:
     lines = [ln.strip() for ln in text.replace("\r", "").split("\n")]
     section = None
     responsibilities, requirements = [], []
@@ -246,6 +246,167 @@ def parse_job_description(text: str, title: str = "") -> dict:
     }
 
 
+def parse_job_description(text: str, title: str = "") -> dict:
+    """Parses a job description. Uses the in-house requirement classifier (M2) when it is
+    enabled and loads; otherwise — and identically to before — the heading/cue rules.
+    The skill tagger (M3), when enabled, then adds skills the lexicon doesn't know."""
+    from . import ml_runtime
+
+    pred = ml_runtime.predictor("m2")
+    parsed = None
+    if pred is not None:
+        try:
+            parsed = _model_parse_job_description(pred, text, title, ml_runtime.threshold("m2"))
+        except Exception as exc:  # never let a model problem break parsing
+            import logging
+
+            logging.getLogger(__name__).warning("ml: m2 parse failed (%s); using rules", type(exc).__name__)
+    if parsed is None:
+        parsed = {**rule_parse_job_description(text, title), "engine": {"m2": None}}
+    return _augment_skills(parsed)
+
+
+def _augment_skills(parsed: dict) -> dict:
+    """Adds confident skill-tagger (M3) spans that the lexicon missed to each requirement.
+    Lexicon skills are never removed; the fact checker keeps using the lexicon only."""
+    from . import ml_runtime
+
+    tagger = ml_runtime.predictor("m3")
+    if tagger is None:
+        return parsed
+    from ml.models.m3_skill_tagger import deployed_spans, lexicon_spans
+
+    thr = ml_runtime.threshold("m3")
+    added_any = False
+    for req in parsed["requirements"]:
+        if req["text"].startswith("Mentions "):
+            continue
+        spans = ml_runtime.safe_call("m3", lambda p, t=req["text"]: deployed_spans(p, t, thr))
+        if not spans:
+            continue
+        lex = set(lexicon_spans(req["text"]))
+        extra = []
+        for s, e in spans:
+            name = req["text"][s:e].strip(" .,;:")
+            if (s, e) not in lex and len(name) >= 2 and name.lower() not in {x.lower() for x in req["skills"] + extra}:
+                extra.append(name)
+        if extra:
+            added_any = True
+            req["skills"] = req["skills"] + extra
+            req.setdefault("engine", {"kind": "rules", "category": "rules"})["skills_by_model"] = extra
+            if req["category"] == "other":
+                req["category"] = "skill"
+    if added_any:
+        rank = {"required": 0, "unspecified": 1, "preferred": 2}
+        kinds: dict[str, str] = {}
+        for r in parsed["requirements"]:
+            for sk in r["skills"]:
+                if sk not in kinds or rank[r["kind"]] < rank[kinds[sk]]:
+                    kinds[sk] = r["kind"]
+        parsed["skills"] = {
+            k: sorted(s for s, v in kinds.items() if v == k) for k in ("required", "preferred", "unspecified")
+        }
+    parsed["engine"] = {**parsed.get("engine", {}), "m3": ml_runtime.versions().get("m3") if added_any else None}
+    return parsed
+
+
+def _model_parse_job_description(pred, text: str, title: str, threshold: float) -> dict:
+    from ml.models.m2_requirement import decode, rule_lines
+
+    from . import ml_runtime
+
+    lines = []
+    for raw in text.replace("\r", "").split("\n"):
+        line = raw.strip()
+        if not line:
+            continue
+        if len(line) > 220 and not BULLET_RE.match(line):
+            lines.extend(p for p in re.split(r"(?<=[.;!?])\s+(?=[A-Z])", line) if p.strip())
+        else:
+            lines.append(line)
+    decided = decode(pred, lines, threshold, rule_lines(lines))
+    responsibilities, requirements, heading = [], [], ""
+    version = ml_runtime.versions().get("m2")
+    for line, d in zip(lines, decided, strict=True):
+        if d["kind"] == "heading":
+            heading = line
+            continue
+        clean = BULLET_RE.sub("", line).strip().rstrip(";")
+        if len(clean) < 3:
+            continue
+        engine = {"kind": d["kind_engine"], "category": d["category_engine"]}
+        if "model" in engine.values():
+            engine.update(model="m2", version=version)
+        if d["kind"] == "responsibility":
+            responsibilities.append(clean[:400])
+        elif d["kind"] in ("required", "preferred"):
+            # Without a heading or an explicit cue the description doesn't say — keep that honest.
+            kind = d["kind"] if (d["kind"] == "preferred" or heading or REQ_INLINE.search(clean)) else "unspecified"
+            skills = lexicon.find_skills(clean)
+            years = YEARS_RE.search(clean)
+            category = d["category"]
+            if category == "experience" and not years:
+                category = _category(clean, skills)  # the matcher needs a number of years for "experience"
+            requirements.append(
+                {
+                    "id": f"r{len(requirements) + 1}",
+                    "text": clean[:400],
+                    "kind": kind,
+                    "skills": skills,
+                    "category": category,
+                    "years": int(years.group(1)) if years else None,
+                    "engine": engine,
+                }
+            )
+    covered = {s for r in requirements for s in r["skills"]}
+    for sk in lexicon.find_skills(text):
+        if sk not in covered:
+            requirements.append(
+                {
+                    "id": f"r{len(requirements) + 1}",
+                    "text": f"Mentions {sk}",
+                    "kind": "unspecified",
+                    "skills": [sk],
+                    "category": _category(sk, [sk]),
+                    "years": None,
+                    "engine": {"kind": "rules", "category": "rules"},
+                }
+            )
+    base = rule_parse_job_description(text, title)  # role title, mention counts and warnings logic stay shared
+    skill_kind: dict[str, str] = {}
+    rank = {"required": 0, "unspecified": 1, "preferred": 2}
+    for r in requirements:
+        for sk in r["skills"]:
+            if sk not in skill_kind or rank[r["kind"]] < rank[skill_kind[sk]]:
+                skill_kind[sk] = r["kind"]
+    warnings = [w for w in base["warnings"] if not w.startswith("No specific requirements")]
+    distinction = any(r["kind"] != "unspecified" for r in requirements)
+    if not distinction and not any(w.startswith("The description doesn't distinguish") for w in warnings):
+        warnings.append(
+            "The description doesn't distinguish required from preferred qualifications, so all are treated equally."
+        )
+    if distinction:
+        warnings = [w for w in warnings if not w.startswith("The description doesn't distinguish")]
+    if not requirements:
+        warnings.append(
+            "No specific requirements were recognised. Paste the full description including the requirements list."
+        )
+    return {
+        **base,
+        "responsibilities": responsibilities[:25],
+        "requirements": requirements[:60],
+        "skills": {
+            "required": sorted(s for s, k in skill_kind.items() if k == "required"),
+            "preferred": sorted(s for s, k in skill_kind.items() if k == "preferred"),
+            "unspecified": sorted(s for s, k in skill_kind.items() if k == "unspecified"),
+        },
+        "skill_mentions": {s: len(lexicon.pattern_for(s).findall(text)) for s in skill_kind},
+        "distinction_supported": distinction,
+        "warnings": warnings,
+        "engine": {"m2": version},
+    }
+
+
 # --- Matching ---------------------------------------------------------------------------
 CONTEXT_TYPES = {
     "experience",
@@ -296,6 +457,23 @@ def match_resume(content: dict, jd: dict) -> dict:
     units = list(iter_evidence_units(content))
     months = experience_months(content)
     results = []
+    from . import ml_runtime
+
+    m4 = ml_runtime.predictor("m4")
+    m4_used = False
+
+    def related_candidates(skill: str) -> tuple[list[str], set[str]]:
+        """Curated related skills first, then confident in-house embedding neighbours (M4).
+        Returns (candidates, the subset suggested by the model)."""
+        curated = list(lexicon.related(skill))
+        if m4 is None:
+            return curated, set()
+        from ml.models.m4_embeddings import deployed_related
+
+        cands = ml_runtime.safe_call("m4", lambda p: deployed_related(p, skill, ml_runtime.threshold("m4")))
+        if cands is None:
+            return curated, set()
+        return cands, {c for c in cands if c not in curated}
 
     def find(skill):
         pat = lexicon.pattern_for(skill)
@@ -322,16 +500,22 @@ def match_resume(content: dict, jd: dict) -> dict:
                 notes.append(f"{skill} is listed, but no example of using it was found.")
             else:
                 rel_found = []
-                for rel in lexicon.related(skill):
+                candidates, by_model = related_candidates(skill)
+                for rel in candidates:
                     rc, rl = find(rel)
                     if rc or rl:
                         rel_found.append(rel)
                         evidence.extend((rc or rl)[:1])
                 if rel_found:
+                    # Semantic (model) relations can only ever yield "verify", never "demonstrated".
                     skill_status[skill] = "verify"
                     statuses.append("verify")
+                    suggested = [r for r in rel_found[:3] if r in by_model]
+                    if suggested:
+                        m4_used = True
                     notes.append(
                         f"No direct mention of {skill}; related evidence: {', '.join(rel_found[:3])}. Confirm whether this covers it."
+                        + (f" ({', '.join(suggested)} suggested by Infyro's skill model.)" if suggested else "")
                     )
                 else:
                     skill_status[skill] = "not_found"
@@ -422,6 +606,10 @@ def match_resume(content: dict, jd: dict) -> dict:
         "checklist": tailoring_checklist(content, jd, results),
         "formula": MATCH_FORMULA,
         "rules_version": MATCH_RULES_VERSION,
+        "model_versions": {
+            **{k: v for k, v in (jd.get("engine") or {}).items() if v},
+            **({"m4": ml_runtime.versions().get("m4", "?")} if m4_used else {}),
+        },
     }
 
 

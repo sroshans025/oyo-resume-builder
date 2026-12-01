@@ -149,6 +149,7 @@ class ReportViewSet(
                 summary=result["summary"],
                 extracted_preview=result["extracted_preview"],
                 rules_version=result["rules_version"],
+                model_versions=result.get("model_versions", {}),
             )
         else:
             doc = UploadedDocument.objects.filter(owner=request.user, pk=s.validated_data["upload_id"]).first()
@@ -172,6 +173,7 @@ class ReportViewSet(
                 summary=result["summary"],
                 extracted_preview=result["extracted_preview"],
                 rules_version=result["rules_version"],
+                model_versions=result.get("model_versions", {}),
             )
         audit(request.user, "analysis.health_run", report)
         return Response(ReportDetailSerializer(report).data, status=status.HTTP_201_CREATED)
@@ -224,6 +226,7 @@ class ReportViewSet(
                     "distinction_supported": jd.parsed.get("distinction_supported", False),
                 },
                 rules_version=result["rules_version"],
+                model_versions=result.get("model_versions", {}),
             )
         audit(request.user, "analysis.match_run", report)
         return Response(ReportDetailSerializer(report).data, status=status.HTTP_201_CREATED)

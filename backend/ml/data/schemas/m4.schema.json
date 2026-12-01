@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "M4 related-skill judgement",
+ "type": "object",
+ "properties": {
+  "skill": {
+   "type": "string"
+  },
+  "related": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source": {
+   "enum": [
+    "hand"
+   ]
+  },
+  "split": {
+   "enum": [
+    "test"
+   ]
+  }
+ },
+ "required": [
+  "skill",
+  "related",
+  "source",
+  "split"
+ ]
+}

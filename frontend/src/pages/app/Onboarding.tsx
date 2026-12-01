@@ -78,7 +78,7 @@ export default function Onboarding() {
             {step === 0 && (
               <div className="space-y-5">
                 <div>
-                  <h1 className="text-2xl font-bold">What role are you aiming for?</h1>
+                  <h1 className="display text-[32px] leading-tight">What role are you aiming for?</h1>
                   <p className="mt-1 text-sm text-muted">Add up to five. You can change these any time.</p>
                 </div>
                 <Field label="Your name" required>{(id) => <Input id={id} value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />}</Field>
@@ -90,7 +90,7 @@ export default function Onboarding() {
             )}
             {step === 1 && (
               <div>
-                <h1 className="text-2xl font-bold">Where are you in your career?</h1>
+                <h1 className="display text-[32px] leading-tight">Where are you in your career?</h1>
                 <p className="mt-1 text-sm text-muted">This adjusts suggestions — for example, freshers get project-first guidance.</p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Experience level">
                   {LEVELS.map(([v, l, d]) => (
@@ -105,7 +105,7 @@ export default function Onboarding() {
             )}
             {step === 2 && (
               <div>
-                <h1 className="text-2xl font-bold">What would you like to do first?</h1>
+                <h1 className="display text-[32px] leading-tight">What would you like to do first?</h1>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Starting point">
                   {WORKFLOWS.map(([v, l, d, Icon]) => (
                     <button key={v} type="button" role="radio" aria-checked={form.preferred_workflow === v} onClick={() => setForm({ ...form, preferred_workflow: v })}
@@ -120,13 +120,13 @@ export default function Onboarding() {
             {step === 3 && (
               <div className="space-y-5">
                 <div>
-                  <h1 className="text-2xl font-bold">Your privacy choices</h1>
+                  <h1 className="display text-[32px] leading-tight">Your privacy choices</h1>
                   <p className="mt-1 text-sm text-muted">Optional. You can change these later in Settings.</p>
                 </div>
-                <Switch checked={form.ai_consent} onCheckedChange={(v) => setForm({ ...form, ai_consent: v })} label="Allow live AI processing"
-                  description="If this workspace has an AI provider configured, the text needed for each request you trigger is sent to it. Without consent, a rule-based offline assistant is used instead." />
+                <Switch checked={form.ai_consent} onCheckedChange={(v) => setForm({ ...form, ai_consent: v })} label="Allow optional writing assistants"
+                  description="Writing help uses Infyro's built-in offline assistant, which never sends your content anywhere. If an additional assistant is ever enabled for this workspace, it is used only with this consent. Without it, the offline assistant is used instead." />
                 <Switch checked={form.notify_in_app} onCheckedChange={(v) => setForm({ ...form, notify_in_app: v })} label="In-app reminders" description="Show reminders you create for follow-ups, deadlines and interviews." />
-                <Callout tone="info">AI suggestions are always drafts. Infyro never adds experience, skills, dates or metrics you didn't provide.</Callout>
+                <Callout tone="info">AI suggestions are always drafts. AI Resume Builder never adds experience, skills, dates or metrics you didn't provide.</Callout>
               </div>
             )}
           </motion.div>

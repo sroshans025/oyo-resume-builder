@@ -40,6 +40,9 @@ class Resume(TimeStampedModel):
     template = models.ForeignKey(Template, on_delete=models.PROTECT, related_name="resumes")
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
     personal = models.JSONField(default=C.default_personal)
+    design = models.JSONField(
+        default=dict, blank=True, help_text="Per-resume overrides of the template style (fonts, colours, layout)."
+    )
     revision = models.PositiveIntegerField(default=1, help_text="Optimistic-concurrency counter for autosave.")
     source = models.CharField(max_length=20, default="scratch")  # scratch | upload | copy | sample
     copied_from = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="copies")
@@ -52,10 +55,16 @@ class Resume(TimeStampedModel):
         return self.title
 
     # --- content helpers -----------------------------------------------------------
+    @property
+    def style(self) -> dict:
+        """Template style with this resume's design overrides applied."""
+        return C.effective_style(self.template.style, self.design)
+
     def get_content(self) -> dict:
+        # Sorted in Python so a prefetch_related("sections") cache is reused.
+        ordered = sorted(self.sections.all(), key=lambda s: (s.order, s.id))
         sections = [
-            {"key": s.key, "type": s.type, "title": s.title, "visible": s.visible, "data": s.data}
-            for s in self.sections.all().order_by("order", "id")
+            {"key": s.key, "type": s.type, "title": s.title, "visible": s.visible, "data": s.data} for s in ordered
         ]
         return {"personal": self.personal, "sections": sections}
 
@@ -96,7 +105,9 @@ class Resume(TimeStampedModel):
         """Create an immutable version of the current draft. With dedupe, the
         latest version is reused when content is unchanged."""
         content = self.get_content()
-        digest = C.content_hash({"template": self.template.slug, **content})
+        # Design is only hashed when set, so versions made before design overrides existed still dedupe.
+        design = {"design": self.design} if self.design else {}
+        digest = C.content_hash({"template": self.template.slug, **design, **content})
         latest = self.versions.order_by("-number").first()
         if dedupe and latest and latest.content_hash == digest and reason != "manual":
             return latest
@@ -107,6 +118,7 @@ class Resume(TimeStampedModel):
             content=content,
             content_hash=digest,
             template_slug=self.template.slug,
+            design=self.design or {},
             reason=reason,
             label=label[:120],
             change_summary=change_summary[:500],
@@ -146,6 +158,7 @@ class ResumeVersion(models.Model):
     change_summary = models.CharField(max_length=500, blank=True)
     reason = models.CharField(max_length=20, choices=Reason.choices, default=Reason.MANUAL)
     template_slug = models.SlugField(blank=True)
+    design = models.JSONField(default=dict, blank=True)
     content = models.JSONField()
     content_hash = models.CharField(max_length=64, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)

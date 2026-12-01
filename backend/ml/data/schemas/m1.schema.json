@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "M1 section line",
+ "type": "object",
+ "properties": {
+  "text": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source": {
+   "enum": [
+    "synthetic",
+    "hand",
+    "opted_in"
+   ]
+  },
+  "split": {
+   "enum": [
+    "train",
+    "dev",
+    "test"
+   ]
+  },
+  "label": {
+   "enum": [
+    "none",
+    "summary",
+    "experience",
+    "education",
+    "skills",
+    "projects",
+    "certifications",
+    "awards",
+    "volunteering",
+    "publications",
+    "languages",
+    "references"
+   ]
+  },
+  "pos": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "prev": {
+   "type": "string"
+  },
+  "next": {
+   "type": "string"
+  },
+  "doc": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "text",
+  "source",
+  "split",
+  "label",
+  "pos"
+ ]
+}

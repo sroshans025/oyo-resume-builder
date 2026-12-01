@@ -6,19 +6,19 @@ import { Button } from "./Button";
 
 type Tone = "neutral" | "brand" | "success" | "warning" | "danger" | "violet";
 const tones: Record<Tone, string> = {
-  neutral: "bg-surface-3 text-fg-2 ring-line",
-  brand: "bg-brand-soft text-brand-fg ring-brand-500/15",
-  success: "bg-emerald-50 text-emerald-700 ring-emerald-600/15 dark:bg-emerald-500/10 dark:text-emerald-300",
-  warning: "bg-amber-50 text-amber-800 ring-amber-600/15 dark:bg-amber-500/10 dark:text-amber-300",
-  danger: "bg-rose-50 text-rose-700 ring-rose-600/15 dark:bg-rose-500/10 dark:text-rose-300",
-  violet: "bg-violet-50 text-violet-700 ring-violet-600/15 dark:bg-violet-500/10 dark:text-violet-300",
+  neutral: "bg-surface-2 text-fg-2 ring-line",
+  brand: "bg-brand-soft text-brand-fg ring-brand-500/20",
+  success: "bg-emerald-50 text-emerald-800 ring-emerald-700/15 dark:bg-emerald-400/10 dark:text-emerald-300",
+  warning: "bg-amber-50 text-amber-900 ring-amber-700/15 dark:bg-amber-400/10 dark:text-amber-300",
+  danger: "bg-red-50 text-red-800 ring-red-700/15 dark:bg-red-400/10 dark:text-red-300",
+  violet: "bg-stone-100 text-stone-700 ring-stone-500/20 dark:bg-stone-400/10 dark:text-stone-300",
 };
 
 export function Badge({ tone = "neutral", children, className, dot }: { tone?: Tone; children: ReactNode; className?: string; dot?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11.5px] font-medium ring-1 ring-inset",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded px-1.5 py-px text-[11.5px] font-medium ring-1 ring-inset",
         tones[tone],
         className,
       )}
@@ -30,14 +30,17 @@ export function Badge({ tone = "neutral", children, className, dot }: { tone?: T
 }
 
 export function Spinner({ className, label = "Loading" }: { className?: string; label?: string }) {
-  return <Loader2 className={cn("size-5 animate-spin text-brand-500", className)} aria-label={label} role="status" />;
+  return <Loader2 className={cn("size-5 animate-spin text-muted", className)} aria-label={label} role="status" />;
 }
 
 export function FullPageLoader() {
   return (
     <div className="grid min-h-[60vh] place-items-center">
-      <div className="flex flex-col items-center gap-3">
-        <img src="/brand/infyro-mark.png" alt="" className="size-9 animate-pulse" />
+      <div className="flex flex-col items-center gap-3" role="status">
+        <span className="relative flex size-8 items-center justify-center">
+          <span className="absolute inset-0 animate-spin rounded-full border-2 border-line border-t-fg" />
+          <img src="/brand/infyro-mark.png" alt="" className="size-4" />
+        </span>
         <span className="sr-only">Loading</span>
       </div>
     </div>
@@ -52,7 +55,7 @@ export function SkeletonCards({ count = 3, className }: { count?: number; classN
   return (
     <div className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)} aria-busy="true" aria-label="Loading">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="card space-y-3 p-5">
+        <div key={i} className="card space-y-3 p-5" style={{ animationDelay: `${i * 80}ms` }}>
           <Skeleton className="h-4 w-2/3" />
           <Skeleton className="h-3 w-1/2" />
           <Skeleton className="h-16 w-full" />
@@ -79,15 +82,12 @@ export function EmptyState({
     <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={cn("flex flex-col items-center rounded-xl border border-dashed border-line-strong bg-surface/60 px-6 py-12 text-center", className)}
+      className={cn("flex flex-col items-center rounded-lg border border-dashed border-line-strong bg-surface-2/60 px-6 py-14 text-center", className)}
     >
-      <div className="relative mb-4">
-        <div className="absolute inset-0 -z-10 rounded-2xl bg-brand-500/20 blur-xl" aria-hidden />
-        <div className="grid size-12 place-items-center rounded-2xl border border-brand-500/20 bg-gradient-to-b from-brand-soft to-surface text-brand-fg">
-          {icon}
-        </div>
+      <div className="mb-5 grid size-11 place-items-center rounded-lg border border-line bg-surface text-fg-2 shadow-xs [&_svg]:size-5">
+        {icon}
       </div>
-      <h3 className="text-base font-semibold">{title}</h3>
+      <h3 className="display text-[24px] leading-tight">{title}</h3>
       {description && <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted">{description}</p>}
       {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
     </motion.div>
@@ -97,7 +97,7 @@ export function EmptyState({
 export function ErrorState({ error, onRetry, className }: { error: unknown; onRetry?: () => void; className?: string }) {
   const message = (error as any)?.friendly ?? (error as any)?.message ?? "Something went wrong.";
   return (
-    <div role="alert" className={cn("flex flex-col items-center rounded-xl border border-rose-200 bg-rose-50/60 px-6 py-10 text-center dark:border-rose-500/20 dark:bg-rose-500/5", className)}>
+    <div role="alert" className={cn("flex flex-col items-center rounded-lg border border-red-200 bg-red-50/60 px-6 py-10 text-center dark:border-red-400/20 dark:bg-red-400/5", className)}>
       <XCircle className="mb-3 size-7 text-danger" aria-hidden />
       <p className="font-medium">We couldn't load this</p>
       <p className="mt-1 max-w-md text-sm text-muted">{message}</p>
@@ -111,10 +111,10 @@ export function ErrorState({ error, onRetry, className }: { error: unknown; onRe
 }
 
 const calloutTones = {
-  info: { cls: "border-brand-500/20 bg-brand-soft/60 text-fg", icon: Info, ic: "text-brand-fg" },
-  warning: { cls: "border-amber-500/25 bg-amber-50 text-amber-950 dark:bg-amber-500/8 dark:text-amber-100", icon: AlertTriangle, ic: "text-warning" },
-  success: { cls: "border-emerald-500/25 bg-emerald-50 text-emerald-950 dark:bg-emerald-500/8 dark:text-emerald-100", icon: CheckCircle2, ic: "text-success" },
-  danger: { cls: "border-rose-500/25 bg-rose-50 text-rose-950 dark:bg-rose-500/8 dark:text-rose-100", icon: XCircle, ic: "text-danger" },
+  info: { cls: "border-line bg-surface-2 text-fg", icon: Info, ic: "text-brand-fg" },
+  warning: { cls: "border-amber-600/25 bg-amber-50/80 text-amber-950 dark:bg-amber-400/8 dark:text-amber-100", icon: AlertTriangle, ic: "text-warning" },
+  success: { cls: "border-emerald-600/25 bg-emerald-50/80 text-emerald-950 dark:bg-emerald-400/8 dark:text-emerald-100", icon: CheckCircle2, ic: "text-success" },
+  danger: { cls: "border-red-600/25 bg-red-50/80 text-red-950 dark:bg-red-400/8 dark:text-red-100", icon: XCircle, ic: "text-danger" },
 };
 
 export function Callout({
@@ -133,7 +133,7 @@ export function Callout({
   const t = calloutTones[tone];
   const Icon = t.icon;
   return (
-    <div className={cn("flex gap-3 rounded-lg border px-3.5 py-3 text-sm", t.cls, className)} role={tone === "danger" ? "alert" : undefined}>
+    <div className={cn("flex gap-3 rounded-md border px-3.5 py-3 text-sm", t.cls, className)} role={tone === "danger" ? "alert" : undefined}>
       <Icon className={cn("mt-0.5 size-4 shrink-0", t.ic)} aria-hidden />
       <div className="min-w-0 flex-1 leading-relaxed">
         {title && <p className="font-medium">{title}</p>}
@@ -155,7 +155,7 @@ export function ProgressBar({ value, className, tone = "brand", label }: { value
       aria-label={label}
     >
       <motion.div
-        className={cn("h-full rounded-full", tone === "brand" ? "bg-gradient-to-r from-brand-500 to-violet-accent" : "bg-success")}
+        className={cn("h-full rounded-full", tone === "brand" ? "bg-ink" : "bg-success")}
         initial={{ width: 0 }}
         animate={{ width: `${Math.max(0, Math.min(100, value))}%` }}
         transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
@@ -164,7 +164,7 @@ export function ProgressBar({ value, className, tone = "brand", label }: { value
   );
 }
 
-const ringColor = { good: "#0e9f6e", ok: "#d48806", low: "#dc3545", neutral: "#8a94a6" };
+const ringColor = { good: "#1d7a4f", ok: "#b7791f", low: "#c23a2b", neutral: "#9b978c" };
 
 export function ScoreRing({ score, size = 112, label, sublabel }: { score: number | null; size?: number; label?: string; sublabel?: string }) {
   const stroke = Math.max(6, size / 14);
@@ -192,7 +192,7 @@ export function ScoreRing({ score, size = 112, label, sublabel }: { score: numbe
         )}
       </svg>
       <div className="absolute text-center">
-        <div className="font-display font-bold tabular-nums" style={{ fontSize: size / 3.6 }}>
+        <div className="font-mono font-medium tracking-tight tabular-nums" style={{ fontSize: size / 3.6 }}>
           {score ?? "—"}
         </div>
         {label && <div className="text-[11px] font-medium text-muted">{label}</div>}

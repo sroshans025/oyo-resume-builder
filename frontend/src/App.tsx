@@ -13,6 +13,9 @@ const Features = lazy(() => import("@/pages/public/Features"));
 const Pricing = lazy(() => import("@/pages/public/Pricing"));
 const About = lazy(() => import("@/pages/public/About"));
 const PublicTemplates = lazy(() => import("@/pages/public/PublicTemplates"));
+const Examples = lazy(() => import("@/pages/public/Examples"));
+const AppExamples = lazy(() => import("@/pages/public/Examples").then((m) => ({ default: m.AppExamples })));
+const PrintResume = lazy(() => import("@/pages/app/PrintResume"));
 const Legal = lazy(() => import("@/pages/public/Legal"));
 const Login = lazy(() => import("@/pages/public/Auth").then((m) => ({ default: m.Login })));
 const Register = lazy(() => import("@/pages/public/Auth").then((m) => ({ default: m.Register })));
@@ -59,10 +62,10 @@ class ErrorBoundary extends Component<{ children: ReactNode; resetKey: string },
       <div className="grid min-h-[60vh] place-items-center px-4">
         <div className="max-w-md text-center">
           <AlertOctagon className="mx-auto mb-4 size-10 text-danger" aria-hidden />
-          <h1 className="text-xl font-bold">{chunk ? "A new version is available" : "This page hit an unexpected error"}</h1>
+          <h1 className="display text-[30px] leading-tight">{chunk ? "A new version is available" : "This page hit an unexpected error"}</h1>
           <p className="mt-2 text-sm text-muted">
             {chunk
-              ? "Reload to get the latest version of Infyro."
+              ? "Reload to get the latest version of AI Resume Builder."
               : "Your saved work is safe on the server. Try reloading, or head back to your dashboard."}
           </p>
           <div className="mt-6 flex justify-center gap-2">
@@ -98,6 +101,7 @@ export function App() {
             <Route path="pricing" element={<Pricing />} />
             <Route path="about" element={<About />} />
             <Route path="templates" element={<PublicTemplates />} />
+            <Route path="examples" element={<Examples />} />
             <Route path="privacy" element={<Legal kind="privacy" />} />
             <Route path="terms" element={<Legal kind="terms" />} />
             <Route path="login" element={<RedirectIfAuthed><Login /></RedirectIfAuthed>} />
@@ -107,6 +111,7 @@ export function App() {
             <Route path="shared/:token" element={<SharedResume />} />
             <Route path="*" element={<NotFound />} />
           </Route>
+          <Route path="app/resumes/:id/print" element={<RequireAuth><PrintResume /></RequireAuth>} />
           <Route path="app" element={<RequireAuth><AppShell /></RequireAuth>}>
             <Route index element={<Dashboard />} />
             <Route path="onboarding" element={<Onboarding />} />
@@ -114,6 +119,7 @@ export function App() {
             <Route path="resumes/:id" element={<ResumeEditor />} />
             <Route path="uploads/:id" element={<UploadReview />} />
             <Route path="templates" element={<Templates />} />
+            <Route path="examples" element={<AppExamples />} />
             <Route path="analysis" element={<Analysis />} />
             <Route path="reports/:id" element={<ReportPage />} />
             <Route path="job-match" element={<JobMatch />} />

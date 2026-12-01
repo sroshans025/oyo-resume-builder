@@ -1,0 +1,206 @@
+{"category": "other", "doc": "hand-jd1", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Backend Engineer (Payments)"}
+{"category": "other", "doc": "hand-jd1", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Ledgerline is building the payments layer for independent clinics across Europe."}
+{"category": "skill", "doc": "hand-jd1", "heading": "What you'll do", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Design and build REST APIs in Python and Django"}
+{"category": "other", "doc": "hand-jd1", "heading": "What you'll do", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Own the reconciliation service from design to on-call"}
+{"category": "soft", "doc": "hand-jd1", "heading": "What you'll do", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Pair with product and support to understand clinic workflows"}
+{"category": "skill", "doc": "hand-jd1", "heading": "What you'll do", "idx": 5, "kind": "responsibility", "source": "hand", "split": "test", "text": "Improve our PostgreSQL schema and query performance"}
+{"category": "soft", "doc": "hand-jd1", "heading": "What you'll do", "idx": 6, "kind": "responsibility", "source": "hand", "split": "test", "text": "Review code and help raise the bar for testing"}
+{"category": "experience", "doc": "hand-jd1", "heading": "What we're looking for", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "3+ years building backend services in production"}
+{"category": "skill", "doc": "hand-jd1", "heading": "What we're looking for", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Strong Python and SQL"}
+{"category": "skill", "doc": "hand-jd1", "heading": "What we're looking for", "idx": 9, "kind": "required", "source": "hand", "split": "test", "text": "Experience with message queues such as RabbitMQ or Kafka"}
+{"category": "soft", "doc": "hand-jd1", "heading": "What we're looking for", "idx": 10, "kind": "required", "source": "hand", "split": "test", "text": "Clear written communication — we're remote-first"}
+{"category": "skill", "doc": "hand-jd1", "heading": "Nice to have", "idx": 11, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with Stripe or Adyen APIs"}
+{"category": "skill", "doc": "hand-jd1", "heading": "Nice to have", "idx": 12, "kind": "preferred", "source": "hand", "split": "test", "text": "Familiarity with Terraform and AWS"}
+{"category": "other", "doc": "hand-jd1", "heading": "Nice to have", "idx": 13, "kind": "preferred", "source": "hand", "split": "test", "text": "You've worked in healthcare or fintech before"}
+{"category": "other", "doc": "hand-jd1", "heading": "Benefits", "idx": 14, "kind": "other", "source": "hand", "split": "test", "text": "30 days of paid leave"}
+{"category": "other", "doc": "hand-jd1", "heading": "Benefits", "idx": 15, "kind": "other", "source": "hand", "split": "test", "text": "Home office budget of €1,500"}
+{"category": "other", "doc": "hand-jd1", "heading": "Benefits", "idx": 16, "kind": "other", "source": "hand", "split": "test", "text": "Stock options for every employee"}
+{"category": "other", "doc": "hand-jd2", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Data Analyst — Retail Insights"}
+{"category": "other", "doc": "hand-jd2", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Location: Manchester (hybrid, 2 days in office)"}
+{"category": "other", "doc": "hand-jd2", "heading": "About the role", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "You will turn sales and footfall data into weekly insight packs for store managers."}
+{"category": "skill", "doc": "hand-jd2", "heading": "About the role", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Build and maintain dashboards in Power BI"}
+{"category": "skill", "doc": "hand-jd2", "heading": "About the role", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Write SQL to pull and clean data from our warehouse"}
+{"category": "soft", "doc": "hand-jd2", "heading": "About the role", "idx": 5, "kind": "responsibility", "source": "hand", "split": "test", "text": "Present findings to non-technical stakeholders"}
+{"category": "education", "doc": "hand-jd2", "heading": "About the role", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "A degree in a numerate subject is required."}
+{"category": "experience", "doc": "hand-jd2", "heading": "About the role", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "At least 2 years of experience in an analytics role."}
+{"category": "skill", "doc": "hand-jd2", "heading": "About the role", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Advanced Excel skills are essential."}
+{"category": "skill", "doc": "hand-jd2", "heading": "About the role", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "Python or R would be a plus."}
+{"category": "skill", "doc": "hand-jd2", "heading": "About the role", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Knowledge of A/B testing is desirable."}
+{"category": "other", "doc": "hand-jd2", "heading": "About the role", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Salary £34,000 – £40,000 depending on experience."}
+{"category": "other", "doc": "hand-jd2", "heading": "About the role", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "To apply, send your CV and a short note about a dashboard you're proud of."}
+{"category": "other", "doc": "hand-jd3", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Registered Nurse – Emergency Department"}
+{"category": "other", "doc": "hand-jd3", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "St Brigid's Hospital is recruiting experienced nurses for our busy ED."}
+{"category": "other", "doc": "hand-jd3", "heading": "Key duties", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Assess and triage patients arriving by ambulance and walk-in"}
+{"category": "skill", "doc": "hand-jd3", "heading": "Key duties", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Administer medication and IV therapy safely"}
+{"category": "soft", "doc": "hand-jd3", "heading": "Key duties", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Work closely with doctors and allied health professionals"}
+{"category": "other", "doc": "hand-jd3", "heading": "Key duties", "idx": 5, "kind": "responsibility", "source": "hand", "split": "test", "text": "Maintain accurate electronic patient records"}
+{"category": "education", "doc": "hand-jd3", "heading": "Essential", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Current NMC registration"}
+{"category": "experience", "doc": "hand-jd3", "heading": "Essential", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Minimum 1 year post-registration experience in acute care"}
+{"category": "skill", "doc": "hand-jd3", "heading": "Essential", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Immediate Life Support (ILS) certificate"}
+{"category": "soft", "doc": "hand-jd3", "heading": "Essential", "idx": 9, "kind": "required", "source": "hand", "split": "test", "text": "Ability to stay calm under pressure"}
+{"category": "skill", "doc": "hand-jd3", "heading": "Desirable", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Advanced Life Support (ALS)"}
+{"category": "experience", "doc": "hand-jd3", "heading": "Desirable", "idx": 11, "kind": "preferred", "source": "hand", "split": "test", "text": "Previous emergency department experience"}
+{"category": "skill", "doc": "hand-jd3", "heading": "Desirable", "idx": 12, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience mentoring student nurses"}
+{"category": "other", "doc": "hand-jd3", "heading": "Desirable", "idx": 13, "kind": "other", "source": "hand", "split": "test", "text": "We offer flexible shift patterns and a fully funded training programme."}
+{"category": "other", "doc": "hand-jd4", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Frontend Developer"}
+{"category": "other", "doc": "hand-jd4", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "We're a 20-person studio making booking software for gyms."}
+{"category": "skill", "doc": "hand-jd4", "heading": "You'll thrive here if you", "idx": 2, "kind": "required", "source": "hand", "split": "test", "text": "Write modern TypeScript and React every day"}
+{"category": "skill", "doc": "hand-jd4", "heading": "You'll thrive here if you", "idx": 3, "kind": "required", "source": "hand", "split": "test", "text": "Care about accessibility and know WCAG basics"}
+{"category": "soft", "doc": "hand-jd4", "heading": "You'll thrive here if you", "idx": 4, "kind": "required", "source": "hand", "split": "test", "text": "Enjoy giving and receiving honest feedback"}
+{"category": "experience", "doc": "hand-jd4", "heading": "You'll thrive here if you", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "Have shipped at least two production web apps"}
+{"category": "skill", "doc": "hand-jd4", "heading": "Bonus if you", "idx": 6, "kind": "preferred", "source": "hand", "split": "test", "text": "Know your way around Next.js"}
+{"category": "skill", "doc": "hand-jd4", "heading": "Bonus if you", "idx": 7, "kind": "preferred", "source": "hand", "split": "test", "text": "Have built design systems with Storybook"}
+{"category": "other", "doc": "hand-jd4", "heading": "Bonus if you", "idx": 8, "kind": "preferred", "source": "hand", "split": "test", "text": "Have opinions about coffee"}
+{"category": "skill", "doc": "hand-jd4", "heading": "Day to day", "idx": 9, "kind": "responsibility", "source": "hand", "split": "test", "text": "Build new booking flows in React"}
+{"category": "soft", "doc": "hand-jd4", "heading": "Day to day", "idx": 10, "kind": "responsibility", "source": "hand", "split": "test", "text": "Work with our designer to polish interactions"}
+{"category": "skill", "doc": "hand-jd4", "heading": "Day to day", "idx": 11, "kind": "responsibility", "source": "hand", "split": "test", "text": "Write tests with Playwright"}
+{"category": "other", "doc": "hand-jd4", "heading": "Day to day", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "Fully remote within UK time zones ±2 hours."}
+{"category": "other", "doc": "hand-jd5", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Senior Accountant"}
+{"category": "other", "doc": "hand-jd5", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Responsibilities include month-end close, reconciliations and supporting the annual audit."}
+{"category": "education", "doc": "hand-jd5", "heading": "", "idx": 2, "kind": "required", "source": "hand", "split": "test", "text": "ACA, ACCA or CIMA qualified."}
+{"category": "experience", "doc": "hand-jd5", "heading": "", "idx": 3, "kind": "required", "source": "hand", "split": "test", "text": "4+ years of post-qualification experience."}
+{"category": "skill", "doc": "hand-jd5", "heading": "", "idx": 4, "kind": "required", "source": "hand", "split": "test", "text": "Strong knowledge of IFRS."}
+{"category": "skill", "doc": "hand-jd5", "heading": "", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "Experience with NetSuite or a similar ERP."}
+{"category": "skill", "doc": "hand-jd5", "heading": "", "idx": 6, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with consolidation for multi-entity groups is an advantage."}
+{"category": "skill", "doc": "hand-jd5", "heading": "", "idx": 7, "kind": "preferred", "source": "hand", "split": "test", "text": "Advanced Excel (pivot tables, lookups) preferred."}
+{"category": "soft", "doc": "hand-jd5", "heading": "", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Excellent attention to detail."}
+{"category": "other", "doc": "hand-jd5", "heading": "", "idx": 9, "kind": "other", "source": "hand", "split": "test", "text": "Hybrid working, London Bridge office."}
+{"category": "other", "doc": "hand-jd5", "heading": "", "idx": 10, "kind": "other", "source": "hand", "split": "test", "text": "Pension matching up to 6%."}
+{"category": "other", "doc": "hand-jd6", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Machine Learning Engineer"}
+{"category": "other", "doc": "hand-jd6", "heading": "About us", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Northstar builds forecasting tools for energy grids."}
+{"category": "other", "doc": "hand-jd6", "heading": "About us", "idx": 2, "kind": "other", "source": "hand", "split": "test", "text": "We are an equal opportunity employer and welcome applicants from all backgrounds."}
+{"category": "skill", "doc": "hand-jd6", "heading": "The role", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Train and deploy forecasting models with PyTorch"}
+{"category": "skill", "doc": "hand-jd6", "heading": "The role", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Build feature pipelines on Spark and Airflow"}
+{"category": "other", "doc": "hand-jd6", "heading": "The role", "idx": 5, "kind": "responsibility", "source": "hand", "split": "test", "text": "Monitor model performance in production and retrain when it drifts"}
+{"category": "soft", "doc": "hand-jd6", "heading": "The role", "idx": 6, "kind": "responsibility", "source": "hand", "split": "test", "text": "Explain model behaviour to grid operators"}
+{"category": "education", "doc": "hand-jd6", "heading": "Requirements", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "MSc or PhD in machine learning, statistics or a related field"}
+{"category": "experience", "doc": "hand-jd6", "heading": "Requirements", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "3+ years shipping ML models to production"}
+{"category": "skill", "doc": "hand-jd6", "heading": "Requirements", "idx": 9, "kind": "required", "source": "hand", "split": "test", "text": "Proficiency in Python and PyTorch"}
+{"category": "skill", "doc": "hand-jd6", "heading": "Requirements", "idx": 10, "kind": "required", "source": "hand", "split": "test", "text": "Solid understanding of time-series forecasting"}
+{"category": "skill", "doc": "hand-jd6", "heading": "Preferred qualifications", "idx": 11, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with Kubernetes and MLflow"}
+{"category": "other", "doc": "hand-jd6", "heading": "Preferred qualifications", "idx": 12, "kind": "preferred", "source": "hand", "split": "test", "text": "Background in the energy sector"}
+{"category": "skill", "doc": "hand-jd6", "heading": "Preferred qualifications", "idx": 13, "kind": "preferred", "source": "hand", "split": "test", "text": "Contributions to open-source ML libraries"}
+{"category": "other", "doc": "hand-jd7", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Customer Success Manager (SaaS)"}
+{"category": "other", "doc": "hand-jd7", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Hey! We're Tandem, and we make scheduling painless for field teams."}
+{"category": "other", "doc": "hand-jd7", "heading": "What success looks like in 6 months", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "You manage a book of 60 mid-market accounts"}
+{"category": "soft", "doc": "hand-jd7", "heading": "What success looks like in 6 months", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "You run quarterly business reviews with customer leadership"}
+{"category": "other", "doc": "hand-jd7", "heading": "What success looks like in 6 months", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "You reduce churn in your book by spotting risks early"}
+{"category": "experience", "doc": "hand-jd7", "heading": "What you bring", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "2–4 years in customer success or account management"}
+{"category": "skill", "doc": "hand-jd7", "heading": "What you bring", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Comfort with CRMs like HubSpot or Salesforce"}
+{"category": "soft", "doc": "hand-jd7", "heading": "What you bring", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Great listening skills and a bias to action"}
+{"category": "other", "doc": "hand-jd7", "heading": "What you bring", "idx": 8, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience in field-service or logistics software is a plus"}
+{"category": "skill", "doc": "hand-jd7", "heading": "What you bring", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "Basic SQL ideally"}
+{"category": "other", "doc": "hand-jd7", "heading": "Perks", "idx": 10, "kind": "other", "source": "hand", "split": "test", "text": "Annual team retreat"}
+{"category": "other", "doc": "hand-jd7", "heading": "Perks", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "£500 learning budget"}
+{"category": "other", "doc": "hand-jd7", "heading": "Perks", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "Private health insurance"}
+{"category": "other", "doc": "hand-jd8", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Junior DevOps Engineer"}
+{"category": "other", "doc": "hand-jd8", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Must be eligible to work in Canada."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Maintain CI/CD pipelines in GitHub Actions."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Manage cloud infrastructure on AWS using Terraform."}
+{"category": "other", "doc": "hand-jd8", "heading": "", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Respond to alerts and help with incident reviews."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "Linux administration experience required."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Knowledge of Docker and container networking."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Scripting in Bash or Python."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 8, "kind": "preferred", "source": "hand", "split": "test", "text": "Kubernetes experience is a strong plus."}
+{"category": "skill", "doc": "hand-jd8", "heading": "", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "AWS certification preferred."}
+{"category": "education", "doc": "hand-jd8", "heading": "", "idx": 10, "kind": "required", "source": "hand", "split": "test", "text": "Diploma or degree in computer science or equivalent practical experience."}
+{"category": "other", "doc": "hand-jd8", "heading": "", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Starting salary CAD 70,000."}
+{"category": "other", "doc": "hand-jd9", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Secondary School Science Teacher"}
+{"category": "other", "doc": "hand-jd9", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Oakwood Academy, Leeds — permanent, full time, from September."}
+{"category": "other", "doc": "hand-jd9", "heading": "Responsibilities", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Teach biology and chemistry to students aged 11–16"}
+{"category": "other", "doc": "hand-jd9", "heading": "Responsibilities", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Plan engaging lessons and assess student progress"}
+{"category": "soft", "doc": "hand-jd9", "heading": "Responsibilities", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Communicate regularly with parents and carers"}
+{"category": "other", "doc": "hand-jd9", "heading": "Responsibilities", "idx": 5, "kind": "responsibility", "source": "hand", "split": "test", "text": "Contribute to after-school science club"}
+{"category": "education", "doc": "hand-jd9", "heading": "Person specification", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Qualified Teacher Status (QTS)"}
+{"category": "education", "doc": "hand-jd9", "heading": "Person specification", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Degree in a science subject"}
+{"category": "skill", "doc": "hand-jd9", "heading": "Person specification", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Strong subject knowledge across KS3 and KS4 science"}
+{"category": "soft", "doc": "hand-jd9", "heading": "Person specification", "idx": 9, "kind": "required", "source": "hand", "split": "test", "text": "Commitment to safeguarding and student wellbeing"}
+{"category": "experience", "doc": "hand-jd9", "heading": "Person specification", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience teaching A-level biology would be welcome"}
+{"category": "other", "doc": "hand-jd9", "heading": "Person specification", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Enhanced DBS check required for all appointments."}
+{"category": "other", "doc": "hand-jd10", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Product Designer"}
+{"category": "other", "doc": "hand-jd10", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Kitesurf is a travel app used by 3 million people."}
+{"category": "skill", "doc": "hand-jd10", "heading": "In this role you will", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Run user research and usability tests"}
+{"category": "skill", "doc": "hand-jd10", "heading": "In this role you will", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Design end-to-end flows in Figma"}
+{"category": "soft", "doc": "hand-jd10", "heading": "In this role you will", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Collaborate with engineers to ship polished features"}
+{"category": "experience", "doc": "hand-jd10", "heading": "About you", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "4+ years of product design experience"}
+{"category": "skill", "doc": "hand-jd10", "heading": "About you", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "A portfolio showing strong interaction and visual design"}
+{"category": "skill", "doc": "hand-jd10", "heading": "About you", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Experience with prototyping tools"}
+{"category": "soft", "doc": "hand-jd10", "heading": "About you", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Ability to give and receive critique gracefully"}
+{"category": "skill", "doc": "hand-jd10", "heading": "About you", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "Motion design skills are a nice extra"}
+{"category": "skill", "doc": "hand-jd10", "heading": "About you", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Familiarity with design tokens"}
+{"category": "other", "doc": "hand-jd10", "heading": "Why join", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Travel credits every year"}
+{"category": "other", "doc": "hand-jd10", "heading": "Why join", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "Hybrid working from our Lisbon office"}
+{"category": "other", "doc": "hand-jd11", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Graduate Software Engineer — 2025 intake"}
+{"category": "other", "doc": "hand-jd11", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Join a two-year rotation across our platform, mobile and data teams."}
+{"category": "skill", "doc": "hand-jd11", "heading": "What you'll be doing", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Writing production code in Java or Kotlin from your first month"}
+{"category": "soft", "doc": "hand-jd11", "heading": "What you'll be doing", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Taking part in design reviews and team retrospectives"}
+{"category": "other", "doc": "hand-jd11", "heading": "What you'll be doing", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Rotating across three teams over two years"}
+{"category": "education", "doc": "hand-jd11", "heading": "Who we're looking for", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "A 2:1 degree (or on track for one) in any STEM subject"}
+{"category": "skill", "doc": "hand-jd11", "heading": "Who we're looking for", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Some programming experience in any language — university projects count"}
+{"category": "soft", "doc": "hand-jd11", "heading": "Who we're looking for", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Curiosity and a willingness to learn quickly"}
+{"category": "other", "doc": "hand-jd11", "heading": "Who we're looking for", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Right to work in the UK"}
+{"category": "experience", "doc": "hand-jd11", "heading": "It's a bonus if you have", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "An internship in a software team"}
+{"category": "skill", "doc": "hand-jd11", "heading": "It's a bonus if you have", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with Git"}
+{"category": "other", "doc": "hand-jd11", "heading": "How to apply", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Complete the online form and a 30-minute coding exercise."}
+{"category": "other", "doc": "hand-jd11", "heading": "How to apply", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "We'll get back to you within two weeks."}
+{"category": "other", "doc": "hand-jd12", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "HR Business Partner"}
+{"category": "other", "doc": "hand-jd12", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Reporting to the Head of People, you'll partner with our engineering and sales leaders."}
+{"category": "soft", "doc": "hand-jd12", "heading": "", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Advise managers on performance, organisation design and employee relations"}
+{"category": "other", "doc": "hand-jd12", "heading": "", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Lead the annual engagement survey and action planning"}
+{"category": "other", "doc": "hand-jd12", "heading": "", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Run the quarterly promotion and calibration process"}
+{"category": "experience", "doc": "hand-jd12", "heading": "", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "Minimum 5 years of HR generalist or business partner experience"}
+{"category": "education", "doc": "hand-jd12", "heading": "", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "CIPD Level 5 or above"}
+{"category": "skill", "doc": "hand-jd12", "heading": "", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Up-to-date knowledge of UK employment law"}
+{"category": "soft", "doc": "hand-jd12", "heading": "", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Excellent coaching and influencing skills"}
+{"category": "experience", "doc": "hand-jd12", "heading": "", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience in a high-growth tech company would be beneficial"}
+{"category": "skill", "doc": "hand-jd12", "heading": "", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Familiarity with HiBob or Workday is a plus"}
+{"category": "other", "doc": "hand-jd12", "heading": "", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Salary up to £65k plus bonus."}
+{"category": "other", "doc": "hand-jd12", "heading": "", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "4-day week trial running throughout 2025."}
+{"category": "other", "doc": "hand-jd13", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Site Reliability Engineer"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Responsibilities", "idx": 1, "kind": "responsibility", "source": "hand", "split": "test", "text": "Define and track SLOs for customer-facing services"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Responsibilities", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Automate infrastructure with Terraform and Ansible"}
+{"category": "other", "doc": "hand-jd13", "heading": "Responsibilities", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Lead blameless post-incident reviews"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Responsibilities", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Tune Prometheus alerting to reduce noise"}
+{"category": "experience", "doc": "hand-jd13", "heading": "Required qualifications", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "5+ years in SRE, DevOps or infrastructure roles"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Required qualifications", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Deep knowledge of Linux and networking fundamentals"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Required qualifications", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "Experience running Kubernetes in production"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Required qualifications", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Proficiency in Go or Python"}
+{"category": "education", "doc": "hand-jd13", "heading": "Required qualifications", "idx": 9, "kind": "required", "source": "hand", "split": "test", "text": "BS in Computer Science or equivalent experience"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Preferred qualifications", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with service meshes such as Istio"}
+{"category": "skill", "doc": "hand-jd13", "heading": "Preferred qualifications", "idx": 11, "kind": "preferred", "source": "hand", "split": "test", "text": "CKA or CKAD certification"}
+{"category": "experience", "doc": "hand-jd13", "heading": "Preferred qualifications", "idx": 12, "kind": "preferred", "source": "hand", "split": "test", "text": "Prior on-call leadership experience"}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Marketing Manager – B2B"}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "We are a fast-growing logistics platform and we need someone to own our demand generation."}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "You will own the marketing budget and plan campaigns each quarter."}
+{"category": "skill", "doc": "hand-jd14", "heading": "", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "You will manage paid search and LinkedIn advertising."}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "You will report on pipeline contribution to the leadership team."}
+{"category": "experience", "doc": "hand-jd14", "heading": "", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "You have at least 5 years of B2B marketing experience."}
+{"category": "skill", "doc": "hand-jd14", "heading": "", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "You have hands-on experience with HubSpot marketing automation."}
+{"category": "soft", "doc": "hand-jd14", "heading": "", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "You are a confident writer and presenter."}
+{"category": "skill", "doc": "hand-jd14", "heading": "", "idx": 8, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with Salesforce reporting is nice to have."}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 9, "kind": "preferred", "source": "hand", "split": "test", "text": "A background in logistics or supply chain is a bonus."}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 10, "kind": "other", "source": "hand", "split": "test", "text": "This is a hybrid role based in Rotterdam."}
+{"category": "other", "doc": "hand-jd14", "heading": "", "idx": 11, "kind": "other", "source": "hand", "split": "test", "text": "Competitive salary and 26 holiday days."}
+{"category": "other", "doc": "hand-jd15", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Laboratory Technician (Microbiology)"}
+{"category": "other", "doc": "hand-jd15", "heading": "", "idx": 1, "kind": "other", "source": "hand", "split": "test", "text": "Full-time, Monday to Friday, 8am – 4pm"}
+{"category": "skill", "doc": "hand-jd15", "heading": "Main tasks", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Prepare culture media and perform microbial testing"}
+{"category": "other", "doc": "hand-jd15", "heading": "Main tasks", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Record results accurately in the LIMS"}
+{"category": "other", "doc": "hand-jd15", "heading": "Main tasks", "idx": 4, "kind": "responsibility", "source": "hand", "split": "test", "text": "Keep the lab clean and stocked"}
+{"category": "skill", "doc": "hand-jd15", "heading": "Main tasks", "idx": 5, "kind": "responsibility", "source": "hand", "split": "test", "text": "Calibrate and maintain lab equipment"}
+{"category": "education", "doc": "hand-jd15", "heading": "Requirements", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "BSc in Microbiology, Biology or a related subject"}
+{"category": "experience", "doc": "hand-jd15", "heading": "Requirements", "idx": 7, "kind": "required", "source": "hand", "split": "test", "text": "1–2 years of laboratory experience"}
+{"category": "skill", "doc": "hand-jd15", "heading": "Requirements", "idx": 8, "kind": "required", "source": "hand", "split": "test", "text": "Knowledge of aseptic technique"}
+{"category": "skill", "doc": "hand-jd15", "heading": "Requirements", "idx": 9, "kind": "required", "source": "hand", "split": "test", "text": "Familiarity with GLP or ISO 17025"}
+{"category": "skill", "doc": "hand-jd15", "heading": "Desirable", "idx": 10, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with PCR"}
+{"category": "education", "doc": "hand-jd15", "heading": "Desirable", "idx": 11, "kind": "preferred", "source": "hand", "split": "test", "text": "Postgraduate qualification in a life science"}
+{"category": "other", "doc": "hand-jd15", "heading": "Desirable", "idx": 12, "kind": "other", "source": "hand", "split": "test", "text": "Free on-site parking."}
+{"category": "other", "doc": "hand-jd15", "heading": "Desirable", "idx": 13, "kind": "other", "source": "hand", "split": "test", "text": "Closing date: 31 March."}
+{"category": "other", "doc": "hand-jd16", "heading": "", "idx": 0, "kind": "other", "source": "hand", "split": "test", "text": "Warehouse Team Leader (Nights)"}
+{"category": "soft", "doc": "hand-jd16", "heading": "Your responsibilities", "idx": 1, "kind": "responsibility", "source": "hand", "split": "test", "text": "Lead a team of 12 pickers and packers on night shift"}
+{"category": "other", "doc": "hand-jd16", "heading": "Your responsibilities", "idx": 2, "kind": "responsibility", "source": "hand", "split": "test", "text": "Hit nightly dispatch targets and report on productivity"}
+{"category": "other", "doc": "hand-jd16", "heading": "Your responsibilities", "idx": 3, "kind": "responsibility", "source": "hand", "split": "test", "text": "Carry out health and safety checks at the start of each shift"}
+{"category": "experience", "doc": "hand-jd16", "heading": "What you need", "idx": 4, "kind": "required", "source": "hand", "split": "test", "text": "Previous supervisory experience in a warehouse or distribution centre"}
+{"category": "education", "doc": "hand-jd16", "heading": "What you need", "idx": 5, "kind": "required", "source": "hand", "split": "test", "text": "Counterbalance forklift licence"}
+{"category": "soft", "doc": "hand-jd16", "heading": "What you need", "idx": 6, "kind": "required", "source": "hand", "split": "test", "text": "Strong organisational skills"}
+{"category": "skill", "doc": "hand-jd16", "heading": "What you need", "idx": 7, "kind": "preferred", "source": "hand", "split": "test", "text": "Experience with SAP EWM would be an advantage"}
+{"category": "other", "doc": "hand-jd16", "heading": "What you need", "idx": 8, "kind": "other", "source": "hand", "split": "test", "text": "Night shift premium of £2.50 per hour."}

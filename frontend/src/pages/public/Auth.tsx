@@ -56,7 +56,7 @@ export function Login() {
     }
   };
   return (
-    <AuthCard title="Welcome back" subtitle="Sign in to your Infyro workspace." footer={<>New to Infyro? <Link to="/register" className="font-medium text-brand-fg hover:underline">Create an account</Link></>}>
+    <AuthCard title="Welcome back" subtitle="Sign in to AI Resume Builder." footer={<>New to AI Resume Builder? <Link to="/register" className="font-medium text-brand-fg hover:underline">Create an account</Link></>}>
       <form onSubmit={submit} className="space-y-4" noValidate>
         {error && <Callout tone="danger">{error}</Callout>}
         <Field label="Email">{(id) => <Input id={id} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required autoFocus />}</Field>
@@ -71,6 +71,7 @@ export function Login() {
 
 export function Register() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const { register } = useAuthActions();
   const [form, setForm] = useState({ full_name: "", email: "", password: "", accept_terms: false });
   const [err, setErr] = useState<ApiError | null>(null);
@@ -82,8 +83,9 @@ export function Register() {
     setLoading(true);
     try {
       await register(form);
-      toast.success("Account created — let's set up your profile");
-      navigate("/app/onboarding", { replace: true });
+      const next = safeNext(params.get("next"));
+      toast.success(next ? "Account created" : "Account created — let's set up your profile");
+      navigate(next ?? "/app/onboarding", { replace: true });
     } catch (e) {
       setErr(e instanceof ApiError ? e : new ApiError(0, "error", "Registration failed."));
     } finally {
@@ -91,7 +93,7 @@ export function Register() {
     }
   };
   return (
-    <AuthCard title="Create your account" subtitle="Free to start. No credit card, no AI key required." footer={<>Already have an account? <Link to="/login" className="font-medium text-brand-fg hover:underline">Sign in</Link></>}>
+    <AuthCard title="Create your account" subtitle="Free to start. No credit card required." footer={<>Already have an account? <Link to={`/login${params.get("next") ? `?next=${encodeURIComponent(params.get("next")!)}` : ""}`} className="font-medium text-brand-fg hover:underline">Sign in</Link></>}>
       <form onSubmit={submit} className="space-y-4" noValidate>
         {err && !err.fields && <Callout tone="danger">{err.friendly}</Callout>}
         <Field label="Full name" error={err?.field("full_name")} required>

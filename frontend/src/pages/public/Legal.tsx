@@ -2,7 +2,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <p className="eyebrow">{kind === "privacy" ? "Privacy notice" : "Terms of use"}</p>
-      <h1 className="mt-3 text-4xl font-bold">{kind === "privacy" ? "How we handle your data" : "Terms of use"}</h1>
+      <h1 className="mt-3 display text-[44px] leading-[1.05]">{kind === "privacy" ? "How we handle your data" : "Terms of use"}</h1>
       <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
         Draft for product development. This page describes how the software behaves; it has not been reviewed by a lawyer and is not a
         statement of legal compliance for any jurisdiction.
@@ -16,9 +16,14 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
               short-lived links tied to your session.
             </Section>
             <Section title="AI processing">
-              Live AI features send only the text needed for the specific request to the configured AI provider, and only after you turn on
-              AI consent in Settings → Privacy. Without consent, a rule-based offline assistant runs on our servers. We log operational
-              metadata (feature, provider, timing, sizes) but not your content.
+              AI Resume Builder uses no third-party AI services. Writing suggestions come from a built-in offline assistant on our servers,
+              and resume parsing, job matching and interview scoring may use models that Infyro trains in-house, from scratch, without
+              downloaded or pretrained weights. We log operational metadata (feature, engine, timing, sizes) but not your content.
+            </Section>
+            <Section title="Model improvement (opt-in)">
+              Your content is never used to train models unless you turn on “Contribute to model improvement” in Settings → Privacy (off by
+              default). If you do, a de-identified copy — without your name, contact details or links — is kept in a separate training store.
+              Turning it off, or deleting your account, removes your contribution; your data export shows the current status.
             </Section>
             <Section title="Sharing">
               Nobody else can see your data unless you create a share link. Links are scoped to one resume, expire, can be restricted to one

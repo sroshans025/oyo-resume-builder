@@ -94,6 +94,11 @@ class Profile(TimeStampedModel):
     # Privacy & consent
     ai_consent = models.BooleanField(default=False)
     ai_consent_at = models.DateTimeField(null=True, blank=True)
+    ml_training_consent = models.BooleanField(
+        default=False,
+        help_text="User opted in to letting a de-identified copy of their content train Infyro's in-house models.",
+    )
+    ml_training_consent_at = models.DateTimeField(null=True, blank=True)
     show_contact_in_shares = models.BooleanField(default=False)
 
     # Notifications & goals

@@ -1,227 +1,222 @@
-# Infyro AI Resume
+# AI Resume Builder
 
-A career-readiness workspace: build accurate resumes, check their quality, match them to real job descriptions with
-evidence, write cover letters, track applications, practise interviews, plan skills and organise portfolio projects.
-AI suggestions are always editable drafts grounded in the user's own facts, and every score explains how it was
-calculated.
+*by Infyro*
+
+Build resumes with a page-accurate live preview, check them against clear ATS and quality rules, tailor them to job
+descriptions, and export text-selectable PDF and Word files. Around the resume sits the rest of a job search:
+cover letters, an application tracker, interview practice, a skill planner and a document vault.
+
+No third-party AI: writing help comes from a built-in assistant that works only from the user's own facts, and
+parsing, matching and interview scoring can use optional models Infyro trains in-house from scratch.
 
 | | |
 |---|---|
-| **Frontend** | React 18 + TypeScript + Vite 6, Tailwind CSS 4, Radix primitives, TanStack Query, dnd-kit, Framer Motion |
-| **Backend** | Python + Django 6 + Django REST Framework, drf-spectacular (OpenAPI) |
-| **Database** | PostgreSQL (production) · SQLite fallback for local development |
-| **AI** | Provider adapter: Anthropic Claude (`claude-opus-5-5`) or a built-in **offline rule-based assistant** (default, no key) |
-| **Documents** | pypdf + python-docx (import), ReportLab (PDF export) + python-docx (DOCX export) |
-| **Background work** | Celery + Redis (eager in-process mode when no broker is configured) |
-| **Storage** | Private storage abstraction (local folder by default; S3-compatible via `FILE_STORAGE_BACKEND`) |
-
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/API.md](docs/API.md) ·
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · OpenAPI spec: [docs/openapi.yaml](docs/openapi.yaml)
+| **Web app** | React 18, TypeScript, Vite 6, Tailwind CSS 4, Radix UI, TanStack Query, dnd-kit, Framer Motion |
+| **API** | Python, Django 6, Django REST Framework, drf-spectacular (OpenAPI) |
+| **Database** | SQLite locally (zero setup) · PostgreSQL in production |
+| **Documents** | ReportLab (PDF) and python-docx (Word) export; pypdf / python-docx import |
+| **Assistant & models** | Built-in offline assistant · optional in-house models (NumPy inference, scikit-learn training) |
+| **Background jobs** | In-process by default · Celery + Redis when configured |
 
 ---
 
-## Quick start (local development)
+## Quick start
 
-Prerequisites: **Python 3.12+** (developed on 3.14) and **Node.js 20+** (developed on 26). PostgreSQL and Redis are
-optional locally.
+**You need:** [Node.js 18+](https://nodejs.org/) and [Python 3.10+](https://www.python.org/downloads/)
+(on Windows, tick “Add python.exe to PATH”). Nothing else — no database server, Redis or API key.
 
-### 1. Backend
+```bash
+npm run dev
+```
+
+That's it. Or, if you prefer: `./startdev.sh` (macOS/Linux) · `startdev.cmd` (Windows).
+
+The first run takes a minute or two. The command:
+
+1. Checks your Node.js and Python versions, with clear instructions if one is missing.
+2. Creates `backend/.venv` and installs the Python packages; installs the web app's packages. These steps are
+   skipped on later runs unless `requirements*.txt` or `package-lock.json` changed.
+3. Creates `backend/.env` from `.env.example` with a freshly generated secret key (never overwrites an existing one)
+   and checks the settings.
+4. Applies database migrations and, on the very first run, creates a demo account with sample data.
+5. Picks free ports (8000 / 5173 by default), starts the API and the web app together — plus a Celery worker if you
+   configured a Redis broker — waits until both are healthy, and prints:
+
+```
+──────────────────────────────────────────────────────────
+  AI Resume Builder is running  (development, hot reload)
+──────────────────────────────────────────────────────────
+  App        http://localhost:5173
+  API        http://127.0.0.1:8000/api/
+  API docs   http://127.0.0.1:8000/api/docs/
+  Demo login demo@infyro.local  ·  Demo-Account-2026
+```
+
+Press **Ctrl+C** to stop everything. Emails (password resets, reminders) are printed in the `api` log.
+
+### All commands
+
+Run from the project root:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Set up anything missing, then start API + web app with hot reload |
+| `npm run setup` | Only install/verify dependencies, `.env` and the database |
+| `npm start` | Production build of the web app served with the API (no hot reload) |
+| `npm run build` | Type-check and build the web app into `frontend/dist` |
+| `npm run lint` | ESLint + TypeScript (web) and Ruff lint + format check (API) |
+| `npm test` | Vitest (web) and pytest (API) |
+| `npm run check` | Lint, migration check, all tests and the production build — run before committing |
+| `npm run seed:demo` | Re-create the demo account (`python manage.py seed_demo --remove` deletes it) |
+
+Flags for `npm run dev -- …`: `--seed` (re-create the demo account), `--no-seed`, `--skip-install`.
+Ports can be preferred with `API_PORT=9000 WEB_PORT=3000 npm run dev`.
+
+---
+
+## Configuration
+
+All settings live in `backend/.env` (created for you; documented in [backend/.env.example](backend/.env.example)).
+Secrets stay on the server — nothing in `.env` is exposed to the browser. Restart `npm run dev` after editing it.
+
+### Optional: in-house models
 
 ```bash
 cd backend
-python -m venv .venv
-# Windows:  .venv\Scripts\activate        macOS/Linux:  source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env                 # Windows PowerShell: Copy-Item .env.example .env
-python manage.py migrate             # also installs the 5 resume templates
-python manage.py seed_demo           # optional: isolated demo account with labelled sample data
-python manage.py createsuperuser     # optional: an admin (role=admin) for the Admin console
-python manage.py runserver 127.0.0.1:8000
+pip install -r requirements-ml.txt   # training only
+python -m ml.train all               # train M1–M6 from scratch (deterministic, synthetic data)
+python -m ml.evaluate                # compare with the rules on hand-written test sets; records gates
 ```
 
-API docs (Swagger UI): <http://127.0.0.1:8000/api/docs/> · health: <http://127.0.0.1:8000/api/health/>
+Then set `ML_ENABLED=1` in `backend/.env`. With `ML_MODELS=gated` (default) only models that beat the rules are
+loaded; anything missing or failing falls back to the rules. Users' content is used for training only if they turn
+on **Contribute to model improvement** (off by default). Details: [docs/ML.md](docs/ML.md), results:
+[backend/ml/RESULTS.md](backend/ml/RESULTS.md).
 
-### 2. Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev                          # http://localhost:5173 (proxies /api to 127.0.0.1:8000)
-```
-
-Open <http://localhost:5173>. Create an account, or sign in with the demo account if you ran `seed_demo`:
-`demo@infyro.local` / `Demo-Account-2026` (sample data only; flagged `is_demo`). Remove it with
-`python manage.py seed_demo --remove`.
-
-In development, password-reset and reminder emails are printed to the Django console.
-
-### 3. Background worker (optional locally)
-
-Without `CELERY_BROKER_URL`, parsing and other tasks run in-process. To use a real queue:
-
-```bash
-# set REDIS_URL / CELERY_BROKER_URL in backend/.env and CELERY_TASK_ALWAYS_EAGER=0, then:
-celery -A infyro worker --loglevel=INFO
-celery -A infyro beat --loglevel=INFO      # reminder dispatch + expired-file purge
-```
-
-### Using PostgreSQL locally
-
-```bash
-createdb infyro
-# backend/.env
-DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/infyro
-python manage.py migrate
-```
-
----
-
-## Configuring an AI provider
-
-The app is fully usable with **no AI key**: writing help, cover letters, interview questions, STAR outlines, project
-documents and learning plans fall back to a transparent rule-based assistant, labelled as such in the UI.
-
-To enable live AI with Claude:
+### Optional: PostgreSQL and Redis
 
 ```ini
-# backend/.env
-AI_PROVIDER=anthropic
-ANTHROPIC_API_KEY=sk-ant-...         # server-side only; never exposed to the browser
-AI_MODEL=claude-opus-5-5
-AI_EFFORT=medium
-AI_DAILY_REQUEST_LIMIT=100
+DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/infyro
+REDIS_URL=redis://localhost:6379/0
+CELERY_BROKER_URL=redis://localhost:6379/1
+CELERY_TASK_ALWAYS_EAGER=0       # npm run dev then also starts a Celery worker
 ```
 
-Restart the API. Each user must still opt in under **Settings → Privacy & AI** before any of their content is sent to
-the provider; until then they get offline suggestions plus a notice. Every response, live or offline, is
-schema-validated and fact-checked: numbers that don't appear in the user's input are replaced with
-`[add a real metric]`, and skills not found in the input are flagged. Timeouts, rate limits, refusals and malformed
-output fall back to the offline assistant. Only metadata is logged (feature, provider, model, prompt version, latency,
-sizes) — never content. To add another provider, implement `AIProvider.generate` in
-`backend/apps/intelligence/ai/provider.py`.
+For real email delivery set the `EMAIL_*` SMTP variables.
 
 ---
 
-## Tests and checks
+## Features
+
+**Resume builder**
+- Guided sections: personal details (with per-resume privacy toggles), summary, experience, education, skills,
+  projects, certifications, languages, awards, volunteering, publications, references and custom sections.
+- Drag-and-drop (and keyboard) section ordering; show/hide sections; add, remove and reorder entries.
+- Live, page-accurate preview with page-break markers and a page counter; debounced autosave with conflict detection
+  between tabs, plus Ctrl/⌘+S; edits are flushed if you leave the editor mid-debounce.
+- Start blank, from **9 profession-specific examples**, or by **importing** a PDF, Word file or **LinkedIn profile
+  PDF** (More → Save to PDF), reviewed before anything is saved.
+- Create, rename, duplicate for a role, archive, delete; search, filter by status/template, sort; grid or list view.
+- Immutable **version history** of content *and* design, with side-by-side diffs and restore.
+
+**Design**
+- 9 single-column, ATS-safe templates: Clarity (classic), Meridian (modern), Atlas (compact), Summit (executive),
+  Launch (graduate), Ledger (corporate), Canvas (creative), Folio (minimal), Plainview (strict ATS).
+- Per-resume customisation: accent colour, typeface, text size, spacing, header layout (stacked / split / banner),
+  heading style, date alignment, **A4 or US Letter**.
+
+**Checks and tailoring**
+- Live **Review** panel: quality score, **ATS compatibility checks**, completeness, and prioritised suggestions that
+  jump to the right section — refreshed on every save.
+- **Tailor** panel: paste a job description to see which keywords your resume proves, only lists, or misses.
+- Full health reports and job-match reports with evidence, a tailoring checklist and a documented formula.
+
+**Export and sharing**
+- Text-selectable **PDF** and editable **Word** export (saved to the document vault), and a **print** view with the
+  right page size and margins.
+- Private share links: view or comment, optional single recipient, expiry from 1 day to 1 year, contact details
+  hidden by default, optional **PDF download**, revocable any time.
+
+**Workspace**
+- Dashboard with quick actions, stats, recent resumes with completion, next steps, pipeline and deadlines.
+- ⌘K / Ctrl+K command palette for pages, resumes and actions; light, dark and system themes.
+- Cover letters, application tracker (board/list, reminders), interview practice (STAR builder, rubric), skill
+  planner, portfolio, document vault, account settings, data export and account deletion.
+
+---
+
+## Tests and quality
 
 ```bash
-# Backend (71 tests): auth, isolation, resumes/versions/export, uploads & parsing, AI guardrails,
-# health checks, job matching, applications, interview rubric, sharing, cohorts, privacy export/deletion
-cd backend
-pytest
-ruff check . && ruff format --check .
-python manage.py makemigrations --check --dry-run
-
-# Frontend (11 unit tests) + lint + types + production build
-cd frontend
-npm test
-npm run lint
-npm run typecheck
-npm run build
-
-# End-to-end smoke test (real browser, needs both dev servers running)
-pip install playwright               # uses your installed Chrome; any venv
-python e2e/smoke_test.py --base http://localhost:5173 --out e2e-screens
+npm run check
 ```
 
-The e2e script registers a fresh account and walks through onboarding, resume editing and autosave, the Writing
-Studio, template switching, PDF export, health check, job match, skill plan, applications board, interview practice,
-cover letter, dashboard, vault, dark mode and mobile layout — failing on any page error, console error, 5xx response
-or horizontal overflow on mobile.
+- **API:** 91 pytest tests — auth and per-user isolation, resumes, versions, design validation, every template and
+  layout rendered to PDF/DOCX with text extraction, ATS checks, live scoring, keyword matching, examples, references,
+  share-link downloads and privacy, uploads incl. LinkedIn layout parsing, AI guardrails, privacy export/deletion.
+- **Web:** Vitest unit tests for the API client, forms, preview layouts and command palette; ESLint; strict TypeScript.
+- **End-to-end:** `e2e/smoke_test.py` drives a real browser through the main journeys (see the file for options).
 
-## Production build / deployment
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| “Python 3.10 or newer was not found” | Install Python and make sure it's on PATH, or set `PYTHON=/path/to/python`. On Windows, disable the Microsoft Store “App execution alias” for python if it intercepts the command. |
+| A Python package fails to compile | The script installs with `--prefer-binary`; if it still fails, upgrade Python to a version with wheels for your platform, then delete `backend/.venv` and run again. |
+| Port already in use | The script picks the next free port automatically and prints the URL it used. |
+| Database errors after pulling changes | `npm run setup` applies new migrations. |
+| “This resume changed in another tab” | Two tabs edited the same resume. Choose *Reload latest* or *Keep mine & overwrite*. |
+| PDF banner colour missing when printing | Enable “Background graphics” in the print dialog (the exported PDF always includes it). |
+
+---
+
+## Production
 
 ```bash
 cp backend/.env.example backend/.env   # set DJANGO_SECRET_KEY, DJANGO_DEBUG=0, SECURE_COOKIES=1, AI settings
-docker compose up --build              # http://localhost:8080 — PostgreSQL, Redis, API, worker, beat, nginx SPA
+docker compose up --build              # http://localhost:8080 — PostgreSQL, Redis, API, worker, beat, nginx
 ```
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for HTTPS, object storage, backups, monitoring and the production checklist.
-
----
-
-## What's implemented
-
-**Public site:** landing page (hero, product preview, features, workflow, trust & privacy, plans, FAQ), features,
-pricing (placeholder prices, clearly labelled), how it works / responsible AI, public template gallery, privacy and
-terms drafts, sign in, register, password reset, shared-resume viewer, custom 404.
-
-**App (`/app`):** onboarding · dashboard (next best actions from real data only) · resumes workspace · resume editor ·
-upload review · template gallery · health check & reports · job match (analyse, saved jobs, compare two JDs, history) ·
-cover letters · applications (board/list) · interview practice · skill planner · portfolio · document vault · career
-profile · settings & privacy · shared with me (coach view) · institution dashboard (coordinators) · admin console
-(admins).
-
-Feature highlights:
-
-- **Resume builder:** create, rename, duplicate for a role, archive, delete; guided sections plus optional awards,
-  volunteering, publications, languages and custom; drag-and-drop (and keyboard) section ordering; hide/show sections;
-  privacy toggles for email/phone/location; debounced autosave with conflict detection (409) and "reload/overwrite"
-  recovery; live A4 preview with page-break markers; 5 ATS-conscious templates with lossless switching; immutable
-  versions with labels, restore (current draft saved first) and side-by-side diff; text-selectable PDF and DOCX export
-  saved to the vault.
-- **Upload & parsing:** PDF/DOCX validated by magic bytes, size, zip-bomb and macro checks; extraction, section and
-  date detection, confidence score, column/image-only/symbol warnings; review and correct before creating a **new**
-  resume (existing resumes are never overwritten); retry; machine-readable text preview.
-- **Writing Studio:** summary, bullet rewrite, project description, achievement builder, action verbs and proofreading,
-  with five tones; drafts are editable, labelled, and applied only on click; follow-up questions ask for real
-  evidence.
-- **Health check:** 25+ deterministic rules across completeness, readability, clarity and consistency; prioritised,
-  explained findings with evidence; a documented formula; categories with too little content are marked "Not
-  assessed"; resolve/reopen findings; extraction checks for uploaded files.
-- **Job match:** JD parsing (responsibilities, required/preferred only when the text says so, years, education);
-  per-requirement **and** per-skill evidence statuses with snippets and section references; documented match
-  estimate kept separate from quality; tailoring checklist with "only if true" edits; compare two JDs.
-- **Applications:** nine stages, board with drag-and-drop or keyboard status menu, list view, search, filters, sorting;
-  detail drawer with timeline, interview events (auto reminder 24h before), reminders, contacts and private notes;
-  links to the exact resume version and cover letter; suggested (not automatic) follow-up; weekly goal and insights.
-- **Interview copilot:** question sets from the JD and resume (technical/behavioural/role), custom questions, optional
-  timer, STAR builder, five-criterion transparent rubric, follow-up questions, practice history and favourites.
-- **Skill planner & portfolio:** plans from a match report or JD; demonstrated/learning/not-held with a clear line
-  between learning and resume claims; milestones, practice tasks, project ideas, evidence links; projects with
-  case-study, README, presentation and bullet drafts, evidence checklist, one-click "add to resume".
-- **Privacy & governance:** AI consent, data export (ZIP), account deletion with disclosed retention exceptions,
-  session list and revoke, notification preferences, upload retention; scoped, expiring, revocable share links (view
-  or comment, optional single recipient, contact hidden by default); cohorts with opt-in summaries only; admin
-  console (service health, AI usage metadata, templates, support queue, cohorts, audit log) without access to resume
-  content.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for HTTPS, object storage, backups and the production checklist, and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) / [docs/API.md](docs/API.md) for internals. Live API docs are at
+`/api/docs/`.
 
 ## Known limitations
 
-- **Not validated for production.** No security review, penetration test, legal/privacy review or load test has been
-  performed. Privacy and terms pages are drafts.
-- **Scoring weights are prototypes.** Health and match formulas are documented and tested for consistency, but not
-  calibrated against real hiring outcomes.
-- **Parsing is heuristic.** It handles common single-column layouts and standard headings; complex multi-column PDFs
-  and scanned resumes are flagged rather than solved (no OCR).
-- **Live AI path tested with mocks only.** The Anthropic adapter's success, refusal, timeout and malformed-output paths
-  are unit-tested with a mocked client; no real API key was used during development.
-- **Docker stack not run here.** The Dockerfiles and `docker-compose.yml` were written but not executed in this
-  environment (Docker isn't installed on the development machine). The backend test suite ran on SQLite, not PostgreSQL;
-  CI is configured to run it against PostgreSQL.
-- **Email** uses the console backend by default; configure SMTP for real delivery. Calendar integration, OCR,
-  multilingual content, voice practice and job-board integrations are not implemented (future scope per the report).
-- **Billing/plans** are presentation only; there's no payment integration or plan enforcement.
+- **Not security-audited.** No penetration test, legal or privacy review, or load test has been done; the privacy and
+  terms pages are drafts.
+- **Scores are prototypes.** Quality, ATS and match formulas are documented and tested for consistency but not
+  calibrated against hiring outcomes, and don't reproduce any specific applicant tracking system.
+- **Parsing is heuristic.** Common single-column layouts and LinkedIn's PDF export are handled; complex multi-column
+  designs and scanned PDFs are flagged rather than solved (no OCR). Users review every import.
+- **Models are trained on synthetic data** and evaluated on author-written test sets; real-world accuracy will
+  differ. M5 (bullet scorer) failed its gate and stays off; M7 is not built yet.
+- **Preview vs. PDF:** both use the same type sizes and metric-compatible fonts (Arial/Times or Liberation), so line
+  breaks normally match; the browser preview is a close rendition, not a byte-identical one.
+- **Docker stack not run here** (Docker isn't installed on the development machine); tests ran on SQLite.
+- **Billing** is presentation only — no payments or plan enforcement.
 
 ## Project structure
 
 ```
+package.json         one-command scripts (dev, setup, start, build, lint, test, check)
+scripts/             dev.mjs (startup orchestration), tasks.mjs (lint/test/check), lib.mjs
 backend/
   infyro/            settings, urls, celery
-  apps/core/         error envelope, permissions, throttles, audit log, health, seed_demo command
-  apps/accounts/     custom user (roles), profile, sessions, auth endpoints
-  apps/resumes/      content schema, models, templates, PDF/DOCX renderers, versions & compare
-  apps/documents/    uploads, validation, parsing, private storage, signed downloads, vault
-  apps/intelligence/ AI adapter/prompts/guardrails/offline assistant, health check, JD parsing & matching
-  apps/workspace/    cover letters, applications, timeline, reminders, notifications, dashboard
-  apps/career/       interview sessions & rubric, learning plans, portfolio projects
-  apps/governance/   share grants, coach comments, cohorts, support, admin console, privacy export/delete
+  apps/resumes/      content schema, design options, templates, examples, PDF/DOCX renderers, versions
+  apps/documents/    uploads, validation, parsing, LinkedIn import, private storage, vault
+  apps/intelligence/ AI adapter & guardrails, health check, ATS checks, job matching
+  apps/workspace/    cover letters, applications, reminders, notifications, dashboard
+  apps/career/       interview practice, learning plans, portfolio
+  apps/governance/   sharing, comments, cohorts, admin console, privacy export/delete
+  apps/accounts/     users, profiles, sessions, auth
   tests/             pytest suite
-frontend/
-  src/components/    ui (design system), layout (shells), resume (preview, editors, Writing Studio)
-  src/pages/         public/ and app/ routes
-  src/lib/           api client, auth/theme, types, utils
-e2e/smoke_test.py    Playwright journey test
-docs/                architecture, API, deployment, openapi.yaml
-brand/               supplied logo + derived transparent variants
+frontend/src/
+  components/ui/     design system (buttons, forms, overlays, feedback, layout)
+  components/layout/ app shell, public layout, command palette
+  components/resume/ preview renderer, section editors, design / review / tailor panels, Writing Studio
+  pages/             public/ and app/ routes
+  lib/               API client, auth & theme, types, utilities
 ```

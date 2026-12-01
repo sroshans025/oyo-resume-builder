@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "M6 answer sentence",
+ "type": "object",
+ "properties": {
+  "text": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source": {
+   "enum": [
+    "synthetic",
+    "hand",
+    "opted_in"
+   ]
+  },
+  "split": {
+   "enum": [
+    "train",
+    "dev",
+    "test"
+   ]
+  },
+  "label": {
+   "enum": [
+    "situation",
+    "task",
+    "action",
+    "result",
+    "none"
+   ]
+  },
+  "answer": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "text",
+  "source",
+  "split",
+  "label"
+ ]
+}

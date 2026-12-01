@@ -10,7 +10,7 @@ import type { StudioMode } from "./AIStudio";
 export const SECTION_LABELS: Record<SectionType, string> = {
   summary: "Professional Summary", skills: "Skills", experience: "Experience", education: "Education", projects: "Projects",
   certifications: "Certifications", awards: "Awards", volunteering: "Volunteering", publications: "Publications",
-  languages: "Languages", custom: "Additional Information",
+  languages: "Languages", references: "References", custom: "Additional Information",
 };
 
 type FieldDef = { key: string; label: string; placeholder?: string; wide?: boolean; long?: boolean; hint?: string };
@@ -62,8 +62,18 @@ const ITEM_FIELDS: Record<string, FieldDef[]> = {
     { key: "language", label: "Language" },
     { key: "proficiency", label: "Proficiency", placeholder: "Native / Fluent / Conversational" },
   ],
+  references: [
+    { key: "name", label: "Name" },
+    { key: "relationship", label: "Relationship", placeholder: "Former manager" },
+    { key: "title", label: "Job title" },
+    { key: "organization", label: "Organisation" },
+    { key: "email", label: "Email" },
+    { key: "phone", label: "Phone" },
+  ],
 };
 const DATED = new Set(["experience", "education", "projects", "volunteering"]);
+/** Weak openers that usually mean the bullet describes duties, not achievements. */
+const WEAK_OPENER = /^(responsible for|duties|worked on|helped|assisted|tasked with|involved in|in charge of)\b/i;
 const BULLETS = new Set(["experience", "projects", "volunteering"]);
 
 export function emptyItem(type: SectionType): Item {
@@ -110,7 +120,7 @@ export function PersonalEditor({ value, onChange, errors }: { value: Personal; o
           )}
         </div>
       </div>
-      <div className="rounded-xl border border-line bg-surface-2 p-4">
+      <div className="rounded-lg border border-line bg-surface-2 p-4">
         <p className="text-sm font-semibold">Privacy on this resume</p>
         <p className="mt-0.5 text-xs text-muted">Hidden details stay saved but are left out of the preview, exports and share links.</p>
         <div className="mt-3 space-y-1">
@@ -169,7 +179,7 @@ function SkillsEditor({ groups, onChange }: { groups: SkillGroup[]; onChange: (g
   return (
     <div className="space-y-4">
       {groups.map((g, i) => (
-        <div key={g.id} className="rounded-xl border border-line bg-surface-2 p-4">
+        <div key={g.id} className="rounded-lg border border-line bg-surface-2 p-4">
           <div className="flex gap-2">
             <Input aria-label="Group name" value={g.name} placeholder="Group name (optional), e.g. Languages" onChange={(e) => onChange(groups.map((x) => (x.id === g.id ? { ...x, name: e.target.value } : x)))} />
             <IconButton label="Remove group" onClick={() => onChange(groups.filter((x) => x.id !== g.id))} disabled={groups.length === 1 && !g.skills.length}><Trash2 className="size-4" /></IconButton>
@@ -201,19 +211,22 @@ function ItemsEditor({ type, items, onChange, openAI }: { type: SectionType; ite
   };
   return (
     <div className="space-y-3">
-      {items.length === 0 && <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-sm text-muted">No entries yet.</p>}
+      {items.length === 0 && <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-sm text-muted">No entries yet — add your first one below.</p>}
       {items.map((it, idx) => {
         const title = it.role || it.name || it.degree || it.institution || it.title || it.language || "Untitled entry";
+        const dates = [it.start, it.current ? "Present" : it.end].filter(Boolean).join(" – ") || it.date || "";
         const sub = it.organization || it.institution || it.issuer || it.publisher || "";
         const isOpen = open === it.id;
         return (
-          <div key={it.id} className={cn("rounded-xl border bg-surface transition", isOpen ? "border-brand-300 shadow-xs" : "border-line")}>
+          <div key={it.id} className={cn("rounded-lg border bg-surface transition-[border-color,box-shadow]", isOpen ? "border-line-strong shadow-[var(--shadow-lift)]" : "border-line hover:border-line-strong")}>
             <div className="flex items-center gap-2 px-3 py-2.5">
               <GripVertical className="size-4 text-faint" aria-hidden />
               <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left" onClick={() => setOpen(isOpen ? null : it.id)} aria-expanded={isOpen}>
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium">{title}</span>
-                  {sub && sub !== title && <span className="block truncate text-xs text-muted">{sub}</span>}
+                  {(sub && sub !== title) || dates ? (
+                    <span className="block truncate text-xs text-muted">{[sub !== title ? sub : "", dates].filter(Boolean).join(" · ")}</span>
+                  ) : null}
                 </span>
                 <ChevronDown className={cn("ml-auto size-4 shrink-0 text-muted transition", isOpen && "rotate-180")} />
               </button>
@@ -284,10 +297,13 @@ function BulletsEditor({ bullets, onChange, onAI, onProject }: { bullets: string
                 <Textarea aria-label={`Bullet ${i + 1}`} rows={2} value={b} maxLength={600} className="min-h-[60px]" placeholder="Action + task + result, e.g. Built … for …, reducing …"
                   onChange={(e) => onChange(bullets.map((x, j) => (j === i ? e.target.value : x)))} />
                 {words > 35 && <p className="mt-1 text-xs text-warning">{words} words — consider splitting or tightening.</p>}
+                {b.trim() && words <= 35 && WEAK_OPENER.test(b.trim()) && (
+                  <p className="mt-1 text-xs text-muted">Tip: lead with what you achieved — an action verb like Built, Led or Reduced.</p>
+                )}
               </div>
               <div className="flex flex-col gap-1 pt-1">
                 <Tooltip content="Improve with Writing Studio">
-                  <IconButton size="sm" label="Improve bullet" disabled={!b.trim()} onClick={() => onAI(i, b)}><Sparkles className="size-3.5 text-brand-500" /></IconButton>
+                  <IconButton size="sm" label="Improve bullet" disabled={!b.trim()} onClick={() => onAI(i, b)}><Sparkles className="size-3.5 text-brand-fg" /></IconButton>
                 </Tooltip>
                 <IconButton size="sm" label="Remove bullet" onClick={() => onChange(bullets.filter((_, j) => j !== i))}><Trash2 className="size-3.5" /></IconButton>
               </div>

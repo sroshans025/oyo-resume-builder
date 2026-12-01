@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Clock, Eye, Lock, MessageSquarePlus } from "lucide-react";
+import { Clock, Download, Eye, Lock, MessageSquarePlus } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { useMe } from "@/lib/auth";
@@ -14,7 +14,7 @@ import { Field, Input, Textarea } from "@/components/ui/Form";
 
 interface Shared {
   title: string; owner_name: string; style: TemplateStyle; content: ResumeContent; scope: "view" | "comment";
-  expires_at: string; can_comment: boolean;
+  expires_at: string; can_comment: boolean; allow_download: boolean;
   comments: { id: number; author_name: string; section: string; text: string; created_at: string; resolved: boolean }[];
 }
 
@@ -42,7 +42,7 @@ export default function SharedResume() {
         {e.code === "login_required" ? (
           <div className="card p-8 text-center">
             <Lock className="mx-auto size-8 text-brand-500" aria-hidden />
-            <h1 className="mt-4 text-xl font-bold">Sign in to view this resume</h1>
+            <h1 className="display mt-4 text-[28px]">Sign in to view this resume</h1>
             <p className="mt-2 text-sm text-muted">{e.message}</p>
             <LinkButton to={`/login?next=/shared/${token}`} className="mt-6">Sign in</LinkButton>
           </div>
@@ -56,12 +56,23 @@ export default function SharedResume() {
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_340px]">
       <div>
-        <div className="mb-5 flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold">{d.title}</h1>
-          <Badge tone="brand"><Eye className="size-3" /> Shared by {d.owner_name}</Badge>
-          <Badge><Clock className="size-3" /> Expires {formatDate(d.expires_at)}</Badge>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="display text-[36px] leading-tight">{d.content.personal.full_name || d.title}</h1>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Badge tone="brand"><Eye className="size-3" /> Shared by {d.owner_name}</Badge>
+              <Badge><Clock className="size-3" /> Link expires {formatDate(d.expires_at)}</Badge>
+            </div>
+          </div>
+          {d.allow_download && (
+            <a href={`/api/shared/${encodeURIComponent(token)}/pdf/`} className="inline-flex h-9 items-center gap-2 rounded-md bg-ink px-3.5 text-sm font-medium text-ink-fg shadow-xs transition hover:bg-ink-hover">
+              <Download className="size-4" /> Download PDF
+            </a>
+          )}
         </div>
-        <ScaledPreview content={d.content} style={d.style} />
+        <div className="rounded-lg border border-line bg-bg-subtle p-4 sm:p-8">
+          <ScaledPreview content={d.content} style={d.style} />
+        </div>
       </div>
       <aside className="space-y-4">
         <div className="card p-5 text-sm text-muted">
@@ -70,7 +81,7 @@ export default function SharedResume() {
         {d.scope === "comment" && (
           <div className="card p-5">
             <h2 className="flex items-center gap-2 font-semibold">
-              <MessageSquarePlus className="size-4 text-brand-500" /> Review comments
+              <MessageSquarePlus className="size-4 text-muted" /> Review comments
             </h2>
             <ul className="mt-4 space-y-3">
               {d.comments.length === 0 && <li className="text-sm text-muted">No comments yet.</li>}

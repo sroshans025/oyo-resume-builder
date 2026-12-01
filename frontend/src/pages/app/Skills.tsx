@@ -62,7 +62,7 @@ function PlanView({ plan, onDelete }: { plan: LearningPlan; onDelete: () => void
       <aside className="space-y-4">
         <div className="card p-5">
           <p className="text-sm font-semibold">Progress</p>
-          <p className="mt-1 font-display text-3xl font-bold">{p.percent}%</p>
+          <p className="mt-1 font-mono text-3xl font-medium">{p.percent}%</p>
           <ProgressBar value={p.percent} className="mt-2" label="Plan progress" />
           <dl className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
             <div><dt className="text-muted">Shown</dt><dd className="text-lg font-semibold">{p.demonstrated}</dd></div>

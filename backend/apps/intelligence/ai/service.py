@@ -22,10 +22,11 @@ from apps.core.exceptions import QuotaExceeded
 
 from ..models import AIRequestLog
 from .guardrails import enforce_facts, fence, injection_suspected
-from .prompts import PROMPT_VERSION, system_prompt
 from .provider import AIError, OfflineProvider, get_provider
 
 DRAFT_LABEL = "Draft — review and edit before saving. Suggestions may be inaccurate."
+#: Version of the offline assistant's rules/templates, recorded on every request log.
+ASSISTANT_VERSION = "offline-2026.12"
 
 
 def _quota_key(user) -> str:
@@ -86,7 +87,7 @@ def run_task(
         if not consent:
             notice = {
                 "code": "consent_required",
-                "message": "Live AI is available but you haven't consented to sending content to the AI provider. "
+                "message": "An additional writing assistant is available but you haven't consented to using it. "
                 "Showing offline suggestions instead. You can change this in Settings → Privacy.",
             }
         else:
@@ -94,7 +95,7 @@ def run_task(
                 [instructions.strip(), *(fence(tag, text) for tag, text in fenced.items())]
             ).strip()
             try:
-                result = provider.generate(system=system_prompt(task, tone), user=user_message, schema=schema)
+                result = provider.generate(task=task, tone=tone, user=user_message, schema=schema)
                 mode = "ai"
             except AIError as exc:
                 status = exc.code
@@ -114,8 +115,8 @@ def run_task(
         owner=user,
         feature=task,
         provider=provider.name if mode == "ai" else "offline",
-        model=settings.AI_MODEL if mode == "ai" else "",
-        prompt_version=PROMPT_VERSION,
+        model=provider.name if mode == "ai" else "",
+        prompt_version=ASSISTANT_VERSION,
         status=status,
         latency_ms=latency,
         input_chars=sum(len(v) for v in fenced.values()) + len(instructions),
@@ -125,8 +126,8 @@ def run_task(
     return {
         "mode": mode,
         "provider": provider.label if mode == "ai" else OfflineProvider.label,
-        "model": settings.AI_MODEL if mode == "ai" else None,
-        "prompt_version": PROMPT_VERSION,
+        "model": provider.name if mode == "ai" else None,
+        "prompt_version": ASSISTANT_VERSION,
         "label": DRAFT_LABEL,
         "result": result.model_dump(),
         "warnings": warnings,

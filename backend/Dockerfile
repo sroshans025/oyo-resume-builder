@@ -4,9 +4,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-# DejaVu fonts give PDF exports broad Unicode coverage.
+# Liberation fonts are metric-compatible with Arial/Times (what the browser preview uses),
+# so PDF line breaks match the preview; DejaVu adds broad Unicode coverage.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

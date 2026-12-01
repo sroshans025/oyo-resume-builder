@@ -54,6 +54,9 @@ class AnalysisReport(TimeStampedModel):
     extracted_preview = models.TextField(blank=True)
     resolved_findings = models.JSONField(default=list, blank=True)
     rules_version = models.CharField(max_length=20)
+    model_versions = models.JSONField(
+        default=dict, blank=True, help_text="In-house model versions that contributed, e.g. {'m2': '1.0.0'}."
+    )
 
     class Meta:
         ordering = ["-created_at"]

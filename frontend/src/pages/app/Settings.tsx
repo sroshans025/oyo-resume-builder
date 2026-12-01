@@ -56,8 +56,8 @@ function Privacy() {
         <div className="space-y-4 p-5">
           {ai.data && <Callout tone={ai.data.mode === "ai" ? "info" : "success"}>{ai.data.note}</Callout>}
           <Switch checked={p.ai_consent} onCheckedChange={(v) => patch.mutate({ ai_consent: v })} disabled={patch.isPending}
-            label="Allow sending content to the AI provider"
-            description="When on, and only when you trigger an AI action, the minimum text needed (for example one bullet, or your resume for a summary) is sent to the configured provider. It's never used to make decisions about you." />
+            label="Allow optional writing assistants"
+            description="Writing help comes from the built-in offline assistant and never leaves Infyro. If an additional assistant is enabled for this workspace, it is used only when this is on, and only for the action you trigger. It's never used to make decisions about you." />
           {p.ai_consent_at && <p className="text-xs text-muted">Consent given {formatDateTime(p.ai_consent_at)}.</p>}
           <div className="rounded-lg bg-surface-2 p-4 text-xs leading-relaxed text-muted">
             <p className="font-medium text-fg-2">What's sent, and what isn't</p>
@@ -78,14 +78,14 @@ function Privacy() {
             {(id) => <Select id={id} value={p.upload_retention_days} onChange={(e) => patch.mutate({ upload_retention_days: Number(e.target.value) })}>{[30, 90, 180, 365, 730].map((d) => <option key={d} value={d}>{d} days</option>)}</Select>}
           </Field>
           <Switch checked={p.show_contact_in_shares} onCheckedChange={(v) => patch.mutate({ show_contact_in_shares: v })} label="Default: include contact details in share links" description="You can still choose per link." />
-          <Callout tone="info">Scores and AI suggestions are estimates and may be inaccurate. Infyro never infers sensitive characteristics or makes hiring decisions.</Callout>
+          <Callout tone="info">Scores and AI suggestions are estimates and may be inaccurate. AI Resume Builder never infers sensitive characteristics or makes hiring decisions.</Callout>
         </div>
       </Card>
     </div>
   );
 }
 
-interface Grant { id: number; resume: number; resume_title: string; recipient_email: string; scope: string; include_contact: boolean; expires_at: string; revoked_at: string | null; is_active: boolean; last_accessed_at: string | null; access_count: number; token_hint: string; comment_count: number; created_at: string }
+interface Grant { id: number; resume: number; resume_title: string; recipient_email: string; scope: string; include_contact: boolean; allow_download: boolean; expires_at: string; revoked_at: string | null; is_active: boolean; last_accessed_at: string | null; access_count: number; token_hint: string; comment_count: number; created_at: string }
 
 function Sharing() {
   const qc = useQueryClient();
@@ -103,7 +103,7 @@ function Sharing() {
               <li key={g.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{g.resume_title} <span className="font-normal text-muted">· link {g.token_hint}…</span></p>
-                  <p className="text-xs text-muted">{g.scope === "comment" ? "View & comment" : "View only"} · {g.recipient_email || "anyone with the link"} · {g.include_contact ? "contact shown" : "contact hidden"} · opened {g.access_count}× {g.last_accessed_at && `(last ${relativeTime(g.last_accessed_at)})`}</p>
+                  <p className="text-xs text-muted">{g.scope === "comment" ? "View & comment" : "View only"} · {g.recipient_email || "anyone with the link"} · {g.include_contact ? "contact shown" : "contact hidden"} · {g.allow_download ? "PDF download on" : "no download"} · opened {g.access_count}× {g.last_accessed_at && `(last ${relativeTime(g.last_accessed_at)})`}</p>
                 </div>
                 {g.is_active ? <Badge tone="success" dot>Active until {formatDate(g.expires_at)}</Badge> : <Badge>{g.revoked_at ? "Revoked" : "Expired"}</Badge>}
                 {g.scope === "comment" && <Button size="xs" variant="secondary" icon={<MessageSquare className="size-3.5" />} onClick={() => setComments(g)}>Comments ({g.comment_count})</Button>}

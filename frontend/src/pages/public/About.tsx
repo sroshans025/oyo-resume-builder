@@ -1,24 +1,25 @@
-import { Building2, Compass, Scale, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { Building2, Compass, Cpu, Scale, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 
 const principles = [
   { icon: UserCheck, title: "You stay in control", text: "AI suggestions are drafts. Nothing changes your resume until you review and accept it." },
   { icon: ShieldCheck, title: "Facts are never invented", text: "We don't add employers, degrees, tools, dates or metrics you didn't give us. Missing details become clear placeholders and questions." },
   { icon: Scale, title: "Scores are explained", text: "Every estimate shows the categories, evidence and formula behind it, and what it can't tell you." },
+  { icon: Cpu, title: "Models built in-house", text: "Infyro trains its own models from scratch on synthetic and opted-in data — no third-party AI services. A model is used only after it beats the rules on held-out tests, and every report shows whether a model or the rules scored it." },
   { icon: Compass, title: "Gaps are not judgements", text: "A missing keyword isn't proof you lack a skill. We ask you to verify, and help you plan learning separately from resume claims." },
 ];
 
 export default function About() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-20">
-      <p className="eyebrow">About Infyro</p>
-      <h1 className="mt-3 text-4xl font-bold sm:text-5xl">A career-readiness workspace you can trust</h1>
+      <p className="eyebrow">About AI Resume Builder · by Infyro</p>
+      <h1 className="mt-3 display text-[44px] leading-[1.05] sm:text-[52px]">A career-readiness workspace you can trust</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">
-        Infyro AI Resume helps students, graduates and experienced professionals create accurate resumes, tailor them to real roles,
+        AI Resume Builder, made by Infyro, helps students, graduates and experienced professionals create accurate resumes, tailor them to real roles,
         understand gaps, prepare for interviews and stay organised — without handing decisions to an algorithm.
       </p>
 
-      <h2 className="mt-16 text-2xl font-bold">How it works</h2>
+      <h2 className="mt-16 display text-[32px] leading-tight">How it works</h2>
       <ol className="mt-6 grid gap-4 sm:grid-cols-2">
         {[
           ["Build or import", "Start from guided sections, or upload a PDF/DOCX and review the extracted content before creating a resume."],
@@ -29,7 +30,7 @@ export default function About() {
           ["Share safely", "Give a coach time-limited, revocable access when you want feedback. Export or delete your data any time."],
         ].map(([t, d], i) => (
           <li key={t} className="card p-5">
-            <span className="font-display text-sm font-bold text-brand-fg">0{i + 1}</span>
+            <span className="font-mono text-sm font-medium text-brand-fg">0{i + 1}</span>
             <h3 className="mt-1 font-semibold">{t}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">{d}</p>
           </li>
@@ -39,7 +40,7 @@ export default function About() {
       <section id="responsible-ai" className="mt-16 scroll-mt-24">
         <div className="flex items-center gap-2">
           <Sparkles className="size-5 text-brand-500" aria-hidden />
-          <h2 className="text-2xl font-bold">Responsible AI</h2>
+          <h2 className="display text-[32px] leading-tight">Responsible AI</h2>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {principles.map((p) => (
@@ -69,7 +70,7 @@ export default function About() {
             <Building2 className="size-6" aria-hidden />
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold">For colleges and placement teams</h2>
+            <h2 className="display text-[26px] leading-tight">For colleges and placement teams</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
               Coordinators can invite students to a cohort and see progress summaries — only for students who opt in, and never their
               resume content. Coaches can review resumes only when a student shares a link.

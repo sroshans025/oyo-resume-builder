@@ -3,6 +3,7 @@ import logging
 from celery import shared_task
 from django.utils import timezone
 
+from .linkedin import is_linkedin_pdf, parse_linkedin_pdf
 from .models import GeneratedFile, UploadedDocument
 from .parsing import clean_text, extract_docx, extract_pdf, structure_resume
 from .storage import delete_private, read_private
@@ -24,7 +25,16 @@ def parse_upload(self, document_id: int):
         extractor = extract_pdf if doc.file_type == "pdf" else extract_docx
         raw, pages, warnings = extractor(data)
         text, clean_warnings = clean_text(raw)
-        content, confidence, structure_warnings = structure_resume(text)
+        content = None
+        if doc.file_type == "pdf" and is_linkedin_pdf(text):
+            try:
+                content, confidence, structure_warnings = parse_linkedin_pdf(data)
+                clean_warnings = [w for w in clean_warnings if w["code"] != "columns"]  # expected for LinkedIn
+            except Exception:
+                logger.exception("LinkedIn layout parsing failed for upload %s; using generic parser", doc.pk)
+                content = None
+        if content is None:
+            content, confidence, structure_warnings = structure_resume(text)
         doc.extracted_text = text[:60000]
         doc.page_count = pages
         doc.parsed = content

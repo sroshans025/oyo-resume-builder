@@ -69,6 +69,7 @@ class ReportDetailSerializer(ReportListSerializer):
             "extracted_preview",
             "resolved_findings",
             "rules_version",
+            "model_versions",
         ]
 
 

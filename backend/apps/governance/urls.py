@@ -13,6 +13,7 @@ router.register("admin/tickets", views.AdminTicketViewSet, basename="admin-ticke
 urlpatterns = [
     path("shared/<str:token>/", views.shared_resume, name="shared-resume"),
     path("shared/<str:token>/comments/", views.shared_comment, name="shared-comment"),
+    path("shared/<str:token>/pdf/", views.shared_resume_pdf, name="shared-resume-pdf"),
     path("coach/shared-with-me/", views.shared_with_me, name="shared-with-me"),
     path("coach/shared/<int:pk>/", views.shared_by_id, name="shared-by-id"),
     path("coach/shared/<int:pk>/comments/", views.shared_by_id_comment, name="shared-by-id-comment"),

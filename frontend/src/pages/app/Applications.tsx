@@ -136,7 +136,7 @@ function Insights({ data }: { data: any }) {
     <div className="mb-6 grid gap-4 md:grid-cols-3">
       <div className="card p-5">
         <p className="text-xs font-medium text-muted">Weekly goal</p>
-        <p className="mt-1 font-display text-2xl font-bold tabular-nums">{wg.applied_this_week}<span className="text-sm font-medium text-muted"> / {wg.goal} applied</span></p>
+        <p className="mt-1 font-mono text-2xl font-medium tabular-nums">{wg.applied_this_week}<span className="text-sm font-medium text-muted"> / {wg.goal} applied</span></p>
         <ProgressBar value={pct} className="mt-3" tone={pct >= 100 ? "success" : "brand"} label="Weekly goal progress" />
         <p className="mt-2 text-xs text-muted">Change your goal in Settings → Notifications.</p>
       </div>
@@ -152,8 +152,8 @@ function Insights({ data }: { data: any }) {
       <div className="card p-5">
         <p className="text-xs font-medium text-muted">Rates</p>
         <div className="mt-2 grid grid-cols-2 gap-3">
-          <div><p className="font-display text-2xl font-bold">{data.rates.response ?? "—"}{data.rates.response != null && "%"}</p><p className="text-xs text-muted">response rate</p></div>
-          <div><p className="font-display text-2xl font-bold">{data.rates.interview ?? "—"}{data.rates.interview != null && "%"}</p><p className="text-xs text-muted">interview rate</p></div>
+          <div><p className="font-mono text-2xl font-medium">{data.rates.response ?? "—"}{data.rates.response != null && "%"}</p><p className="text-xs text-muted">response rate</p></div>
+          <div><p className="font-mono text-2xl font-medium">{data.rates.interview ?? "—"}{data.rates.interview != null && "%"}</p><p className="text-xs text-muted">interview rate</p></div>
         </div>
         <p className="mt-3 text-xs text-muted">{data.note}</p>
       </div>

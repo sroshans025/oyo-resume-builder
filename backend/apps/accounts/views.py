@@ -117,11 +117,18 @@ class ProfileView(APIView):
     def patch(self, request):
         profile, _ = Profile.objects.get_or_create(user=request.user)
         consent_before = profile.ai_consent
+        training_before = profile.ml_training_consent
         s = ProfileSerializer(profile, data=request.data, partial=True)
         s.is_valid(raise_exception=True)
         s.save()
         if consent_before != profile.ai_consent:
             audit(request.user, "privacy.ai_consent_changed", profile, granted=profile.ai_consent)
+        if training_before != profile.ml_training_consent:
+            audit(request.user, "privacy.ml_training_consent_changed", profile, granted=profile.ml_training_consent)
+            if not profile.ml_training_consent:
+                from apps.intelligence.ml_data import forget_user
+
+                forget_user(request.user)
         return Response(ProfileSerializer(profile).data)
 
 
@@ -151,7 +158,7 @@ class PasswordResetRequestView(APIView):
             token = default_token_generator.make_token(user)
             link = f"{settings.FRONTEND_URL}/reset-password?uid={uid}&token={token}"
             send_mail(
-                "Reset your Infyro password",
+                "Reset your AI Resume Builder password",
                 f"Use this link within 2 hours to choose a new password:\n\n{link}\n\n"
                 "If you did not request this, you can ignore this email.",
                 settings.DEFAULT_FROM_EMAIL,

@@ -1,5 +1,5 @@
 /**
- * Thin fetch wrapper for the Infyro API.
+ * Thin fetch wrapper for the AI Resume Builder API.
  * - Same-origin session cookies (credentials: "include").
  * - Sends Django's CSRF token on unsafe methods.
  * - Normalises the API error envelope into ApiError.

@@ -55,7 +55,7 @@ export function UploadDropzone({ onDone }: { onDone?: (u: Upload) => void }) {
         onDrop={onDrop}
         disabled={upload.isPending}
         className={cn(
-          "flex w-full flex-col items-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition",
+          "flex w-full flex-col items-center rounded-lg border-2 border-dashed px-6 py-10 text-center transition",
           drag ? "border-brand-500 bg-brand-soft" : "border-line-strong bg-surface-2 hover:border-brand-400 hover:bg-brand-soft/40",
         )}
         aria-describedby="upload-help"

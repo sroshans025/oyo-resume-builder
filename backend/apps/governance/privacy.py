@@ -33,6 +33,20 @@ def _rows(qs):
     return out
 
 
+def training_status(user) -> dict:
+    from apps.intelligence.ml_data import contributed_records
+
+    profile = getattr(user, "profile", None)
+    return {
+        "consent": bool(profile and profile.ml_training_consent),
+        "consented_at": profile.ml_training_consent_at if profile else None,
+        "contributed_records": contributed_records(user),
+        "note": "Only with consent is a de-identified copy (no name, contact details or links) of your resumes, "
+        "job descriptions and practice answers added to Infyro's model-training store. Withdrawing consent or "
+        "deleting your account removes it; already-trained model versions are retrained from the remaining data.",
+    }
+
+
 def build_export(user) -> bytes:
     from apps.accounts.models import Profile
     from apps.career.models import (
@@ -66,6 +80,7 @@ def build_export(user) -> bytes:
             "date_joined": user.date_joined,
         },
         "profile": _rows(Profile.objects.filter(user=user)),
+        "model_training": training_status(user),
         "resumes": [{**_rows([r])[0], "content": r.get_content()} for r in resumes],
         "resume_versions": _rows(ResumeVersion.objects.filter(resume__owner=user)),
         "uploads": _rows(UploadedDocument.objects.filter(owner=user)),
@@ -92,7 +107,7 @@ def build_export(user) -> bytes:
         zf.writestr("infyro-data.json", json.dumps(data, cls=DjangoJSONEncoder, indent=2, ensure_ascii=False))
         zf.writestr(
             "README.txt",
-            "Your Infyro AI Resume data export.\n\ninfyro-data.json contains all records linked to your "
+            "Your AI Resume Builder (by Infyro) data export.\n\ninfyro-data.json contains all records linked to your "
             "account. uploads/ and exports/ contain your stored files.\n",
         )
         for doc in UploadedDocument.objects.filter(owner=user):
@@ -114,6 +129,9 @@ def delete_account(user):
 
     keys = list(UploadedDocument.objects.filter(owner=user).values_list("storage_key", flat=True))
     keys += list(GeneratedFile.objects.filter(owner=user).values_list("storage_key", flat=True))
+    from apps.intelligence.ml_data import forget_user
+
+    forget_user(user)
     audit(user, "account.deleted", user)
     with transaction.atomic():
         AIRequestLog.objects.filter(owner=user).update(owner=None)

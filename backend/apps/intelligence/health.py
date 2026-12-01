@@ -20,7 +20,7 @@ from apps.resumes.content import SECTION_TYPES, to_plain_text
 
 from .ai.offline import COMMON_MISSPELLINGS, WEAK_RE
 
-RULES_VERSION = "health-1.2"
+RULES_VERSION = "health-1.3"  # 1.3: optional in-house bullet scorer (M5); findings carry their engine
 DEDUCTIONS = {"high": 25, "medium": 12, "low": 5, "info": 0}
 CATEGORIES = [
     ("completeness", "Section completeness", "Are the sections readers and parsers look for present and filled in?"),
@@ -114,8 +114,11 @@ class Checker:
         self.findings: list[dict] = []
         self.strengths: list[str] = []
         self.sections = [s for s in content.get("sections", []) if s.get("visible", True)]
+        self.models_used: dict[str, str] = {}
 
-    def add(self, category, severity, code, title, explanation, recommendation, evidence=None, section=None):
+    def add(
+        self, category, severity, code, title, explanation, recommendation, evidence=None, section=None, engine=None
+    ):
         self.findings.append(
             {
                 "id": f"{code}:{section or ''}:{len(self.findings)}",
@@ -127,8 +130,36 @@ class Checker:
                 "recommendation": recommendation,
                 "evidence": [e[:220] for e in (evidence or [])][:5],
                 "section": section,
+                "engine": engine or {"engine": "rules"},
             }
         )
+
+    def _bullet_scores(self, bullets: list[str]) -> list[dict] | None:
+        """Per-bullet scores from the in-house bullet scorer (M5), each head falling back to the
+        rules when the model isn't confident. None when M5 is unavailable (rules decide everything)."""
+        from . import ml_runtime
+
+        pred = ml_runtime.predictor("m5")
+        if pred is None or not bullets:
+            return None
+        from ml.models.m5_bullet import deployed_scores
+
+        thr = ml_runtime.threshold("m5")
+        scores = [ml_runtime.safe_call("m5", lambda p, b=b: deployed_scores(p, b, thr)) for b in bullets]
+        if any(x is None for x in scores):
+            return None
+        self.models_used["m5"] = ml_runtime.versions().get("m5", "?")
+        return scores
+
+    def _engine(self, scores: list[dict] | None, head: str) -> dict:
+        from . import ml_runtime
+
+        if scores and any(x["engines"][head] == "model" for x in scores):
+            d = ml_runtime.decision("m5", 1.0).as_dict()
+            d.pop("confidence", None)
+            d["bullets_by_model"] = sum(x["engines"][head] == "model" for x in scores)
+            return d
+        return {"engine": "rules"}
 
     def by_type(self, t):
         return [s for s in self.sections if s["type"] == t]
@@ -338,7 +369,11 @@ class Checker:
     # --- clarity -----------------------------------------------------------------------------
     def check_clarity(self):
         all_bullets = list(self.bullets())
-        weak = [b for _s, _i, b in all_bullets if WEAK_RE.match(b)]
+        scores = self._bullet_scores([b for _s, _i, b in all_bullets])
+        if scores is None:
+            weak = [b for _s, _i, b in all_bullets if WEAK_RE.match(b)]
+        else:
+            weak = [b for (_s, _i, b), sc in zip(all_bullets, scores, strict=True) if sc["label"] == "weak"]
         if weak:
             self.add(
                 "clarity",
@@ -348,6 +383,7 @@ class Checker:
                 "Phrases like “responsible for” or “worked on” hide what you actually did.",
                 "Start with an action verb (Built, Led, Analysed…) and say what changed. The Writing Studio can suggest rewrites.",
                 evidence=weak,
+                engine=self._engine(scores, "label"),
             )
         pronoun = [b for _s, _i, b in all_bullets if re.match(r"^(i|my|we)\b", b, re.I)]
         if pronoun:
@@ -361,7 +397,10 @@ class Checker:
                 evidence=pronoun,
             )
         if all_bullets:
-            with_numbers = [b for _s, _i, b in all_bullets if re.search(r"\d", b)]
+            if scores is None:
+                with_numbers = [b for _s, _i, b in all_bullets if re.search(r"\d", b)]
+            else:
+                with_numbers = [b for (_s, _i, b), sc in zip(all_bullets, scores, strict=True) if sc["has_metric"]]
             if not with_numbers:
                 self.add(
                     "clarity",
@@ -370,9 +409,14 @@ class Checker:
                     "No measurable outcomes",
                     "None of your bullets include a number, scale or measurable result.",
                     "Where you genuinely know them, add outcomes such as time saved, users served or accuracy. Never estimate numbers you can't support.",
+                    engine=self._engine(scores, "has_metric"),
                 )
             elif len(with_numbers) >= max(2, len(all_bullets) // 3):
                 self.strengths.append(f"{len(with_numbers)} bullet(s) include concrete numbers or scale.")
+            if scores is not None:
+                strong = sum(sc["label"] == "strong" for sc in scores)
+                if strong:
+                    self.strengths.append(f"{strong} bullet(s) show a clear action and a concrete result.")
         starts = Counter(b.split()[0].lower() for _s, _i, b in all_bullets if b.split())
         repeated = [w for w, c in starts.items() if c >= 3 and len(w) > 2]
         if repeated:
@@ -556,7 +600,9 @@ class Checker:
         self.check_readability()
         self.check_clarity()
         self.check_consistency()
-        return build_report(self.findings, self.strengths, to_plain_text(self.content), self.not_assessable())
+        report = build_report(self.findings, self.strengths, to_plain_text(self.content), self.not_assessable())
+        report["model_versions"] = dict(self.models_used)
+        return report
 
 
 def build_report(

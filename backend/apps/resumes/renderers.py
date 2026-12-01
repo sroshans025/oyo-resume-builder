@@ -1,49 +1,84 @@
 """PDF (ReportLab) and DOCX (python-docx) renderers.
 
 Both produce single-column, text-selectable documents whose reading order
-matches the on-screen preview. Template `style` controls typography only, so
-content is never lost when switching templates.
+matches the on-screen preview (frontend/src/components/resume/ResumePreview.tsx).
+`style` is a resume's *effective* style (template style + design overrides, see
+apps.resumes.content.effective_style) and controls presentation only, so content
+is never lost when switching templates or design options.
 """
 
 from __future__ import annotations
 
 import io
 import os
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
+from reportlab.lib.pagesizes import A4, LETTER
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import HRFlowable, KeepTogether, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import (
+    HRFlowable,
+    KeepTogether,
+    ListFlowable,
+    ListItem,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
-from .content import item_date, item_heading, section_lines
+from .content import STYLE_DEFAULTS, item_date, item_heading, section_lines
 
 REPORTLAB_FONTS = Path(__import__("reportlab").__file__).parent / "fonts"
+_MAC_SUPP = "/System/Library/Fonts/Supplemental"
+# Metric-compatible families first (Liberation ≈ Arial / Times New Roman) so the PDF
+# wraps lines the way the browser preview does with its Arial / Times stacks.
 FONT_CANDIDATES = {
     "sans": [
+        (
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf",
+        ),
+        ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/ariali.ttf"),
+        (f"{_MAC_SUPP}/Arial.ttf", f"{_MAC_SUPP}/Arial Bold.ttf", f"{_MAC_SUPP}/Arial Italic.ttf"),
         (
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
         ),
-        ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/ariali.ttf"),
         (str(REPORTLAB_FONTS / "Vera.ttf"), str(REPORTLAB_FONTS / "VeraBd.ttf"), str(REPORTLAB_FONTS / "VeraIt.ttf")),
     ],
     "serif": [
+        (
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+        ),
+        ("C:/Windows/Fonts/times.ttf", "C:/Windows/Fonts/timesbd.ttf", "C:/Windows/Fonts/timesi.ttf"),
+        (
+            f"{_MAC_SUPP}/Times New Roman.ttf",
+            f"{_MAC_SUPP}/Times New Roman Bold.ttf",
+            f"{_MAC_SUPP}/Times New Roman Italic.ttf",
+        ),
         (
             "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
         ),
-        ("C:/Windows/Fonts/times.ttf", "C:/Windows/Fonts/timesbd.ttf", "C:/Windows/Fonts/timesi.ttf"),
     ],
 }
+INK = "#0b1220"
+BODY = "#1e293b"
+MUTED = "#475569"
 
 
 @lru_cache(maxsize=4)
@@ -62,90 +97,197 @@ def resolve_font(family: str) -> tuple[str, str, str]:
     return ("Helvetica", "Helvetica-Bold", "Helvetica-Oblique")  # pragma: no cover
 
 
+@dataclass(frozen=True)
+class Metrics:
+    """Typographic scale shared by the renderers. Mirrors METRICS in ResumePreview.tsx."""
+
+    base: float  # body size, pt
+    leading: float  # line-height multiplier
+    margin_mm: float
+    section_gap: float  # pt before a section heading
+    item_gap: float  # pt before an entry
+
+
+DENSITY = {
+    "compact": Metrics(base=9.6, leading=1.28, margin_mm=14, section_gap=9, item_gap=4),
+    "comfortable": Metrics(base=10.2, leading=1.36, margin_mm=17, section_gap=12, item_gap=6),
+    "spacious": Metrics(base=10.6, leading=1.45, margin_mm=19, section_gap=15, item_gap=8),
+}
+PAGE_SIZES = {"a4": A4, "letter": LETTER}
+
+
+def full_style(style: dict | None) -> dict:
+    return {**STYLE_DEFAULTS, **(style or {})}
+
+
+def metrics_for(style: dict) -> Metrics:
+    m = DENSITY.get(style.get("density"), DENSITY["comfortable"])
+    scale = float(style.get("font_scale") or 1.0)
+    return Metrics(m.base * scale, m.leading, m.margin_mm, m.section_gap, m.item_gap * scale)
+
+
+def mix(hex_color: str, other: str, t: float) -> str:
+    """Linear blend of two #rrggbb colours (t=0 → hex_color, t=1 → other)."""
+    a = [int(hex_color.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)]
+    b = [int(other.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b, strict=True))
+
+
 def _p(text: str) -> str:
     return escape(text or "").replace("\n", "<br/>")
 
 
-def contact_line(personal: dict) -> list[str]:
-    parts = []
+def _attr(value: str) -> str:
+    return escape(value or "", {'"': "&quot;"})
+
+
+def display_url(url: str) -> str:
+    return url.replace("https://", "").replace("http://", "").rstrip("/")
+
+
+def contact_items(personal: dict) -> list[tuple[str, str | None]]:
+    """(display text, link target) pairs, honouring the privacy toggles."""
+    parts: list[tuple[str, str | None]] = []
     if personal.get("show_email", True) and personal.get("email"):
-        parts.append(personal["email"])
+        parts.append((personal["email"], f"mailto:{personal['email']}"))
     if personal.get("show_phone", True) and personal.get("phone"):
-        parts.append(personal["phone"])
+        parts.append((personal["phone"], None))
     if personal.get("show_location", True) and personal.get("location"):
-        parts.append(personal["location"])
-    parts.extend(link["url"].replace("https://", "").replace("http://", "") for link in personal.get("links", []))
+        parts.append((personal["location"], None))
+    parts.extend((display_url(link["url"]), link["url"]) for link in personal.get("links", []))
     return parts
 
 
+def contact_line(personal: dict) -> list[str]:
+    return [text for text, _ in contact_items(personal)]
+
+
+def _contact_markup(item: tuple[str, str | None]) -> str:
+    text, href = item
+    return f'<a href="{_attr(href)}">{_p(text)}</a>' if href else _p(text)
+
+
+# --- PDF --------------------------------------------------------------------------------
 def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes, int]:
-    regular, bold, italic = resolve_font(style.get("font", "sans"))
-    accent = colors.HexColor(style.get("accent", "#1f2937"))
-    compact = style.get("density") == "compact"
-    base_size = 9.6 if compact else 10.2
-    lead = base_size * (1.28 if compact else 1.36)
-    align = TA_CENTER if style.get("align") == "center" else TA_LEFT
-    heading_mode = style.get("heading", "caps-rule")
+    style = full_style(style)
+    regular, bold, italic = resolve_font(style["font"])
+    accent_hex = style["accent"]
+    accent = colors.HexColor(accent_hex)
+    m = metrics_for(style)
+    lead = m.base * m.leading
+    header_mode = style["header"]
+    align = TA_CENTER if style["align"] == "center" and header_mode == "stacked" else TA_LEFT
+    heading_mode = style["heading"]
+    right_dates = style["date_align"] == "right"
+    pagesize = PAGE_SIZES.get(style["page_size"], A4)
+    margin = m.margin_mm * mm
+    width = pagesize[0] - 2 * margin
+    on_band = header_mode == "band"
+    name_size = style["name_size"] * (float(style.get("font_scale") or 1.0) ** 0.5)
 
     s_name = ParagraphStyle(
         "name",
         fontName=bold,
-        fontSize=style.get("name_size", 21),
-        leading=style.get("name_size", 21) * 1.2,
+        fontSize=name_size,
+        leading=name_size * 1.2,
         alignment=align,
-        textColor=colors.HexColor("#0b1220"),
+        textColor=colors.white if on_band else colors.HexColor(INK),
     )
     s_headline = ParagraphStyle(
         "headline",
         fontName=regular,
-        fontSize=base_size + 1.4,
+        fontSize=m.base + 1.4,
         leading=lead + 2,
         alignment=align,
-        textColor=accent,
+        textColor=colors.HexColor(mix(accent_hex, "#ffffff", 0.82)) if on_band else accent,
         spaceBefore=1,
     )
     s_contact = ParagraphStyle(
         "contact",
         fontName=regular,
-        fontSize=base_size - 0.6,
+        fontSize=m.base - 0.6,
         leading=lead,
         alignment=align,
-        textColor=colors.HexColor("#475569"),
+        textColor=colors.HexColor(mix(accent_hex, "#ffffff", 0.9)) if on_band else colors.HexColor(MUTED),
         spaceBefore=3,
     )
     s_heading = ParagraphStyle(
         "heading",
         fontName=bold,
-        fontSize=base_size + 1,
+        fontSize=m.base + 1,
         leading=lead + 1,
-        textColor=accent if heading_mode != "bold" else colors.HexColor("#0b1220"),
-        spaceBefore=9 if compact else 12,
-        spaceAfter=2,
+        textColor=accent if heading_mode != "bold" else colors.HexColor(INK),
+        spaceBefore=m.section_gap,
+        spaceAfter=2 if heading_mode != "bold" else 3,
     )
-    s_body = ParagraphStyle(
-        "body", fontName=regular, fontSize=base_size, leading=lead, textColor=colors.HexColor("#1e293b")
-    )
-    s_item = ParagraphStyle("item", parent=s_body, fontName=bold, spaceBefore=4 if compact else 6)
-    s_meta = ParagraphStyle("meta", parent=s_body, fontName=italic, textColor=colors.HexColor("#475569"))
+    s_body = ParagraphStyle("body", fontName=regular, fontSize=m.base, leading=lead, textColor=colors.HexColor(BODY))
+    s_item = ParagraphStyle("item", parent=s_body, fontName=bold, textColor=colors.HexColor(INK))
+    s_date = ParagraphStyle("date", parent=s_body, alignment=TA_RIGHT, textColor=colors.HexColor(MUTED))
+    s_meta = ParagraphStyle("meta", parent=s_body, fontName=italic, textColor=colors.HexColor(MUTED))
 
-    story = []
     p = content.get("personal", {})
-    story.append(Paragraph(_p(p.get("full_name") or title), s_name))
+    contact = contact_items(p)
+    header: list = [Paragraph(_p(p.get("full_name") or title), s_name)]
     if p.get("headline"):
-        story.append(Paragraph(_p(p["headline"]), s_headline))
-    contact = contact_line(p)
-    if contact:
-        story.append(Paragraph("  ·  ".join(_p(c) for c in contact), s_contact))
+        header.append(Paragraph(_p(p["headline"]), s_headline))
+
+    story: list = []
+    band_height = 0.0
+    band_flowables: list = []
+    if header_mode == "split":
+        right = ParagraphStyle("contact-r", parent=s_contact, alignment=TA_RIGHT, spaceBefore=0)
+        right_col = [Paragraph(_contact_markup(c), right) for c in contact]
+        table = Table([[header, right_col]], colWidths=[width * 0.6, width * 0.4])
+        table.setStyle(_flat_table(valign="BOTTOM"))
+        story.append(table)
+        story.append(HRFlowable(width="100%", thickness=0.6, color=accent, spaceBefore=6, spaceAfter=0))
+    elif on_band:
+        if contact:
+            header.append(Paragraph("  ·  ".join(_contact_markup(c) for c in contact), s_contact))
+        pad_top, pad_bottom = 11 * mm, 8 * mm
+        heights = [f.wrap(width, pagesize[1])[1] + f.getSpaceBefore() for f in header]
+        band_height = pad_top + sum(heights) + pad_bottom
+        band_flowables = list(zip(header, heights, strict=True))
+        story.append(Spacer(1, max(0.0, band_height - margin)))
+    else:
+        if contact:
+            header.append(Paragraph("  ·  ".join(_contact_markup(c) for c in contact), s_contact))
+        story.extend(header)
     story.append(Spacer(1, 4))
+
+    def first_page(canvas, doc):
+        if not on_band:
+            return
+        canvas.saveState()
+        canvas.setFillColor(accent)
+        canvas.rect(0, pagesize[1] - band_height, pagesize[0], band_height, stroke=0, fill=1)
+        y = pagesize[1] - 11 * mm
+        for flowable, h in band_flowables:
+            y -= h
+            flowable.drawOn(canvas, margin, y)
+        canvas.restoreState()
+
+    def date_row(primary_markup: str, date: str) -> list:
+        if not right_dates or not date:
+            head = primary_markup
+            if date:
+                head += f"<font name='{regular}' color='{MUTED}'>  ·  {_p(date)}</font>"
+            return [Paragraph(head, s_item)] if head else []
+        date_w = min(width * 0.4, pdfmetrics.stringWidth(date, regular, m.base) + 8)
+        t = Table(
+            [[Paragraph(primary_markup, s_item), Paragraph(_p(date), s_date)]],
+            colWidths=[width - date_w, date_w],
+        )
+        t.setStyle(_flat_table())
+        return [t]
 
     for section in content.get("sections", []):
         if not section.get("visible", True) or not section_lines(section):
             continue
-        heading_text = (
-            section["title"].upper() if heading_mode in ("caps-rule", "accent-bar", "small-caps") else section["title"]
-        )
-        block = [Paragraph(_p(heading_text), s_heading)]
-        if heading_mode in ("caps-rule", "accent-bar", "small-caps"):
+        ruled = heading_mode in ("caps-rule", "accent-bar", "small-caps")
+        heading_text = section["title"].upper() if ruled else section["title"]
+        block: list = [Paragraph(_p(heading_text), s_heading)]
+        if ruled:
             block.append(
                 HRFlowable(
                     width="100%",
@@ -170,13 +312,8 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
         first = True
         for item in data.get("items", []):
             primary, secondary = item_heading(stype, item)
-            date = item_date(stype, item)
-            entry = []
-            head = _p(primary)
-            if date:
-                head += f"<font name='{regular}' color='#475569'>  ·  {_p(date)}</font>"
-            if head:
-                entry.append(Paragraph(head, s_item))
+            entry: list = [Spacer(1, m.item_gap)]
+            entry.extend(date_row(_p(primary), item_date(stype, item)))
             if secondary:
                 entry.append(Paragraph(_p(secondary), s_meta))
             for f in ("details", "description"):
@@ -191,11 +328,11 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
                         start="•",
                         leftIndent=11,
                         bulletFontName=regular,
-                        bulletFontSize=base_size,
+                        bulletFontSize=m.base,
                     )
                 )
             if item.get("link"):
-                entry.append(Paragraph(_p(item["link"]), s_meta))
+                entry.append(Paragraph(f'<a href="{_attr(item["link"])}">{_p(item["link"])}</a>', s_meta))
             if first:
                 story.append(KeepTogether(block + entry))
                 first = False
@@ -203,10 +340,9 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
                 story.append(KeepTogether(entry))
 
     buf = io.BytesIO()
-    margin = (14 if compact else 17) * mm
     doc = SimpleDocTemplate(
         buf,
-        pagesize=A4,
+        pagesize=pagesize,
         leftMargin=margin,
         rightMargin=margin,
         topMargin=margin,
@@ -214,58 +350,145 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
         title=title,
         author=p.get("full_name", ""),
         subject="Resume",
-        creator="Infyro AI Resume",
+        creator="AI Resume Builder by Infyro",
     )
-    doc.build(story)
+    doc.build(story, onFirstPage=first_page)
     return buf.getvalue(), doc.page
+
+
+def _flat_table(valign: str = "TOP") -> TableStyle:
+    return TableStyle(
+        [
+            ("VALIGN", (0, 0), (-1, -1), valign),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+        ]
+    )
+
+
+# --- DOCX -------------------------------------------------------------------------------
+DOCX_FONTS = {"sans": "Arial", "serif": "Times New Roman"}
 
 
 def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
     from docx import Document
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.shared import Pt, RGBColor
+    from docx.enum.table import WD_TABLE_ALIGNMENT
+    from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Mm, Pt, RGBColor
 
-    accent_hex = style.get("accent", "#1f2937").lstrip("#")
-    accent = RGBColor.from_string(accent_hex.upper())
-    font_name = "Georgia" if style.get("font") == "serif" else "Calibri"
+    style = full_style(style)
+    m = metrics_for(style)
+    accent_hex = style["accent"]
+    accent = RGBColor.from_string(accent_hex.lstrip("#").upper())
+    muted = RGBColor.from_string(MUTED.lstrip("#").upper())
+    header_mode = style["header"]
+    heading_mode = style["heading"]
+    right_dates = style["date_align"] == "right"
+    center = style["align"] == "center" and header_mode == "stacked"
+    font_name = DOCX_FONTS.get(style["font"], "Arial")
+
     doc = Document()
+    page_w, page_h = (Mm(215.9), Mm(279.4)) if style["page_size"] == "letter" else (Mm(210), Mm(297))
     for sec in doc.sections:
-        sec.left_margin = sec.right_margin = Pt(50)
-        sec.top_margin = sec.bottom_margin = Pt(46)
+        sec.page_width, sec.page_height = page_w, page_h
+        sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Mm(m.margin_mm)
+    text_width = page_w - 2 * Mm(m.margin_mm)
+
     normal = doc.styles["Normal"]
     normal.font.name = font_name
-    normal.font.size = Pt(10.5)
+    normal.element.rPr.rFonts.set(qn("w:eastAsia"), font_name)
+    normal.font.size = Pt(m.base)
+    normal.paragraph_format.space_after = Pt(0)
+    normal.paragraph_format.line_spacing = m.leading * 0.86
+    bullet_style = doc.styles["List Bullet"]
+    bullet_style.font.name = font_name
+    bullet_style.paragraph_format.space_after = Pt(0)
     doc.core_properties.title = title
+    doc.core_properties.subject = "Resume"
+
+    def shade(paragraph, hex_fill: str):
+        ppr = paragraph._p.get_or_add_pPr()
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), hex_fill.lstrip("#").upper())
+        ppr.append(shd)
+
+    def bottom_rule(paragraph, size_eighths: int):
+        ppr = paragraph._p.get_or_add_pPr()
+        bdr = OxmlElement("w:pBdr")
+        bottom = OxmlElement("w:bottom")
+        bottom.set(qn("w:val"), "single")
+        bottom.set(qn("w:sz"), str(size_eighths))
+        bottom.set(qn("w:space"), "1")
+        bottom.set(qn("w:color"), accent_hex.lstrip("#").upper())
+        bdr.append(bottom)
+        ppr.append(bdr)
 
     p = content.get("personal", {})
-    center = style.get("align") == "center"
-    para = doc.add_paragraph()
-    run = para.add_run(p.get("full_name") or title)
-    run.bold = True
-    run.font.size = Pt(20)
-    if center:
-        para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    if p.get("headline"):
-        hp = doc.add_paragraph()
-        r = hp.add_run(p["headline"])
-        r.font.color.rgb = accent
-        r.font.size = Pt(12)
-        if center:
-            hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     contact = contact_line(p)
-    if contact:
-        cp = doc.add_paragraph("  ·  ".join(contact))
-        if center:
-            cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    on_band = header_mode == "band"
+    white = RGBColor(0xFF, 0xFF, 0xFF)
+
+    def header_para(text, size, bold_=False, color=None, align=None):
+        para = doc.add_paragraph()
+        run = para.add_run(text)
+        run.bold = bold_
+        run.font.size = Pt(size)
+        if color is not None:
+            run.font.color.rgb = color
+        if align is not None:
+            para.alignment = align
+        if on_band:
+            shade(para, accent_hex)
+        return para
+
+    if header_mode == "split":
+        table = doc.add_table(rows=1, cols=2)
+        table.alignment = WD_TABLE_ALIGNMENT.LEFT
+        left, right = table.rows[0].cells
+        left.width, right.width = int(text_width * 0.6), int(text_width * 0.4)
+        lp = left.paragraphs[0]
+        r = lp.add_run(p.get("full_name") or title)
+        r.bold, r.font.size = True, Pt(style["name_size"])
+        if p.get("headline"):
+            hr = left.add_paragraph().add_run(p["headline"])
+            hr.font.color.rgb, hr.font.size = accent, Pt(m.base + 1.4)
+        for i, c in enumerate(contact):
+            para = right.paragraphs[0] if i == 0 else right.add_paragraph()
+            para.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            cr = para.add_run(c)
+            cr.font.color.rgb, cr.font.size = muted, Pt(m.base - 0.6)
+        bottom_rule(doc.add_paragraph(), 6)
+    else:
+        align = WD_ALIGN_PARAGRAPH.CENTER if center else None
+        if on_band:
+            header_para(" ", 6)
+        header_para(p.get("full_name") or title, style["name_size"], True, white if on_band else None, align)
+        if p.get("headline"):
+            header_para(p["headline"], m.base + 1.4, False, white if on_band else accent, align)
+        if contact:
+            header_para("  ·  ".join(contact), m.base - 0.6, False, white if on_band else muted, align)
+        if on_band:
+            header_para(" ", 6)
 
     for section in content.get("sections", []):
         if not section.get("visible", True) or not section_lines(section):
             continue
+        ruled = heading_mode in ("caps-rule", "accent-bar", "small-caps")
         h = doc.add_paragraph()
-        hr = h.add_run(section["title"].upper())
+        h.paragraph_format.space_before = Pt(m.section_gap)
+        h.paragraph_format.space_after = Pt(3)
+        hr = h.add_run(section["title"].upper() if ruled else section["title"])
         hr.bold = True
-        hr.font.color.rgb = accent
-        hr.font.size = Pt(11.5)
+        hr.font.color.rgb = accent if heading_mode != "bold" else RGBColor.from_string(INK.lstrip("#").upper())
+        hr.font.size = Pt(m.base + 1)
+        if ruled:
+            bottom_rule(h, 12 if heading_mode == "accent-bar" else 4)
         stype, data = section["type"], section["data"]
         if stype in ("summary", "custom"):
             doc.add_paragraph(data.get("text", ""))
@@ -281,11 +504,19 @@ def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
                 primary, secondary = item_heading(stype, item)
                 date = item_date(stype, item)
                 ip = doc.add_paragraph()
+                ip.paragraph_format.space_before = Pt(m.item_gap)
                 ip.add_run(primary).bold = True
-                if date:
-                    ip.add_run(f"  ·  {date}")
+                if date and right_dates:
+                    ip.paragraph_format.tab_stops.add_tab_stop(text_width, WD_TAB_ALIGNMENT.RIGHT)
+                    dr = ip.add_run(f"\t{date}")
+                    dr.font.color.rgb = muted
+                elif date:
+                    dr = ip.add_run(f"  ·  {date}")
+                    dr.font.color.rgb = muted
                 if secondary:
-                    doc.add_paragraph().add_run(secondary).italic = True
+                    sr = doc.add_paragraph().add_run(secondary)
+                    sr.italic = True
+                    sr.font.color.rgb = muted
                 for f in ("details", "description"):
                     if item.get(f):
                         doc.add_paragraph(item[f])

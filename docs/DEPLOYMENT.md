@@ -30,7 +30,8 @@ Internet ──TLS──► load balancer / reverse proxy (HTTPS, HSTS, redirect
 | `DATABASE_URL` | PostgreSQL connection string (TLS) |
 | `REDIS_URL`, `CELERY_BROKER_URL`, `CELERY_TASK_ALWAYS_EAGER=0` | enable the queue |
 | `EMAIL_BACKEND` + SMTP settings | real delivery from a verified sending domain |
-| `AI_PROVIDER`, `ANTHROPIC_API_KEY` | optional; review the provider's data-handling and retention terms first |
+| `ML_ENABLED`, `ML_MODELS`, `ML_ARTEFACT_DIR` | optional in-house models; ship artefacts trained with `python -m ml.train all` that passed `python -m ml.evaluate` (see docs/ML.md) |
+| `ML_DATA_DIR` | training-data store outside the repo; restrict access — it holds de-identified, opted-in content |
 | `FILE_STORAGE_BACKEND` | object storage with a **private** bucket (for example `storages.backends.s3.S3Storage` via django-storages) |
 
 Then run `python manage.py check --deploy`. The only expected notices are `SECURE_SSL_REDIRECT` (if TLS is enforced at the
@@ -54,10 +55,10 @@ proxy) and HSTS preload.
 
 ## Monitoring hooks
 
-- `GET /api/health/` for liveness (database and storage); the admin console shows queue and AI provider status.
+- `GET /api/health/` for liveness (database and storage); the admin console shows queue and writing-assistant status.
 - Logs go to stdout and never include request bodies or resume content. Ship them to your log platform.
 - `SENTRY_DSN` is reserved: install `sentry-sdk` and initialise it in `infyro/settings.py` with `send_default_pii=False`.
-- Watch `AIRequestLog` (admin console → Health & usage) for AI error rates, latency and cost trends; tune
+- Watch `AIRequestLog` (admin console → Health & usage) for assistant error rates and latency; tune
   `AI_DAILY_REQUEST_LIMIT` and `THROTTLE_AI`.
 
 ## Security notes

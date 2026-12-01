@@ -13,7 +13,7 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-faint shadow-xs transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/12 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/15";
+  "w-full rounded-md border border-line bg-surface px-3 text-sm text-fg placeholder:text-faint shadow-xs transition-[border-color,box-shadow] hover:border-line-strong focus:border-brand-500 focus:outline-none focus:ring-[3px] focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/15";
 
 interface FieldProps {
   label?: ReactNode;
@@ -34,7 +34,7 @@ export function Field({ label, hint, error, required, className, children, trail
     <div className={cn("space-y-1.5", className)}>
       {label && (
         <div className="flex items-center justify-between gap-2">
-          <label htmlFor={id} className="text-[13px] font-medium text-fg-2">
+          <label htmlFor={id} className="text-[13px] font-medium text-fg">
             {label}
             {required && <span className="ml-0.5 text-danger" aria-hidden>*</span>}
           </label>
@@ -58,7 +58,7 @@ export function Field({ label, hint, error, required, className, children, trail
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(
   function Input({ className, invalid, ...props }, ref) {
-    return <input ref={ref} aria-invalid={invalid || undefined} className={cn(control, "h-10", className)} {...props} />;
+    return <input ref={ref} aria-invalid={invalid || undefined} className={cn(control, "h-9", className)} {...props} />;
   },
 );
 
@@ -83,7 +83,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
         aria-invalid={invalid || undefined}
         className={cn(
           control,
-          "h-10 appearance-none bg-[length:16px] bg-[right_10px_center] bg-no-repeat pr-9",
+          "h-9 appearance-none bg-[length:15px] bg-[right_10px_center] bg-no-repeat pr-9",
           "bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a94a6' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")]",
           className,
         )}
@@ -107,7 +107,7 @@ export function Checkbox({
       <input
         id={id}
         type="checkbox"
-        className="mt-0.5 size-4 shrink-0 rounded border-line-strong accent-brand-500"
+        className="mt-0.5 size-4 shrink-0 rounded border-line-strong accent-[var(--ink)]"
         {...props}
       />
       <label htmlFor={id} className="text-sm leading-snug">
@@ -143,9 +143,9 @@ export function Switch({
         checked={checked}
         disabled={disabled}
         onCheckedChange={onCheckedChange}
-        className="relative mt-0.5 h-6 w-11 shrink-0 rounded-full bg-line-strong transition data-[state=checked]:bg-brand-500 disabled:opacity-50"
+        className="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-line-strong transition-colors data-[state=checked]:bg-ink disabled:opacity-50"
       >
-        <SwitchPrimitive.Thumb className="block size-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[22px]" />
+        <SwitchPrimitive.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-[18px] dark:data-[state=checked]:bg-[var(--ink-fg)]" />
       </SwitchPrimitive.Root>
     </div>
   );
@@ -189,11 +189,11 @@ export function TagInput({
       <div
         className={cn(
           control,
-          "flex min-h-10 flex-wrap items-center gap-1.5 py-1.5 focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-500/12",
+          "flex min-h-9 flex-wrap items-center gap-1.5 py-1.5 focus-within:border-brand-500 focus-within:ring-[3px] focus-within:ring-brand-500/15",
         )}
       >
         {value.map((t) => (
-          <span key={t} className="inline-flex items-center gap-1 rounded-md bg-surface-3 py-0.5 pl-2 pr-1 text-[13px] text-fg">
+          <span key={t} className="inline-flex animate-fade-in items-center gap-1 rounded border border-line bg-surface-2 py-0.5 pl-2 pr-1 text-[12.5px] text-fg">
             {t}
             <button
               type="button"
@@ -222,7 +222,7 @@ export function TagInput({
               key={s}
               type="button"
               onClick={() => add(s)}
-              className="rounded-full border border-dashed border-line-strong px-2.5 py-0.5 text-xs text-muted transition hover:border-brand-400 hover:text-brand-fg"
+              className="rounded border border-dashed border-line-strong px-2 py-0.5 text-xs text-muted transition hover:border-fg hover:text-fg"
             >
               + {s}
             </button>

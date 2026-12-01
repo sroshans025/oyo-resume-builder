@@ -29,7 +29,7 @@ export function BarList({
             <span className="truncate text-[13px] text-fg-2">{r.label}</span>
             <span className="relative h-2.5 rounded-full bg-surface-3">
               <motion.span
-                className="absolute inset-y-0 left-0 rounded-full bg-brand-500"
+                className="absolute inset-y-0 left-0 rounded-full bg-ink"
                 initial={{ width: 0 }}
                 animate={{ width: `${(r.value / max) * 100}%` }}
                 transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}

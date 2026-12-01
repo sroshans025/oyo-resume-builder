@@ -30,3 +30,12 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# ML (training data and trained artefacts never live in git)
+backend/ml/artefacts/*
+!backend/ml/artefacts/.gitkeep
+backend/ml/data/*
+!backend/ml/data/schemas/
+!backend/ml/data/fixtures/
+!backend/ml/data/test/
+!backend/ml/data/README.md

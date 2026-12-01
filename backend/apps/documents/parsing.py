@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import re
 import unicodedata
+from collections import Counter
 
 from apps.resumes import content as C
 
@@ -90,6 +91,7 @@ HEADING_SYNONYMS = {
     ],
     "publications": ["publications", "research", "papers"],
     "languages": ["languages", "language skills"],
+    "references": ["references", "referees", "professional references"],
 }
 _HEADING_LOOKUP = {syn: t for t, syns in HEADING_SYNONYMS.items() for syn in syns}
 
@@ -231,12 +233,34 @@ def clean_text(text: str) -> tuple[str, list[dict]]:
 
 
 # --- Structuring -------------------------------------------------------------------------
-def heading_type(line: str) -> str | None:
+def rule_heading_type(line: str) -> str | None:
+    """Exact synonym lookup (the rule-based engine)."""
     norm = re.sub(r"[^a-z& ]", "", line.lower().replace("&", "and")).strip()
     norm = re.sub(r"\s+", " ", norm)
     if not norm or len(norm) > 40:
         return None
     return _HEADING_LOOKUP.get(norm)
+
+
+def heading_type(line: str, ctx: dict | None = None, engines: Counter | None = None) -> str | None:
+    """Section type for a heading line, else None.
+
+    With document context (`ctx`: pos, prev, next) the in-house section classifier (M1)
+    decides when enabled and confident; otherwise — and always without ctx — the
+    exact synonym lookup decides. `engines` counts which engine decided each heading."""
+    rule = rule_heading_type(line)
+    if ctx is not None:
+        from apps.intelligence import ml_runtime
+
+        res = ml_runtime.safe_call("m1", lambda p: p.classify(line, ctx))
+        if res is not None and res[1] >= ml_runtime.threshold("m1"):
+            label = None if res[0] == "none" else res[0]
+            if engines is not None and (label or rule):
+                engines["model"] += 1
+            return label
+    if engines is not None and rule:
+        engines["rules"] += 1
+    return rule
 
 
 def _split_dates(line: str) -> tuple[str, str, str, bool]:
@@ -335,6 +359,18 @@ def _build_items(stype: str, lines: list[str]) -> list[dict]:
             item = {"name": a, "issuer": b or extra, "date": it["end"] or it["start"], "link": "", "credential_id": ""}
         elif stype == "languages":
             item = {"language": a, "proficiency": b or extra}
+        elif stype == "references":
+            joined = " ".join([extra, *it["bullets"]])
+            email = EMAIL_RE.search(joined)
+            phone = PHONE_RE.search(joined)
+            item = {
+                "name": a,
+                "title": b,
+                "organization": "" if (email and extra == email.group(0)) else extra,
+                "relationship": "",
+                "email": email.group(0) if email else "",
+                "phone": phone.group(0).strip() if phone else "",
+            }
         else:
             item = {
                 "title": a,
@@ -378,12 +414,22 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
     prelude: list[str] = []
     current: tuple[str, str, list[str]] | None = None
 
-    for line in lines:
-        if not line.strip():
-            continue
-        htype = heading_type(line)
+    nonempty = [ln for ln in lines if ln.strip()]
+    engines: Counter = Counter()
+    for i, line in enumerate(nonempty):
+        ctx = {
+            "pos": round(i / max(1, len(nonempty) - 1), 3),
+            "prev": nonempty[i - 1] if i else "",
+            "next": nonempty[i + 1] if i + 1 < len(nonempty) else "",
+        }
+        htype = heading_type(line, ctx, engines)
         if htype:
-            current = (htype, line.strip().rstrip(":").title() if line.isupper() else line.strip().rstrip(":"), [])
+            title = line.strip().rstrip(":")
+            if engines["model"] and not rule_heading_type(line):
+                title = re.split(r"\s{4,}", title)[0].strip()
+                if re.fullmatch(r"(?:[A-Za-z&] ){3,}[A-Za-z]", title):  # letter-spaced "S K I L L S"
+                    title = title.replace(" ", "")
+            current = (htype, title.title() if title.isupper() else title, [])
             sections_lines.append(current)
         elif current is None:
             prelude.append(line.strip())
@@ -476,5 +522,17 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
         )
     )
     confidence = round(max(0.05, min(0.98, confidence)), 2)
+    if engines["model"]:
+        from apps.intelligence import ml_runtime
+
+        warnings.append(
+            _w(
+                "parse_engine",
+                "info",
+                f"Sections detected by Infyro's in-house section model (v{ml_runtime.versions().get('m1', '?')})",
+                f"{engines['model']} heading decision(s) came from the in-house model and {engines['rules']} from the "
+                "heading rules. Review the proposed sections before importing.",
+            )
+        )
     content = C.normalize_content({"personal": personal, "sections": sections}, lenient=True)
     return content, confidence, warnings

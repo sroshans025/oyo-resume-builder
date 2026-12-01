@@ -102,3 +102,24 @@ curl -b jar.txt -H "X-CSRFToken: $CSRF" -H "Content-Type: application/json" -d '
   "log_id": 42
 }
 ```
+
+## Additions in v2
+
+| Method & path | Auth | Purpose |
+|---|---|---|
+| `GET /api/examples/` | public | Example resumes by profession (`slug`, `profession`, `field`, `template`, `content`) |
+| `POST /api/resumes/from-example/` | user | `{slug, template?, title?}` → new resume; the user's name/email replace the example's, contact details cleared |
+| `PATCH /api/resumes/{id}/` | owner | Now accepts `design` — per-resume overrides of the template style (see below); `{}` resets |
+| `GET /api/resumes/?with_content=1&ordering=&template=&status=all` | owner | Embeds `content` for thumbnails; `ordering` = `updated`·`created`·`title`·`oldest`; every row has `style` and `completion` |
+| `GET /api/resumes/{id}/score/` | owner | Live quality score, ATS checks and completeness for the saved draft — nothing stored |
+| `POST /api/resumes/{id}/keywords/` | owner | `{job_description}` (40–20000 chars) → keyword statuses `demonstrated`/`partial`/`verify`/`not_found`, match estimate, checklist — nothing stored |
+| `POST /api/share-grants/` | owner | Adds `allow_download`; `expires_in_days` now 1–365 |
+| `GET /api/shared/{token}/pdf/` | link holder | PDF download when the grant allows it (contact hidden unless `include_contact`) |
+
+**Design keys** (all optional; validated server-side): `font` sans·serif, `accent` `#rrggbb`, `heading`
+caps-rule·accent-bar·small-caps·bold, `density` compact·comfortable·spacious, `align` left·center, `header`
+stacked·split·band, `date_align` inline·right, `font_scale` 0.85–1.15, `name_size` 16–32, `page_size` a4·letter.
+Versions snapshot `design` alongside content; restoring a version restores both.
+
+Uploads: a LinkedIn profile PDF (“Save to PDF”) is detected automatically and parsed with a column-aware importer.
+New section type: `references` (`name`, `title`, `organization`, `relationship`, `email`, `phone`).

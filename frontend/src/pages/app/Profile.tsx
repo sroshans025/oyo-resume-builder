@@ -74,7 +74,7 @@ export default function ProfilePage() {
         <aside>
           <Card className="sticky top-24 p-5">
             <p className="text-sm font-semibold">Profile completion</p>
-            <p className="mt-1 font-display text-3xl font-bold">{c.percent}%</p>
+            <p className="mt-1 font-mono text-3xl font-medium">{c.percent}%</p>
             <ProgressBar value={c.percent} className="mt-2" label="Profile completion" />
             <ul className="mt-4 space-y-1.5 text-sm">
               {Object.entries(c.checks).map(([k, v]) => <li key={k} className="flex items-center gap-2"><span className={`size-1.5 rounded-full ${v ? "bg-success" : "bg-line-strong"}`} /><span className={v ? "text-fg-2" : "text-muted"}>{CHECK_LABELS[k] ?? k}</span></li>)}

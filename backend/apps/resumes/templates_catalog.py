@@ -1,5 +1,6 @@
 """Starter templates. All are single-column with standard section headings and
-real text (no images, tables or text boxes) so they extract in reading order."""
+real text (no images or text boxes) so they extract in reading order. Style keys
+are documented in apps.resumes.content.STYLE_DEFAULTS."""
 
 TEMPLATES = [
     {
@@ -91,6 +92,86 @@ TEMPLATES = [
             "name_size": 22,
         },
         "sort_order": 5,
+    },
+    {
+        "slug": "ledger",
+        "name": "Ledger",
+        "category": "Corporate",
+        "description": "Name and contact side by side, dates aligned on the right edge for fast scanning.",
+        "best_for": "Consulting, finance, operations and management roles",
+        "readability_notes": "Right-aligned dates let recruiters check your timeline at a glance.",
+        "ats_notes": "Dates sit in the same line as the role in the text layer, so parsers keep them together.",
+        "style": {
+            "font": "sans",
+            "accent": "#1e3a5f",
+            "heading": "caps-rule",
+            "density": "comfortable",
+            "align": "left",
+            "name_size": 22,
+            "header": "split",
+            "date_align": "right",
+        },
+        "sort_order": 6,
+    },
+    {
+        "slug": "canvas",
+        "name": "Canvas",
+        "category": "Creative",
+        "description": "A solid colour banner behind your name and bold accent rules — confident, still one column.",
+        "best_for": "Design, marketing, media and brand roles",
+        "readability_notes": "Colour is concentrated in the header so the body stays calm and legible.",
+        "ats_notes": "The banner is a background shape; your name and contact details remain real text.",
+        "style": {
+            "font": "sans",
+            "accent": "#7c3a5c",
+            "heading": "accent-bar",
+            "density": "comfortable",
+            "align": "left",
+            "name_size": 24,
+            "header": "band",
+            "date_align": "right",
+        },
+        "sort_order": 7,
+    },
+    {
+        "slug": "folio",
+        "name": "Folio",
+        "category": "Minimal",
+        "description": "Quiet serif typography, no rules, plenty of white space.",
+        "best_for": "Writing, research, UX and roles where restraint reads as confidence",
+        "readability_notes": "Hierarchy comes from weight and spacing alone, so keep headings short.",
+        "ats_notes": "Plain headings and a single column extract cleanly.",
+        "style": {
+            "font": "serif",
+            "accent": "#44403c",
+            "heading": "bold",
+            "density": "spacious",
+            "align": "left",
+            "name_size": 24,
+            "header": "stacked",
+            "date_align": "right",
+        },
+        "sort_order": 8,
+    },
+    {
+        "slug": "plainview",
+        "name": "Plainview",
+        "category": "ATS-friendly",
+        "description": "Strictly black-and-white with conventional headings — built for online application portals.",
+        "best_for": "Large employers, government and job-board applications",
+        "readability_notes": "No colour, no decoration: every element is a plain line of text.",
+        "ats_notes": "The most conservative option. Matches what applicant tracking systems expect line by line.",
+        "style": {
+            "font": "sans",
+            "accent": "#000000",
+            "heading": "caps-rule",
+            "density": "compact",
+            "align": "left",
+            "name_size": 20,
+            "header": "stacked",
+            "date_align": "inline",
+        },
+        "sort_order": 9,
     },
 ]
 

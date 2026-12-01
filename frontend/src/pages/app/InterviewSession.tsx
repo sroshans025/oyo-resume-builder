@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import type { AIResult, Answer, InterviewSession as Session, Question } from "@/lib/types";
 import { cn, formatDateTime } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/Layout";
+import { ScoredBy } from "@/components/ui/ScoredBy";
 import { Badge, Callout, ErrorState, FullPageLoader } from "@/components/ui/Feedback";
 import { Button, IconButton } from "@/components/ui/Button";
 import { Field, Input, Select, Textarea } from "@/components/ui/Form";
@@ -130,7 +131,7 @@ function Feedback({ a }: { a: Answer }) {
       <div className="flex flex-wrap items-center gap-4 border-b border-line px-6 py-4">
         <div>
           <p className="text-xs font-medium text-muted">Rubric total</p>
-          <p className="font-display text-3xl font-bold tabular-nums">{r.total}<span className="text-base font-medium text-muted">/{r.max}</span></p>
+          <p className="font-mono text-3xl font-medium tabular-nums">{r.total}<span className="text-base font-medium text-muted">/{r.max}</span></p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(r.star_detected).map(([k, v]) => <Badge key={k} tone={v ? "success" : "neutral"}>{v ? "✓" : "–"} {k[0].toUpperCase() + k.slice(1)}</Badge>)}
@@ -155,6 +156,7 @@ function Feedback({ a }: { a: Answer }) {
           {a.feedback.improvements.length > 0 && <div><p className="font-semibold text-warning">To improve</p><ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-2">{a.feedback.improvements.map((x) => <li key={x}>{x}</li>)}</ul></div>}
         </div>
         {r.follow_ups.length > 0 && <div><p className="font-semibold">Likely follow-up questions</p><ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-2">{r.follow_ups.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        <ScoredBy models={r.engine?.engine === "model" && r.engine.model ? { [r.engine.model]: r.engine.version ?? "?" } : null} />
         <p className="text-xs text-muted">{r.disclaimer}</p>
       </div>
     </div>
@@ -196,7 +198,7 @@ function HistoryDrawer({ open, onOpenChange, questionId, onUse }: { open: boolea
         {q.data?.map((a) => (
           <li key={a.id} className="rounded-xl border border-line">
             <div className="flex items-center gap-3 px-4 py-3">
-              <span className="font-display text-lg font-bold tabular-nums">{a.rubric.total}<span className="text-xs text-muted">/25</span></span>
+              <span className="font-mono text-lg font-medium tabular-nums">{a.rubric.total}<span className="text-xs text-muted">/25</span></span>
               <span className="min-w-0 flex-1 text-xs text-muted">{formatDateTime(a.created_at)}{a.duration_seconds ? ` · ${Math.round(a.duration_seconds / 60)} min` : ""}</span>
               <IconButton size="sm" label={a.favourite ? "Unmark favourite" : "Mark as favourite"} onClick={() => fav.mutate(a)}><Star className={cn("size-4", a.favourite && "fill-amber-400 text-amber-400")} /></IconButton>
               <IconButton size="sm" label="Show answer" onClick={() => setOpenId(openId === a.id ? null : a.id)}><ChevronDown className={cn("size-4 transition", openId === a.id && "rotate-180")} /></IconButton>

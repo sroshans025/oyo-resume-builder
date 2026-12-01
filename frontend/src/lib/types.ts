@@ -40,7 +40,7 @@ export interface User {
 /* ---- Resume content ---------------------------------------------------- */
 export type SectionType =
   | "summary" | "skills" | "experience" | "education" | "projects" | "certifications"
-  | "awards" | "volunteering" | "publications" | "languages" | "custom";
+  | "awards" | "volunteering" | "publications" | "languages" | "references" | "custom";
 
 export interface Link { label: string; url: string }
 export interface Personal {
@@ -57,8 +57,12 @@ export interface ResumeContent { personal: Personal; sections: Section[] }
 
 export interface TemplateStyle {
   font: "sans" | "serif"; accent: string; heading: "caps-rule" | "accent-bar" | "bold" | "small-caps";
-  density: "comfortable" | "compact"; align: "left" | "center"; name_size: number;
+  density: "compact" | "comfortable" | "spacious"; align: "left" | "center"; name_size: number;
+  header: "stacked" | "split" | "band"; date_align: "inline" | "right"; font_scale: number; page_size: "a4" | "letter";
 }
+/** Per-resume overrides of the template style; empty means "use the template as designed". */
+export type ResumeDesign = Partial<TemplateStyle>;
+export interface Completion { percent: number; checks: Record<string, boolean> }
 export interface Template {
   slug: string; name: string; category: string; description: string; best_for: string;
   readability_notes: string; ats_notes: string; style: TemplateStyle;
@@ -66,16 +70,31 @@ export interface Template {
 
 export interface ResumeSummary {
   id: number; title: string; target_role: string; template: string; status: "draft" | "ready" | "archived";
+  design: ResumeDesign; style: TemplateStyle;
   source: string; revision: number; copied_from: number | null;
   latest_version: { id: number; number: number; created_at: string; reason: string } | null;
   section_count: number; latest_score: { report_id: number; quality_score: number } | null;
+  completion: Completion; content?: ResumeContent;
   created_at: string; updated_at: string;
 }
 export interface Resume extends ResumeSummary { content: ResumeContent }
 
 export interface Version {
   id: number; number: number; label: string; change_summary: string; reason: string; reason_label: string;
-  template_slug: string; created_at: string; content?: ResumeContent;
+  template_slug: string; design: ResumeDesign; created_at: string; content?: ResumeContent;
+}
+
+export interface ExampleResume { slug: string; profession: string; field: string; template: string; content: ResumeContent }
+
+export interface AtsCheck { id: string; label: string; status: "pass" | "warn" | "fail"; detail: string }
+export interface LiveScore {
+  quality_score: number; categories: Category[]; findings: Finding[]; finding_count: number; strengths: string[];
+  completion: Completion; ats: { score: number; checks: AtsCheck[]; formula: string; version: string }; revision: number;
+}
+export interface KeywordResult {
+  role_title: string; match_score: number | null; counts: Record<string, number>;
+  keywords: { term: string; status: EvidenceStatus; kind: "required" | "preferred" | "unspecified" }[];
+  missing_required: string[]; checklist: ChecklistItem[]; warnings: string[];
 }
 
 /* ---- AI ---------------------------------------------------------------- */
@@ -116,7 +135,7 @@ export interface Report {
   quality_score: number | null; match_score: number | null; finding_count: number; created_at: string;
   categories?: Category[]; findings?: Finding[]; strengths?: string[]; requirements?: Requirement[];
   checklist?: ChecklistItem[]; summary?: Record<string, any>; extracted_preview?: string;
-  resolved_findings?: string[]; rules_version?: string;
+  resolved_findings?: string[]; rules_version?: string; model_versions?: Record<string, string>;
 }
 export interface JobDescription {
   id: number; title: string; company: string; source_url: string; text?: string; display_title: string;
@@ -175,6 +194,7 @@ export interface RubricCriterion { key: string; label: string; score: number; no
 export interface Answer {
   id: number; question: number; text: string; star: Record<string, string>;
   rubric: { criteria: RubricCriterion[]; total: number; max: number; star_detected: Record<string, boolean>;
+    engine?: { engine: "model" | "rules"; model?: string; version?: string };
     needs_concrete_example: boolean; follow_ups: string[]; disclaimer: string };
   feedback: { summary: string; strengths: string[]; improvements: string[]; follow_ups: string[]; mode: string; provider: string;
     notice: { code: string; message: string } | null };

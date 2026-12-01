@@ -42,7 +42,7 @@ export function ReportList({ kind }: { kind?: "health" | "match" }) {
                   <span className="block text-xs text-muted">{formatDateTime(r.created_at)}{r.version_number ? ` · version ${r.version_number}` : ""} · {r.finding_count} {r.kind === "match" ? "requirements" : "findings"}</span>
                 </Link>
                 <span className="text-right">
-                  <span className="block font-display text-lg font-bold tabular-nums">{score ?? "—"}</span>
+                  <span className="block font-mono text-lg font-medium tabular-nums">{score ?? "—"}</span>
                   <span className="block text-[10px] uppercase tracking-wide text-muted">{r.kind === "match" ? "match est." : "quality est."}</span>
                 </span>
                 <IconButton size="sm" label="Delete report" onClick={async () => { if (await confirm({ title: "Delete this report?", confirmLabel: "Delete" })) del.mutate(r.id); }}><Trash2 className="size-3.5" /></IconButton>
@@ -69,7 +69,6 @@ export default function Analysis() {
     <div>
       <PageHeader title="Resume health check" description="Deterministic checks for completeness, readability, clarity and consistency — each finding explained, with a transparent scoring formula." />
       <div className="card relative mb-8 overflow-hidden p-6">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-brand-500/10 blur-3xl" aria-hidden />
         {resumes.isLoading ? <Skeleton className="h-16" /> : list.length === 0 ? (
           <div className="relative flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <p className="flex-1 text-sm text-muted">Create or import a resume first. You can also check an uploaded file from its review page.</p>
