@@ -15,6 +15,23 @@ Internet ──TLS──► load balancer / reverse proxy (HTTPS, HSTS, redirect
 
 `docker compose up --build` runs this topology on one host (without TLS) for staging.
 
+## Public site
+
+Set `VITE_SITE_URL=https://your-domain` when building the frontend. It fills in the absolute URLs that social previews
+need (`og:image`) and makes `npm run build` write `dist/sitemap.xml` and point `robots.txt` at it. Without it the build
+still works, with relative preview URLs and no sitemap.
+
+## Before you go live
+
+- **Domain and HTTPS** — point DNS at the host; terminate TLS at the proxy and set `BEHIND_TLS_PROXY=1`,
+  `SECURE_SSL_REDIRECT=1` and `SECURE_COOKIES=1`. Consider `SECURE_HSTS_SECONDS` only once HTTPS is stable.
+- **Database and backups** — PostgreSQL, automated backups, and a tested restore.
+- **Email** — a verified sending domain and SPF/DKIM so password resets and reminders arrive.
+- **Monitoring** — uptime on `/api/health/`, error alerts from the application log, and disk alerts for `/data`.
+- **Legal** — have the Privacy and Terms pages reviewed for your jurisdiction and add a company contact address; pick and
+  add a software licence (the repository has none).
+- **Models** — optional. Run `python -m ml.train all` then `python -m ml.evaluate`, and enable with `ML_ENABLED=1`.
+
 ## Production checklist
 
 | Setting | Value |

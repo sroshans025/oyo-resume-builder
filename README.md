@@ -181,6 +181,9 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for HTTPS, object storage, backups 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) / [docs/API.md](docs/API.md) for internals. Live API docs are at
 `/api/docs/`.
 
+
+Before going live, work through the launch checklist in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (domain and HTTPS, database, backups, email, monitoring, legal). See also [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
+
 ## Known limitations
 
 - **Not security-audited.** No penetration test, legal or privacy review, or load test has been done; the privacy and

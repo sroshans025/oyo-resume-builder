@@ -5,9 +5,15 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 
 const API = process.env.VITE_API_PROXY ?? "http://127.0.0.1:8000";
+const SITE_URL = (process.env.VITE_SITE_URL ?? "").replace(/\/$/, "");
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Social-preview tags need absolute URLs: set VITE_SITE_URL=https://your-domain when building for production.
+    { name: "site-url", transformIndexHtml: (html: string) => html.replaceAll("__SITE_URL__", SITE_URL) },
+  ],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   server: {
     port: 5173,
