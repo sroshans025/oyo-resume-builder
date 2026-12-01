@@ -1,155 +1,161 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, ShieldCheck, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, Undo2 } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
-import { ScaledPreview } from "@/components/resume/ResumePreview";
-import { CountUp, ScoreRing, TiltCard } from "@/components/hero/Interactive";
-import { NetworkCanvas } from "@/components/hero/NetworkCanvas";
-import { SAMPLE_RESUME } from "@/lib/sample";
-import type { Template } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const FALLBACK_STYLES = [
-  { name: "Ledger", style: { accent: "#1e3a5f", header: "split", date_align: "right" } },
-  { name: "Canvas", style: { accent: "#7c3a5c", header: "band", heading: "accent-bar", date_align: "right" } },
-  { name: "Folio", style: { font: "serif", accent: "#44403c", heading: "bold", density: "spacious", date_align: "right" } },
-] as const;
+/**
+ * The hero is a small, honest demonstration of the product: a sample resume with three of the checks the app really
+ * runs (heading names, weak openers, missing results). Selecting a mark shows the note; applying the fix rewrites the text.
+ * It is sample content and says so.
+ */
+type Fix = { id: string; before: string; after: string; title: string; note: string };
 
-const WORDS = ["gets past ATS.", "wins interviews.", "stands out.", "tells your story."];
-const KEYWORDS = ["Python", "SQL", "Stakeholders", "A/B testing"];
+const FIXES: Fix[] = [
+  {
+    id: "heading",
+    before: "My journey",
+    after: "Experience",
+    title: "Non-standard heading",
+    note: "Applicant tracking systems look for standard section names. “Experience” is read correctly; “My journey” may be skipped.",
+  },
+  {
+    id: "opener",
+    before: "Responsible for building weekly sales dashboards",
+    after: "Built weekly sales dashboards for store managers",
+    title: "Weak opening",
+    note: "“Responsible for” describes a duty, not what you did. Start with the action.",
+  },
+  {
+    id: "result",
+    before: "Improved report load times",
+    after: "Cut report load time by [add a real metric]",
+    title: "No result stated",
+    note: "Say how much it improved. The placeholder stays until you type a figure you can stand behind — nothing is invented for you.",
+  },
+];
 
-export function Hero({ templates }: { templates: Template[] }) {
-  const reduce = useReducedMotion();
-  const cycle = templates.filter((t) => ["ledger", "canvas", "folio", "meridian", "summit"].includes(t.slug));
-  const slides = cycle.length
-    ? cycle.map((t) => ({ name: t.name, style: t.style }))
-    : FALLBACK_STYLES.map((f) => ({ ...f, style: f.style as Template["style"] }));
-  const [i, setI] = useState(0);
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const a = window.setInterval(() => setI((n) => n + 1), 4200);
-    const b = window.setInterval(() => setW((n) => n + 1), 2600);
-    return () => {
-      window.clearInterval(a);
-      window.clearInterval(b);
-    };
-  }, [reduce]);
-  const slide = slides[i % slides.length];
+export function Hero() {
+  const [active, setActive] = useState("opener");
+  const [applied, setApplied] = useState<Record<string, boolean>>({});
+  const fixed = FIXES.filter((f) => applied[f.id]).length;
+  const current = FIXES.find((f) => f.id === active) ?? FIXES[0];
 
-  // Cursor-following glow, written straight to CSS variables so it never re-renders React.
-  const section = useRef<HTMLElement>(null);
-  const onMove = (e: React.PointerEvent) => {
-    const el = section.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  const toggle = (id: string) => setApplied((a) => ({ ...a, [id]: !a[id] }));
+
+  const mark = (f: Fix) => {
+    const done = !!applied[f.id];
+    return (
+      <button
+        type="button"
+        onClick={() => setActive(f.id)}
+        aria-pressed={active === f.id}
+        className={cn(
+          "rounded-[2px] px-0.5 text-left transition-colors focus-visible:outline-offset-1",
+          done ? "bg-[#cfe9d8]" : "bg-[#ffe27a]",
+          active === f.id && "outline outline-2 outline-offset-1 outline-[#1d3fb8]",
+        )}
+      >
+        {done ? f.after : f.before}
+      </button>
+    );
   };
 
   return (
-    <section
-      ref={section}
-      onPointerMove={onMove}
-      className="dark relative isolate overflow-hidden border-b border-line bg-[#050918] text-fg"
-      style={{ ["--mx" as string]: "70%", ["--my" as string]: "30%" }}
-    >
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute -left-40 -top-40 size-[560px] rounded-full bg-brand-600/30 blur-[120px]" />
-        <div className="absolute -right-32 top-1/3 size-[480px] rounded-full bg-cyan-glow/15 blur-[120px]" />
-        <div className="grid-fade absolute inset-0" />
-        <div
-          className="absolute inset-0 opacity-80"
-          style={{ background: "radial-gradient(520px circle at var(--mx) var(--my), rgb(79 124 255 / 0.20), transparent 60%)" }}
-        />
-        <NetworkCanvas className="absolute inset-0 size-full" />
-      </div>
-
-      <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-24 pt-32 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-28 lg:pt-40">
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <p className="glass inline-flex items-center gap-2 rounded-full py-1 pl-1.5 pr-3.5 text-[12.5px] text-fg-2">
-            <span className="grid size-5 place-items-center rounded-full bg-brand-500 text-white">
-              <Sparkles className="size-3" aria-hidden />
-            </span>
-            Built in-house · no third-party AI
+    <section className="border-b border-line">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pb-24 lg:pt-20">
+        <div className="max-w-[34rem] lg:pt-6">
+          <h1 className="display text-[42px] leading-[1.08] text-balance sm:text-[54px]">Write a resume that gets read.</h1>
+          <p className="mt-6 text-[17px] leading-[1.65] text-fg-2">
+            Build it with a live preview, check it against clear ATS and quality rules, and tailor it to each job description.
+            Writing help works only from the facts you give it.
           </p>
-          <h1 className="display mt-7 text-[38px] leading-[1.08] sm:text-[54px] lg:text-[56px]">
-            Build a resume that
-            <span className="relative block min-h-[1.15em]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={WORDS[w % WORDS.length]}
-                  initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={reduce ? undefined : { opacity: 0, y: -18, filter: "blur(6px)" }}
-                  transition={{ duration: 0.4 }}
-                  className="text-shine absolute left-0 top-0 w-full pb-1"
-                >
-                  {WORDS[w % WORDS.length]}
-                </motion.span>
-              </AnimatePresence>
-              <span className="invisible" aria-hidden>tells your story.</span>
-            </span>
-          </h1>
-          <p className="mt-6 max-w-[32rem] text-[16.5px] leading-relaxed text-fg-2">
-            Write with a live, page-accurate preview. Every page is checked against clear ATS and quality rules, and tailored to each
-            job description — with writing help that only ever works from your own facts.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <LinkButton to="/register" size="lg" iconRight={<ArrowRight />}>Build my resume</LinkButton>
             <LinkButton to="/examples" size="lg" variant="secondary">See examples</LinkButton>
           </div>
-
-          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-7">
-            {[
-              { n: 9, s: "", l: "ATS-safe templates" },
-              { n: 3, s: "", l: "Export options" },
-              { n: 0, s: "", l: "Third-party AI calls" },
-            ].map((s) => (
-              <div key={s.l}>
-                <dt className="display text-[32px] leading-none tabular-nums text-fg">
-                  <CountUp to={s.n} suffix={s.s} />
-                </dt>
-                <dd className="mt-2 text-[12.5px] leading-snug text-muted">{s.l}</dd>
-              </div>
+          <ul className="mt-9 grid gap-2 text-[14.5px] text-fg-2 sm:grid-cols-2">
+            {["Free to start", "PDF and Word export", "9 ATS-safe templates", "No third-party AI"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check className="size-4 text-success" aria-hidden /> {t}
+              </li>
             ))}
-          </dl>
-        </motion.div>
+          </ul>
+        </div>
 
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }} className="relative" aria-hidden>
-          <TiltCard className="relative mx-auto max-w-[440px]">
-            <div className="absolute -inset-5 rounded-[28px] bg-gradient-to-br from-brand-500/30 via-transparent to-cyan-glow/25 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[6px] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
-              <AnimatePresence mode="wait">
-                <motion.div key={slide.name} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }} transition={{ duration: 0.4 }}>
-                  <ScaledPreview content={SAMPLE_RESUME} style={slide.style} showBreaks={false} />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+        <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_240px]" role="group" aria-label="Sample resume check">
+          <div className="paper mx-auto w-full max-w-[420px] rounded-[3px] px-7 py-8 font-resume-sans text-[12.5px] leading-[1.55] text-[#1a1a1a] md:mx-0">
+            <p className="text-[19px] font-bold leading-tight">Jordan Lee</p>
+            <p className="text-[#555]">Data analyst | jordan.lee@example.com | Leeds</p>
 
-            <div className="glass absolute -left-16 top-[58%] hidden rounded-xl px-3.5 py-2.5 sm:block" style={{ transform: "translateZ(60px)", animation: reduce ? undefined : "float-y 6s ease-in-out infinite" }}>
-              <p className="eyebrow text-[9.5px]">Template</p>
-              <p className="display mt-0.5 text-[17px] leading-tight text-fg">{slide.name}</p>
-            </div>
+            <p className="mt-5 border-b border-[#cfcfcf] pb-0.5 text-[11px] font-bold">SUMMARY</p>
+            <p className="mt-1.5">Analyst with three years in retail reporting, comfortable turning messy sales data into decisions.</p>
 
-            <div className="glass absolute -right-5 top-[34%] hidden items-center gap-3 rounded-xl p-3 sm:flex" style={{ transform: "translateZ(80px)", animation: reduce ? undefined : "float-y 7s ease-in-out -2s infinite" }}>
-              <ScoreRing value={92} />
-              <div>
-                <p className="eyebrow text-[9.5px]">ATS check · sample</p>
-                <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-fg-2"><Check className="size-3.5 text-emerald-400" /> Standard headings</p>
-                <p className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-fg-2"><Check className="size-3.5 text-emerald-400" /> Selectable text</p>
-              </div>
+            <p className="mt-4 border-b border-[#cfcfcf] pb-0.5 text-[11px] font-bold">{mark(FIXES[0])}</p>
+            <div className="mt-1.5 flex justify-between gap-3">
+              <p className="font-bold">Data Analyst, Northfield Retail</p>
+              <p className="shrink-0 text-[#555]">2022 – Present</p>
             </div>
+            <ul className="mt-1 list-disc space-y-1 pl-4">
+              <li>{mark(FIXES[1])}</li>
+              <li>{mark(FIXES[2])}</li>
+              <li>Moved monthly stock reporting from spreadsheets to a shared SQL view</li>
+            </ul>
 
-            <div className="glass absolute -bottom-6 left-4 hidden max-w-[300px] rounded-xl p-3 sm:block" style={{ transform: "translateZ(50px)", animation: reduce ? undefined : "float-y 8s ease-in-out -4s infinite" }}>
-              <p className="eyebrow flex items-center gap-1.5 text-[9.5px]"><ShieldCheck className="size-3 text-cyan-glow" /> Keywords matched · sample</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {KEYWORDS.map((k) => (
-                  <span key={k} className="rounded-full border border-brand-400/40 bg-brand-500/15 px-2 py-0.5 text-[11.5px] text-brand-200">{k}</span>
-                ))}
-              </div>
+            <p className="mt-4 border-b border-[#cfcfcf] pb-0.5 text-[11px] font-bold">SKILLS</p>
+            <p className="mt-1.5">Python, SQL, Tableau, Excel</p>
+          </div>
+
+          <aside className="rounded-lg border border-line bg-surface p-4 md:sticky md:top-24">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-[14px] font-semibold">Resume check</h2>
+              <p className="text-[12.5px] text-muted" aria-live="polite">{fixed} of {FIXES.length} fixed</p>
             </div>
-          </TiltCard>
-        </motion.div>
+            <p className="mt-0.5 text-[12px] text-muted">Sample resume. Select a highlight.</p>
+
+            <ul className="mt-3 space-y-1">
+              {FIXES.map((f) => (
+                <li key={f.id}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(f.id)}
+                    className={cn(
+                      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-surface-3",
+                      active === f.id && "bg-surface-3 font-medium",
+                    )}
+                  >
+                    <span
+                      className={cn("grid size-4 shrink-0 place-items-center rounded-full border", applied[f.id] ? "border-success bg-success text-white" : "border-line-strong")}
+                      aria-hidden
+                    >
+                      {applied[f.id] && <Check className="size-3" />}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate">{f.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-3 border-t border-line pt-3" aria-live="polite">
+              <p className="text-[13px] leading-relaxed text-fg-2">{current.note}</p>
+              <button
+                type="button"
+                onClick={() => toggle(current.id)}
+                className={cn(
+                  "mt-3 inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors",
+                  applied[current.id] ? "border border-line-strong text-fg-2 hover:bg-surface-3" : "bg-ink text-ink-fg hover:bg-ink-hover",
+                )}
+              >
+                {applied[current.id] ? (
+                  <>
+                    <Undo2 className="size-3.5" aria-hidden /> Undo fix
+                  </>
+                ) : (
+                  "Apply fix"
+                )}
+              </button>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );

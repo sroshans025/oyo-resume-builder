@@ -9,48 +9,48 @@
    or decorative gradients. Semantic tokens switch between light and dark.
 --------------------------------------------------------------------------- */
 :root {
-  --bg: #f4f7fc;
-  --bg-subtle: #eaf0f9;
+  --bg: #f6f7f8;
+  --bg-subtle: #eef0f2;
   --surface: #ffffff;
-  --surface-2: #f8fafd;
-  --surface-3: #eef3fa;
-  --border: #dde5f1;
-  --border-strong: #c3cfe2;
-  --fg: #0a1330;
-  --fg-2: #2a3552;
-  --muted: #5b6785;
-  --faint: #8c97b2;
-  --ink: #1f4fe0;
+  --surface-2: #f9fafb;
+  --surface-3: #eff1f3;
+  --border: #e1e4e8;
+  --border-strong: #c8cdd4;
+  --fg: #15191f;
+  --fg-2: #343b46;
+  --muted: #5d6572;
+  --faint: #8d95a1;
+  --ink: #1d3fb8;
   --ink-fg: #ffffff;
-  --ink-hover: #173fba;
-  --ring: #2f62f0;
-  --brand-soft: #e6eeff;
-  --brand-fg: #1d4ad1;
-  --overlay: rgb(8 16 42 / 0.5);
-  --shadow-color: 224 60% 14%;
+  --ink-hover: #16318f;
+  --ring: #2a4fd0;
+  --brand-soft: #e8edfb;
+  --brand-fg: #1d3fb8;
+  --overlay: rgb(15 18 24 / 0.5);
+  --shadow-color: 220 15% 15%;
   --paper: #ffffff;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #060b1a;
-  --bg-subtle: #0a1126;
-  --surface: #0e1730;
-  --surface-2: #121c3a;
-  --surface-3: #18244a;
-  --border: #1d2a52;
-  --border-strong: #2b3b6e;
-  --fg: #eef2ff;
-  --fg-2: #cdd6f2;
-  --muted: #94a2cc;
-  --faint: #6a799f;
-  --ink: #4d7cff;
-  --ink-fg: #ffffff;
-  --ink-hover: #6b92ff;
+  --bg: #111316;
+  --bg-subtle: #15181c;
+  --surface: #1a1d22;
+  --surface-2: #1f2328;
+  --surface-3: #272b32;
+  --border: #2d3239;
+  --border-strong: #3d434c;
+  --fg: #eceef1;
+  --fg-2: #ced2d9;
+  --muted: #9aa1ac;
+  --faint: #727a86;
+  --ink: #7c9cff;
+  --ink-fg: #0d1220;
+  --ink-hover: #98b2ff;
   --ring: #7ea2ff;
-  --brand-soft: #14224f;
+  --brand-soft: #1c2748;
   --brand-fg: #9db8ff;
-  --overlay: rgb(2 5 16 / 0.7);
+  --overlay: rgb(0 0 0 / 0.65);
   --shadow-color: 0 0% 0%;
   color-scheme: dark;
 }
@@ -75,8 +75,8 @@
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* Resume typefaces mirror the PDF renderer's metric-compatible fonts. */
   --font-resume-sans: Arial, "Liberation Sans", "Helvetica Neue", Helvetica, sans-serif;
@@ -87,12 +87,11 @@
   --color-brand-200: #bdd0ff;
   --color-brand-300: #8fb0ff;
   --color-brand-400: #5f88ff;
-  --color-brand-500: #2f62f0;
-  --color-brand-600: #1f4fe0;
+  --color-brand-500: #2a4fd0;
+  --color-brand-600: #1d3fb8;
   --color-brand-700: #1a3fb8;
   --color-brand-800: #1a3790;
   --color-brand-900: #182f6e;
-  --color-cyan-glow: #22d3ee;
   --color-success: #1d7a4f;
   --color-warning: #a8650b;
   --color-danger: #c23a2b;
@@ -118,13 +117,6 @@
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }
-  }
-  @keyframes shine {
-    to { background-position: -200% 0; }
-  }
-  @keyframes float-y {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
   }
   @keyframes fade-in {
     from { opacity: 0; }
@@ -156,23 +148,9 @@
 
 @layer components {
   .card { @apply rounded-lg border border-line bg-surface shadow-[var(--shadow-card)]; }
-  .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
+  .eyebrow { @apply text-[13px] font-medium text-muted; }
   .muted { @apply text-muted; }
-  .display { @apply font-display font-semibold tracking-[-0.035em]; }
-  .text-shine {
-    background-image: linear-gradient(100deg, #8fb0ff 0%, #22d3ee 45%, #8fb0ff 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 6s linear infinite;
-  }
-  .grid-fade {
-    background-image: linear-gradient(rgb(120 150 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(120 150 255 / 0.07) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
-  }
-  .glass { background: rgb(12 20 44 / 0.86); border: 1px solid rgb(120 150 255 / 0.22); backdrop-filter: blur(14px); }
+  .display { @apply font-display font-semibold tracking-[-0.022em]; }
   .kbd {
     @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-surface-2 px-1 font-mono text-[10.5px] text-muted;
   }

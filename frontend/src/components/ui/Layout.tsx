@@ -11,7 +11,7 @@ export function Logo({ className, to = "/", compact }: { className?: string; to?
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className="text-[15.5px] font-semibold tracking-[-0.02em] text-fg">AI Resume Builder</span>
-          <span className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">by Infyro</span>
+          <span className="mt-0.5 text-[11px] text-muted">by Infyro</span>
         </span>
       )}
     </Link>

@@ -22,7 +22,7 @@ export default function Home() {
   const templates = useQuery({ queryKey: ["templates"], queryFn: () => api.get<Template[]>("/templates/") });
   return (
     <>
-      <Hero templates={templates.data ?? []} />
+      <Hero />
       <TemplateRibbon templates={templates.data ?? []} />
       <Workflow />
       <FeatureIndex />
@@ -41,7 +41,6 @@ function TemplateRibbon({ templates }: { templates: Template[] }) {
     <section className="border-b border-line bg-bg-subtle py-16">
       <div className="mx-auto flex max-w-[1200px] items-end justify-between gap-6 px-5 sm:px-8">
         <div>
-          <p className="eyebrow">Templates</p>
           <h2 className="display mt-2 text-[36px] leading-tight">Nine layouts. One rule: stay readable.</h2>
         </div>
         <Link to="/templates" className="hidden shrink-0 items-center gap-1 text-sm font-medium text-fg-2 hover:text-fg sm:inline-flex">
@@ -79,7 +78,6 @@ function Workflow() {
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-24 sm:px-8">
       <motion.div {...reveal} className="max-w-2xl">
-        <p className="eyebrow">How it works</p>
         <h2 className="display mt-2 text-[42px] leading-[1.05]">From blank page to a version you'd send today.</h2>
       </motion.div>
       <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
@@ -112,7 +110,6 @@ function FeatureIndex() {
     <section className="border-y border-line bg-surface">
       <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
         <motion.div {...reveal} className="lg:sticky lg:top-28 lg:self-start">
-          <p className="eyebrow">Everything included</p>
           <h2 className="display mt-2 text-[42px] leading-[1.05]">The whole job search, in one quiet workspace.</h2>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted">
             AI Resume Builder starts with the resume and follows it through every application — without turning into a dashboard of noise.
@@ -140,7 +137,6 @@ function ExamplesStrip() {
     <section className="mx-auto max-w-[1200px] px-5 py-24 sm:px-8">
       <motion.div {...reveal} className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-xl">
-          <p className="eyebrow">Examples</p>
           <h2 className="display mt-2 text-[42px] leading-[1.05]">Start from a resume written for your field.</h2>
         </div>
         <LinkButton to="/examples" variant="ghost" iconRight={<ArrowUpRight />}>Browse all examples</LinkButton>
@@ -168,19 +164,15 @@ const PRINCIPLES = [
 
 function Principles() {
   return (
-    <section className="bg-ink text-ink-fg">
-      <div className="mx-auto max-w-[1200px] px-5 py-24 sm:px-8">
-        <motion.div {...reveal} className="max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-60">Principles</p>
-          <h2 className="display mt-2 text-[42px] leading-[1.05] text-ink-fg">Honest by design.</h2>
-        </motion.div>
-        <div className="mt-14 grid gap-x-10 gap-y-10 border-t border-current/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {PRINCIPLES.map(([title, text], i) => (
-            <motion.div key={title} {...reveal} transition={{ ...reveal.transition, delay: i * 0.05 }}>
-              <span className="font-mono text-xs opacity-50">0{i + 1}</span>
-              <h3 className="mt-3 text-[16px] font-medium text-ink-fg">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed opacity-70">{text}</p>
-            </motion.div>
+    <section className="border-b border-line bg-surface">
+      <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8">
+        <h2 className="display max-w-2xl text-[36px] leading-[1.1]">Honest about what it does with your resume.</h2>
+        <div className="mt-12 grid gap-x-10 gap-y-9 border-t border-line pt-9 sm:grid-cols-2 lg:grid-cols-4">
+          {PRINCIPLES.map(([title, text]) => (
+            <div key={title}>
+              <h3 className="text-[16px] font-semibold">{title}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{text}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -203,7 +195,6 @@ function FAQ() {
   return (
     <section className="mx-auto grid max-w-[1200px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
-        <p className="eyebrow">FAQ</p>
         <h2 className="display mt-2 text-[42px] leading-[1.05]">Questions, answered.</h2>
       </div>
       <Accordion.Root type="single" collapsible className="border-t border-line">
@@ -228,8 +219,8 @@ function FinalCTA() {
   return (
     <section className="border-t border-line">
       <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-end">
-        <h2 className="display max-w-2xl text-[48px] leading-[1.02] sm:text-[56px]">
-          Your next version is <em className="text-muted">one session away.</em>
+        <h2 className="display max-w-2xl text-[36px] leading-[1.1] sm:text-[44px]">
+          Your next version is one session away.
         </h2>
         <div className="flex flex-wrap gap-3">
           <LinkButton to="/register" size="lg" iconRight={<ArrowRight />}>Create free account</LinkButton>

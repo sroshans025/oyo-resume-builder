@@ -49,10 +49,7 @@ export function PublicLayout() {
       <header
         className={cn(
           "sticky top-0 z-40 transition-[background-color,border-color]",
-          scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent",
-          // The home page opens on a dark hero: render the bar with the dark tokens until the page scrolls.
-          location.pathname === "/" && "-mb-16",
-          location.pathname === "/" && !scrolled && !open && "dark text-fg",
+          scrolled || open ? "border-b border-line bg-bg/90 backdrop-blur-md" : "border-b border-transparent",
         )}
       >
         <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-5 sm:px-8">
@@ -179,12 +176,9 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
       </motion.div>
       <div className="relative hidden overflow-hidden border-l border-line bg-bg-subtle lg:block" aria-hidden>
         <div className="absolute inset-x-16 top-16">
-          <p className="eyebrow">What you'll make</p>
-          <p className="display mt-3 max-w-sm text-[28px] leading-[1.15] text-fg-2">
-            One clean, honest page — checked for <em>readers</em> and <em>parsers</em> alike.
-          </p>
+          <p className="display max-w-sm text-[26px] leading-[1.2] text-fg-2">One clear page, checked for people and for parsers.</p>
         </div>
-        <div className="absolute left-16 right-[-8%] top-60 rotate-[-2deg]">
+        <div className="absolute left-16 right-[-8%] top-48">
           <ScaledPreview content={SAMPLE_RESUME} style={{ accent: "#1e3a5f", header: "split", date_align: "right" }} showBreaks={false} />
         </div>
       </div>
