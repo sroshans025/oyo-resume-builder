@@ -285,7 +285,39 @@ def _split_head(text: str) -> tuple[str, str]:
     return text.strip(), ""
 
 
-def _build_items(stype: str, lines: list[str]) -> list[dict]:
+ENTRY_FIELDS = {
+    "experience": ("exp", {"role": "role", "org": "organization", "loc": "location"}),
+    "volunteering": ("exp", {"role": "role", "org": "organization", "loc": "location"}),
+    "education": ("edu", {"inst": "institution", "deg": "degree", "field": "field", "loc": "location"}),
+}
+
+
+def _model_entry(stype: str, head: list[str], item: dict, engines: Counter | None) -> None:
+    """Fills the entry's role/organisation/location (or institution/degree/field/location) from the in-house entry
+    tagger (M9) where it is confident. Anything it leaves alone keeps the value the heading split produced."""
+    spec = ENTRY_FIELDS.get(stype)
+    if spec is None or engines is None or not any(h.strip() for h in head):
+        return
+    from apps.intelligence import ml_runtime
+
+    if ml_runtime.predictor("m9") is None:
+        return
+    kind, mapping = spec
+    found = ml_runtime.safe_call("m9", lambda p: p.fields(kind, head[:2]))
+    if not found:
+        return
+    thr = ml_runtime.threshold("m9")
+    changed = 0
+    for field, key in mapping.items():
+        value, conf = found.get(field, ("", 0.0))
+        if value and conf >= thr and item.get(key) != value:
+            item[key] = value[:200]
+            changed += 1
+    if changed:
+        engines["m9"] += 1
+
+
+def _build_items(stype: str, lines: list[str], engines: Counter | None = None) -> list[dict]:
     items: list[dict] = []
     cur: dict | None = None
 
@@ -386,6 +418,7 @@ def _build_items(stype: str, lines: list[str]) -> list[dict]:
                     "link": "",
                     "description": " ".join(it["bullets"]),
                 }
+        _model_entry(stype, head, item, engines)
         out.append(item)
     return [i for i in out if any(v for k, v in i.items() if k not in ("current",))][: C.MAX_ITEMS]
 
@@ -485,7 +518,7 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
         elif stype == "skills":
             sec["data"] = {"groups": _parse_skills(body)}
         else:
-            sec["data"] = {"items": _build_items(stype, body)}
+            sec["data"] = {"items": _build_items(stype, body, engines)}
         sections.append(sec)
         seen_types.add(stype)
 
@@ -532,6 +565,18 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
                 f"Sections detected by Infyro's in-house section model (v{ml_runtime.versions().get('m1', '?')})",
                 f"{engines['model']} heading decision(s) came from the in-house model and {engines['rules']} from the "
                 "heading rules. Review the proposed sections before importing.",
+            )
+        )
+    if engines["m9"]:
+        from apps.intelligence import ml_runtime
+
+        warnings.append(
+            _w(
+                "parse_engine_entries",
+                "info",
+                f"Entry details read by Infyro's in-house entry model (v{ml_runtime.versions().get('m9', '?')})",
+                f"{engines['m9']} entry header(s) had role, organisation, location or study details filled in by the model. "
+                "Check each entry before importing.",
             )
         )
     content = C.normalize_content({"personal": personal, "sections": sections}, lenient=True)

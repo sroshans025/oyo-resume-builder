@@ -35,6 +35,7 @@ GATES = {
     "m5": {"metric": "accuracy", "margin": 0.0, "false_strong_max": 0.05},
     "m6": {"metric": "macro_f1", "margin": 0.03},
     "m8": {"metric": "macro_f1", "margin": 0.03, "min_precision": 0.85},
+    "m9": {"metric": "accuracy", "margin": 0.03},
     "m12": {"metric": "macro_f1", "margin": 0.03},
     "m13": {"metric": "macro_f1", "margin": 0.03},
 }
