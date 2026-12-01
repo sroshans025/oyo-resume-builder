@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="AI Resume Builder">
-  <rect width="32" height="32" rx="5" fill="#ffd84d"/>
-  <path d="M11.4 25.5V7h5.2a4.8 4.8 0 0 1 0 9.6h-5.2M16.4 16.6l6 8.9" fill="none" stroke="#15191f" stroke-width="3.3" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AI Resume Builder">
+  <rect width="64" height="64" rx="15" fill="#1d3fb8"/>
+  <g transform="translate(-3 0)" fill="none" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 37l8.5 10L51 26" stroke="#ffc933"/>
+    <path d="M21 47V17H33a9.5 9.5 0 0 1 0 19H21" stroke="#ffffff"/>
+  </g>
 </svg>

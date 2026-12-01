@@ -3,29 +3,25 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Compact mark: a bold R on a yellow note, used where the wordmark does not fit (favicon, small badges). */
+/** The mark: a white R on a blue tile whose leg is a yellow check — a resume that has been checked. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="5" fill="#ffd84d" />
-      <path d="M11.4 25.5V7h5.2a4.8 4.8 0 0 1 0 9.6h-5.2M16.4 16.6l6 8.9" fill="none" stroke="#15191f" strokeWidth="3.3" strokeLinejoin="round" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="15" fill="#1d3fb8" />
+      <g transform="translate(-3 0)" fill="none" strokeWidth="6.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M30 37l8.5 10L51 26" stroke="#ffc933" />
+        <path d="M21 47V17H33a9.5 9.5 0 0 1 0 19H21" stroke="#ffffff" />
+      </g>
     </svg>
   );
 }
 
-/** Logo: the wordmark with "Resume" on a highlighter stroke. The highlight keeps dark text in both themes. */
+/** Logo: the mark beside the plain name. The compact form is the mark alone. */
 export function Logo({ className, to = "/", compact }: { className?: string; to?: string; compact?: boolean; variant?: "light" | "dark" }) {
   return (
-    <Link to={to} className={cn("inline-flex shrink-0 items-center", className)} aria-label="AI Resume Builder — home">
-      {compact ? (
-        <LogoMark className="size-7" />
-      ) : (
-        <span className="text-[18px] font-bold leading-none tracking-[-0.03em] text-fg">
-          AI{" "}
-          <span className="relative mx-[1px] rounded-[3px] bg-[#ffd84d] px-1.5 py-[3px] text-[#15191f] [box-decoration-break:clone]">Resume</span>{" "}
-          Builder
-        </span>
-      )}
+    <Link to={to} className={cn("inline-flex shrink-0 items-center gap-2.5", className)} aria-label="AI Resume Builder — home">
+      <LogoMark className="size-8" />
+      {!compact && <span className="text-[17px] font-semibold leading-none tracking-[-0.02em] text-fg">AI Resume Builder</span>}
     </Link>
   );
 }
