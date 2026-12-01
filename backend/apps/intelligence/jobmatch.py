@@ -461,6 +461,8 @@ def match_resume(content: dict, jd: dict) -> dict:
 
     m4 = ml_runtime.predictor("m4")
     m4_used = False
+    m10 = ml_runtime.predictor("m10")
+    m10_used = False
 
     def related_candidates(skill: str) -> tuple[list[str], set[str]]:
         """Curated related skills first, then confident in-house embedding neighbours (M4).
@@ -552,15 +554,26 @@ def match_resume(content: dict, jd: dict) -> dict:
         elif not req["skills"]:
             words = [w for w in re.findall(r"[a-z][a-z+#.]{2,}", req["text"].lower()) if w not in STOP]
             best, best_overlap = None, 0.0
-            for u in units:
-                ut = u[3].lower()
-                overlap = sum(1 for w in set(words) if w in ut) / max(1, len(set(words)))
-                if overlap > best_overlap:
-                    best, best_overlap = u, overlap
+            by_model = False
+            if m10 is not None and units:
+                ranked = ml_runtime.safe_call("m10", lambda p, t=req["text"]: p.rank(t, [u[3] for u in units]))
+                if ranked and ranked[0][1] >= ml_runtime.threshold("m10"):
+                    best, best_overlap, by_model = units[ranked[0][0]], 1.0, True
+                    m10_used = True
+            if best is None:
+                for u in units:
+                    ut = u[3].lower()
+                    overlap = sum(1 for w in set(words) if w in ut) / max(1, len(set(words)))
+                    if overlap > best_overlap:
+                        best, best_overlap = u, overlap
             statuses.append("verify")
             if best and best_overlap >= 0.4:
                 evidence.append({"section": best[0], "location": best[2], "snippet": best[3][:220], "term": ""})
-                notes.append("Possible related evidence found — confirm it really addresses this requirement.")
+                notes.append(
+                    "Possible related evidence found"
+                    + (" by Infyro's evidence model" if by_model else "")
+                    + " — confirm it really addresses this requirement."
+                )
             else:
                 notes.append(
                     "This can't be confirmed from resume text alone. Consider an example in a bullet, cover letter or interview."
@@ -613,6 +626,7 @@ def match_resume(content: dict, jd: dict) -> dict:
         "model_versions": {
             **{k: v for k, v in (jd.get("engine") or {}).items() if v},
             **({"m4": ml_runtime.versions().get("m4", "?")} if m4_used else {}),
+            **({"m10": ml_runtime.versions().get("m10", "?")} if m10_used else {}),
             **({"m13": ml_runtime.versions().get("m13", "?")} if role_fit and role_fit["uses_model"] else {}),
         },
     }
