@@ -1,0 +1,120 @@
+{"doc": "hand-0", "label": "build", "source": "hand", "split": "test", "text": "Responsible for the company's new online booking page"}
+{"doc": "hand-1", "label": "build", "source": "hand", "split": "test", "text": "Worked on a mobile app for tracking deliveries"}
+{"doc": "hand-2", "label": "build", "source": "hand", "split": "test", "text": "Helped with setting up a new filing system for client records"}
+{"doc": "hand-3", "label": "build", "source": "hand", "split": "test", "text": "Involved in creating the onboarding checklist for new starters"}
+{"doc": "hand-4", "label": "build", "source": "hand", "split": "test", "text": "Tasked with writing a script to rename thousands of image files"}
+{"doc": "hand-5", "label": "build", "source": "hand", "split": "test", "text": "Duties included building spreadsheets to track the monthly budget"}
+{"doc": "hand-6", "label": "build", "source": "hand", "split": "test", "text": "Participated in designing a customer loyalty scheme"}
+{"doc": "hand-7", "label": "build", "source": "hand", "split": "test", "text": "Worked on the new payments API for the checkout"}
+{"doc": "hand-8", "label": "build", "source": "hand", "split": "test", "text": "Was responsible for developing the internal wiki"}
+{"doc": "hand-9", "label": "build", "source": "hand", "split": "test", "text": "Helped build a prototype of the stock ordering tool"}
+{"doc": "hand-10", "label": "build", "source": "hand", "split": "test", "text": "Assisted with creating a database of supplier contacts"}
+{"doc": "hand-11", "label": "build", "source": "hand", "split": "test", "text": "In charge of designing the layout of the new studio"}
+{"doc": "hand-12", "label": "build", "source": "hand", "split": "test", "text": "Worked on developing a recommendation feature for the app"}
+{"doc": "hand-13", "label": "build", "source": "hand", "split": "test", "text": "Handled the construction of three test benches for the lab"}
+{"doc": "hand-14", "label": "build", "source": "hand", "split": "test", "text": "Tasked with setting up the shop's first e-commerce store"}
+{"doc": "hand-15", "label": "improve", "source": "hand", "split": "test", "text": "Responsible for making the returns process faster"}
+{"doc": "hand-16", "label": "improve", "source": "hand", "split": "test", "text": "Worked on reducing the time it takes to onboard new clients"}
+{"doc": "hand-17", "label": "improve", "source": "hand", "split": "test", "text": "Helped to cut waste in the kitchen"}
+{"doc": "hand-18", "label": "improve", "source": "hand", "split": "test", "text": "Tasked with improving the accuracy of the monthly stock count"}
+{"doc": "hand-19", "label": "improve", "source": "hand", "split": "test", "text": "Involved in speeding up the nightly data load"}
+{"doc": "hand-20", "label": "improve", "source": "hand", "split": "test", "text": "Participated in a project to lower delivery costs"}
+{"doc": "hand-21", "label": "improve", "source": "hand", "split": "test", "text": "Worked on streamlining the approval workflow"}
+{"doc": "hand-22", "label": "improve", "source": "hand", "split": "test", "text": "Helped to increase attendance at the weekly workshops"}
+{"doc": "hand-23", "label": "improve", "source": "hand", "split": "test", "text": "Responsible for automating the weekly sales email"}
+{"doc": "hand-24", "label": "improve", "source": "hand", "split": "test", "text": "Assisted with refactoring the old reporting code to run quicker"}
+{"doc": "hand-25", "label": "improve", "source": "hand", "split": "test", "text": "In charge of raising customer satisfaction scores in the branch"}
+{"doc": "hand-26", "label": "improve", "source": "hand", "split": "test", "text": "Worked on reducing errors on order forms"}
+{"doc": "hand-27", "label": "improve", "source": "hand", "split": "test", "text": "Helped make the warehouse layout more efficient"}
+{"doc": "hand-28", "label": "improve", "source": "hand", "split": "test", "text": "Duties included improving how the team handed over shifts"}
+{"doc": "hand-29", "label": "improve", "source": "hand", "split": "test", "text": "Tasked with optimising the ad spend across channels"}
+{"doc": "hand-30", "label": "analyze", "source": "hand", "split": "test", "text": "Responsible for the monthly sales report"}
+{"doc": "hand-31", "label": "analyze", "source": "hand", "split": "test", "text": "Worked on analysing customer churn data"}
+{"doc": "hand-32", "label": "analyze", "source": "hand", "split": "test", "text": "Helped build dashboards showing website traffic and conversions"}
+{"doc": "hand-33", "label": "analyze", "source": "hand", "split": "test", "text": "Tasked with forecasting demand for the next quarter"}
+{"doc": "hand-34", "label": "analyze", "source": "hand", "split": "test", "text": "Involved in reviewing financial statements for the audit"}
+{"doc": "hand-35", "label": "analyze", "source": "hand", "split": "test", "text": "Duties included reconciling bank statements and spotting discrepancies"}
+{"doc": "hand-36", "label": "analyze", "source": "hand", "split": "test", "text": "Participated in analysing survey results"}
+{"doc": "hand-37", "label": "analyze", "source": "hand", "split": "test", "text": "Worked with SQL to pull and examine order data"}
+{"doc": "hand-38", "label": "analyze", "source": "hand", "split": "test", "text": "Helped to measure the impact of the new pricing"}
+{"doc": "hand-39", "label": "analyze", "source": "hand", "split": "test", "text": "Responsible for tracking KPIs for the department"}
+{"doc": "hand-40", "label": "analyze", "source": "hand", "split": "test", "text": "Assisted with identifying trends in complaint data"}
+{"doc": "hand-41", "label": "analyze", "source": "hand", "split": "test", "text": "In charge of budget variance analysis"}
+{"doc": "hand-42", "label": "analyze", "source": "hand", "split": "test", "text": "Worked on cohort analysis of subscribers"}
+{"doc": "hand-43", "label": "analyze", "source": "hand", "split": "test", "text": "Handled the review of expense claims for anomalies"}
+{"doc": "hand-44", "label": "analyze", "source": "hand", "split": "test", "text": "Tasked with evaluating supplier performance using scorecards"}
+{"doc": "hand-45", "label": "lead", "source": "hand", "split": "test", "text": "Responsible for a team of six sales assistants"}
+{"doc": "hand-46", "label": "lead", "source": "hand", "split": "test", "text": "Worked on coordinating the cross-department launch plan"}
+{"doc": "hand-47", "label": "lead", "source": "hand", "split": "test", "text": "Helped to mentor two new graduates"}
+{"doc": "hand-48", "label": "lead", "source": "hand", "split": "test", "text": "Tasked with supervising the night shift"}
+{"doc": "hand-49", "label": "lead", "source": "hand", "split": "test", "text": "Involved in running the weekly stand-up and assigning tasks"}
+{"doc": "hand-50", "label": "lead", "source": "hand", "split": "test", "text": "In charge of the volunteer rota and recruitment"}
+{"doc": "hand-51", "label": "lead", "source": "hand", "split": "test", "text": "Participated in managing the project timeline and risks"}
+{"doc": "hand-52", "label": "lead", "source": "hand", "split": "test", "text": "Duties included line managing three analysts"}
+{"doc": "hand-53", "label": "lead", "source": "hand", "split": "test", "text": "Worked on organising the annual conference committee"}
+{"doc": "hand-54", "label": "lead", "source": "hand", "split": "test", "text": "Was responsible for developing and coaching junior staff"}
+{"doc": "hand-55", "label": "lead", "source": "hand", "split": "test", "text": "Helped coordinate the team of drivers"}
+{"doc": "hand-56", "label": "lead", "source": "hand", "split": "test", "text": "Responsible for directing the school's drama club"}
+{"doc": "hand-57", "label": "lead", "source": "hand", "split": "test", "text": "Tasked with leading the migration project"}
+{"doc": "hand-58", "label": "lead", "source": "hand", "split": "test", "text": "Involved in managing the budget and the team that spent it"}
+{"doc": "hand-59", "label": "lead", "source": "hand", "split": "test", "text": "Worked with the board to set the department's priorities"}
+{"doc": "hand-60", "label": "communicate", "source": "hand", "split": "test", "text": "Responsible for presenting results to the leadership team"}
+{"doc": "hand-61", "label": "communicate", "source": "hand", "split": "test", "text": "Worked on writing the monthly newsletter"}
+{"doc": "hand-62", "label": "communicate", "source": "hand", "split": "test", "text": "Helped to deliver training sessions for new staff"}
+{"doc": "hand-63", "label": "communicate", "source": "hand", "split": "test", "text": "Tasked with documenting the onboarding process"}
+{"doc": "hand-64", "label": "communicate", "source": "hand", "split": "test", "text": "Involved in negotiating contracts with suppliers"}
+{"doc": "hand-65", "label": "communicate", "source": "hand", "split": "test", "text": "Participated in client workshops to explain the product"}
+{"doc": "hand-66", "label": "communicate", "source": "hand", "split": "test", "text": "Duties included preparing and delivering weekly briefings"}
+{"doc": "hand-67", "label": "communicate", "source": "hand", "split": "test", "text": "Worked on press releases and social media posts"}
+{"doc": "hand-68", "label": "communicate", "source": "hand", "split": "test", "text": "Helped explain the new policy to branch managers"}
+{"doc": "hand-69", "label": "communicate", "source": "hand", "split": "test", "text": "In charge of writing user guides for the software"}
+{"doc": "hand-70", "label": "communicate", "source": "hand", "split": "test", "text": "Assisted with client presentations and proposals"}
+{"doc": "hand-71", "label": "communicate", "source": "hand", "split": "test", "text": "Responsible for liaising with stakeholders about project progress"}
+{"doc": "hand-72", "label": "communicate", "source": "hand", "split": "test", "text": "Worked on facilitating retrospectives with the team"}
+{"doc": "hand-73", "label": "communicate", "source": "hand", "split": "test", "text": "Helped write grant applications for the charity"}
+{"doc": "hand-74", "label": "communicate", "source": "hand", "split": "test", "text": "Tasked with representing the company at trade fairs"}
+{"doc": "hand-75", "label": "support", "source": "hand", "split": "test", "text": "Responsible for answering customer emails and calls"}
+{"doc": "hand-76", "label": "support", "source": "hand", "split": "test", "text": "Worked on resolving support tickets"}
+{"doc": "hand-77", "label": "support", "source": "hand", "split": "test", "text": "Helped users troubleshoot login problems"}
+{"doc": "hand-78", "label": "support", "source": "hand", "split": "test", "text": "Tasked with keeping the printers and laptops running"}
+{"doc": "hand-79", "label": "support", "source": "hand", "split": "test", "text": "Involved in fixing bugs reported by customers"}
+{"doc": "hand-80", "label": "support", "source": "hand", "split": "test", "text": "Duties included booking appointments and managing the diary"}
+{"doc": "hand-81", "label": "support", "source": "hand", "split": "test", "text": "Participated in the on-call rota for incidents"}
+{"doc": "hand-82", "label": "support", "source": "hand", "split": "test", "text": "Assisted with onboarding questions from new customers"}
+{"doc": "hand-83", "label": "support", "source": "hand", "split": "test", "text": "Worked on maintaining the office network"}
+{"doc": "hand-84", "label": "support", "source": "hand", "split": "test", "text": "Helped patients with daily care needs"}
+{"doc": "hand-85", "label": "support", "source": "hand", "split": "test", "text": "In charge of first-line IT help for staff"}
+{"doc": "hand-86", "label": "support", "source": "hand", "split": "test", "text": "Handled complaints and refund requests"}
+{"doc": "hand-87", "label": "support", "source": "hand", "split": "test", "text": "Responsible for general administration for the team"}
+{"doc": "hand-88", "label": "support", "source": "hand", "split": "test", "text": "Worked on repairing faulty equipment on site"}
+{"doc": "hand-89", "label": "support", "source": "hand", "split": "test", "text": "Helped with enquiries at the front desk"}
+{"doc": "hand-90", "label": "research", "source": "hand", "split": "test", "text": "Responsible for testing new product ideas with customers"}
+{"doc": "hand-91", "label": "research", "source": "hand", "split": "test", "text": "Worked on a literature review for the research group"}
+{"doc": "hand-92", "label": "research", "source": "hand", "split": "test", "text": "Helped to run experiments on cell cultures"}
+{"doc": "hand-93", "label": "research", "source": "hand", "split": "test", "text": "Tasked with benchmarking three database options"}
+{"doc": "hand-94", "label": "research", "source": "hand", "split": "test", "text": "Involved in prototyping a new interface"}
+{"doc": "hand-95", "label": "research", "source": "hand", "split": "test", "text": "Participated in user interviews to explore needs"}
+{"doc": "hand-96", "label": "research", "source": "hand", "split": "test", "text": "Duties included validating the model against held-out data"}
+{"doc": "hand-97", "label": "research", "source": "hand", "split": "test", "text": "Worked on evaluating vendors for the new CRM"}
+{"doc": "hand-98", "label": "research", "source": "hand", "split": "test", "text": "Helped investigate why conversion dropped"}
+{"doc": "hand-99", "label": "research", "source": "hand", "split": "test", "text": "In charge of competitor research for the pricing project"}
+{"doc": "hand-100", "label": "research", "source": "hand", "split": "test", "text": "Assisted with a study on commuter behaviour"}
+{"doc": "hand-101", "label": "research", "source": "hand", "split": "test", "text": "Worked on A/B tests for the signup page"}
+{"doc": "hand-102", "label": "research", "source": "hand", "split": "test", "text": "Tasked with exploring options for cheaper hosting"}
+{"doc": "hand-103", "label": "research", "source": "hand", "split": "test", "text": "Responsible for quality testing of new batches"}
+{"doc": "hand-104", "label": "research", "source": "hand", "split": "test", "text": "Helped to trial the new rota with one team"}
+{"doc": "hand-105", "label": "operate", "source": "hand", "split": "test", "text": "Responsible for processing customer orders"}
+{"doc": "hand-106", "label": "operate", "source": "hand", "split": "test", "text": "Worked on stock replenishment and shelf stacking"}
+{"doc": "hand-107", "label": "operate", "source": "hand", "split": "test", "text": "Helped with preparing the daily takings and banking"}
+{"doc": "hand-108", "label": "operate", "source": "hand", "split": "test", "text": "Tasked with handling incoming deliveries and goods checks"}
+{"doc": "hand-109", "label": "operate", "source": "hand", "split": "test", "text": "Involved in preparing invoices and payment runs"}
+{"doc": "hand-110", "label": "operate", "source": "hand", "split": "test", "text": "Duties included data entry and filing"}
+{"doc": "hand-111", "label": "operate", "source": "hand", "split": "test", "text": "Participated in the daily opening and closing routine"}
+{"doc": "hand-112", "label": "operate", "source": "hand", "split": "test", "text": "Worked on packing and dispatching parcels"}
+{"doc": "hand-113", "label": "operate", "source": "hand", "split": "test", "text": "Helped to run the lunch service"}
+{"doc": "hand-114", "label": "operate", "source": "hand", "split": "test", "text": "In charge of cash handling and tills"}
+{"doc": "hand-115", "label": "operate", "source": "hand", "split": "test", "text": "Assisted with scheduling shifts for the week"}
+{"doc": "hand-116", "label": "operate", "source": "hand", "split": "test", "text": "Responsible for entering timesheets into the payroll system"}
+{"doc": "hand-117", "label": "operate", "source": "hand", "split": "test", "text": "Worked on preparing meals to order"}
+{"doc": "hand-118", "label": "operate", "source": "hand", "split": "test", "text": "Helped with loading and unloading lorries"}
+{"doc": "hand-119", "label": "operate", "source": "hand", "split": "test", "text": "Handled payments and receipts at the counter"}

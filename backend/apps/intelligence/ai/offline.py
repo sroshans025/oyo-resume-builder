@@ -62,15 +62,40 @@ def _topics(text: str) -> list[str]:
     return ranked or ["operate", "support"]
 
 
+def _model_topic(text: str) -> str | None:
+    """The verb family the in-house rewrite model (M11) picks for this phrase, when it is enabled and confident.
+    It only changes which family is tried first; the wording still comes from the user's own text and the templates."""
+    try:
+        from apps.intelligence import ml_runtime
+
+        if ml_runtime.predictor("m11") is None:
+            return None
+        res = ml_runtime.safe_call("m11", lambda p: p.verb_family(text))
+        if res and res[1] >= ml_runtime.threshold("m11") and res[0] in VERBS:
+            return res[0]
+    except Exception as exc:  # never let an optional model break drafting
+        import logging
+
+        logging.getLogger(__name__).warning("ml: m11 skipped in bullet drafting (%s)", type(exc).__name__)
+    return None
+
+
+def _ranked_topics(text: str) -> list[str]:
+    topics = _topics(text)
+    model = _model_topic(text)
+    return [model, *[t for t in topics if t != model]] if model else topics
+
+
 def _verb_choices(text: str, tone: str) -> list[str]:
-    order = TONE_PREFERENCE.get(tone, []) + _topics(text)
+    topics = _ranked_topics(text)
+    order = TONE_PREFERENCE.get(tone, []) + topics
     seen, verbs = set(), []
     for topic in order:
         if topic in seen:
             continue
         seen.add(topic)
         verbs.append(VERBS[topic][0])
-    for topic in _topics(text):
+    for topic in topics:
         verbs.extend(VERBS[topic][1:3])
     out = []
     for v in verbs:

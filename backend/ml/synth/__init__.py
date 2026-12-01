@@ -14,6 +14,7 @@ GENERATORS = {
     "m5": ("ml.synth.bullets", 6000),
     "m6": ("ml.synth.star", 6000),
     "m9": ("ml.synth.entries", 12000),
+    "m11": ("ml.synth.rewrites", 6000),
     "m12": ("ml.synth.specificity", 6000),
     "m13": ("ml.synth.roles", 5000),
 }
