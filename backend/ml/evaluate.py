@@ -34,6 +34,7 @@ GATES = {
     "m4": {"metric": "precision_at_5", "margin": 0.0},
     "m5": {"metric": "accuracy", "margin": 0.0, "false_strong_max": 0.05},
     "m6": {"metric": "macro_f1", "margin": 0.03},
+    "m8": {"metric": "macro_f1", "margin": 0.03, "min_precision": 0.85},
     "m12": {"metric": "macro_f1", "margin": 0.03},
     "m13": {"metric": "macro_f1", "margin": 0.03},
 }
@@ -129,6 +130,10 @@ def evaluate_one(key: str, root: Path | None = None) -> dict:
     if "false_strong_max" in gate:
         checks[f"false 'strong' < {gate['false_strong_max']:.0%}"] = (
             result["deployed"]["false_strong"] < gate["false_strong_max"]
+        )
+    if "min_precision" in gate:
+        checks[f"word precision ≥ {gate['min_precision']:.0%}"] = (
+            result["deployed"]["precision"] >= gate["min_precision"]
         )
     result.update(
         key=key,

@@ -445,6 +445,25 @@ def proofread(text: str, current_role: bool | None = None) -> S.ProofreadOut:
                     explanation="Likely misspelling — please check.",
                 )
             )
+    try:  # the in-house spelling model (M8) adds misspellings the fixed list does not know; optional
+        from apps.intelligence import ml_runtime
+
+        known = {i.excerpt.lower() for i in issues if i.type == "spelling"}
+        found = ml_runtime.safe_call("m8", lambda p: p.check(text, ml_runtime.threshold("m8")))
+        for d in found or []:
+            if d["word"].lower() not in known:
+                issues.append(
+                    S.ProofIssue(
+                        type="spelling",
+                        excerpt=d["word"],
+                        suggestion=d["suggestion"],
+                        explanation="Possible misspelling (spelling model) — please check.",
+                    )
+                )
+    except Exception as exc:  # never let an optional model break proofreading
+        import logging
+
+        logging.getLogger(__name__).warning("ml: m8 skipped in proofread (%s)", type(exc).__name__)
     for m in re.finditer(r"\b(\w+)\s+\1\b", text, re.I):
         if m.group(1).lower() not in {"that", "had"}:
             issues.append(

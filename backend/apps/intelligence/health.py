@@ -19,6 +19,14 @@ from apps.documents.parsing import HEADING_SYNONYMS
 from apps.resumes.content import SECTION_TYPES, to_plain_text
 
 from .ai.offline import COMMON_MISSPELLINGS, WEAK_RE
+from .ml_runtime import decision as _decision
+
+
+def _decision_dict(key: str) -> dict:
+    d = _decision(key, 1.0).as_dict()
+    d.pop("confidence", None)
+    return d
+
 
 RULES_VERSION = "health-1.3"  # 1.3: optional in-house bullet scorer (M5); findings carry their engine
 DEDUCTIONS = {"high": 25, "medium": 12, "low": 5, "info": 0}
@@ -150,6 +158,21 @@ class Checker:
             return None
         self.models_used["m5"] = ml_runtime.versions().get("m5", "?")
         return scores
+
+    def _model_typos(self, text: str, known: set[str]) -> list[str]:
+        """Likely misspellings from the in-house spelling model (M8), as 'word → suggestion'. Empty when M8 is
+        unavailable or finds nothing the fixed list hasn't already caught."""
+        from . import ml_runtime
+
+        if ml_runtime.predictor("m8") is None:
+            return []
+        found = ml_runtime.safe_call("m8", lambda p: p.check(text, ml_runtime.threshold("m8")))
+        if not found:
+            return []
+        out = [f"{d['word']} → {d['suggestion']}" for d in found if d["word"].lower() not in known]
+        if out:
+            self.models_used["m8"] = ml_runtime.versions().get("m8", "?")
+        return out
 
     def _engine(self, scores: list[dict] | None, head: str) -> dict:
         from . import ml_runtime
@@ -532,6 +555,8 @@ class Checker:
         for wrong, right in COMMON_MISSPELLINGS.items():
             if wrong != right and re.search(rf"\b{re.escape(wrong)}\b", text, re.I):
                 typos.append(f"{wrong} → {right}")
+        model_typos = self._model_typos(text, {t.split(" → ")[0] for t in typos})
+        typos.extend(model_typos)
         for m in re.finditer(r"\b(\w{2,})\s+\1\b", text, re.I):
             typos.append(f"repeated word “{m.group(0)}”")
         if typos:
@@ -543,6 +568,7 @@ class Checker:
                 "These look like spelling mistakes — please check, they may be intentional.",
                 "Correct any genuine typos.",
                 evidence=typos,
+                engine={**_decision_dict("m8"), "typos_by_model": len(model_typos)} if model_typos else None,
             )
         past_present = []
         for _s, it in self.items("experience"):
