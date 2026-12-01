@@ -18,6 +18,8 @@ STRONG_MIN = 0.7
 #: When the model is not confident and the rules would call a bullet "strong" just because it contains a digit, call it
 #: "ok" instead (a number alone is not a result). Chosen on the dev set.
 RULE_STRONG_DOWNGRADE = True
+#: Training settings (chosen on the dev set with python -m ml.improve).
+HYPER = {"C": 2.0, "min_df": 3}
 VERSION = "1.0.0"
 LABELS = ["weak", "ok", "strong"]
 FLAGS = ["has_result", "has_metric", "starts_with_verb", "vague"]
@@ -56,7 +58,13 @@ class Predictor(LinearTextPredictor):
 def train(rows: list[dict], seed: int):
     labels = {"label": [r["label"] for r in rows], **{f: [str(int(r[f])) for r in rows] for f in FLAGS}}
     arrays, meta = fit_linear_text(
-        [r["text"] for r in rows], labels, feature_fn=features, dense=DENSE, min_df=3, C=2.0, seed=seed
+        [r["text"] for r in rows],
+        labels,
+        feature_fn=features,
+        dense=DENSE,
+        min_df=HYPER["min_df"],
+        C=HYPER["C"],
+        seed=seed,
     )
     return arrays, {**meta, "version": VERSION, "labels": LABELS, "flags": FLAGS}
 

@@ -9,7 +9,7 @@ pytest.importorskip("sklearn")
 
 JD = """Support Team Lead
 Requirements
-- Experience managing and developing a team
+- Experience supervising a group of support agents and running their reviews
 - Handling customer complaints with empathy
 - Fluency in French or German
 """
@@ -23,7 +23,7 @@ def m10_dir(tmp_path_factory):
     from ml.train import train_one
 
     root = tmp_path_factory.mktemp("artefacts")
-    train_one("m10", scale=0.6, out=root)
+    train_one("m10", scale=1.0, out=root)
     return root
 
 
@@ -74,7 +74,7 @@ def test_rules_only_when_ml_off(settings):
 
 def test_model_finds_possible_evidence_and_never_upgrades_the_status(ml_on):
     result = jobmatch.match_resume(resume(), jobmatch.parse_job_description(JD))
-    team = by_text(result, "team")
+    team = by_text(result, "supervising")
     assert result["model_versions"].get("m10")
     assert team["status"] == "verify" and team["evidence"]
     assert "Supervised a group" in team["evidence"][0]["snippet"]

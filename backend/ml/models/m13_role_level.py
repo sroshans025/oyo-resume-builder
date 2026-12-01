@@ -14,6 +14,8 @@ from collections import Counter
 from ml.features import ngram_features
 from ml.models.linear_text import LinearTextPredictor, fit_linear_text
 
+#: Training settings (chosen on the dev set with python -m ml.improve).
+HYPER = {"C": 2.0, "min_df": 3}
 VERSION = "1.0.0"
 FAMILIES = [
     "software",
@@ -97,8 +99,8 @@ def train(rows: list[dict], seed: int):
         {"family": [r["family"] for r in rows], "level": [r["level"] for r in rows]},
         feature_fn=features,
         dense=DENSE,
-        min_df=3,
-        C=2.0,
+        min_df=HYPER["min_df"],
+        C=HYPER["C"],
         seed=seed,
     )
     return arrays, {**meta, "version": VERSION, "labels": FAMILIES, "levels": LEVELS}

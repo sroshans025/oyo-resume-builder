@@ -14,6 +14,8 @@ from collections import Counter
 from ml.features import ngram_features
 from ml.models.linear_text import LinearTextPredictor, fit_linear_text
 
+#: Training settings (chosen on the dev set with python -m ml.improve).
+HYPER = {"C": 3.0, "min_df": 2}
 VERSION = "1.0.0"
 LABELS = ["build", "improve", "analyze", "lead", "communicate", "support", "research", "operate"]
 OPENER_RE = re.compile(
@@ -57,8 +59,8 @@ def train(rows: list[dict], seed: int):
         [r["text"] for r in rows],
         {"label": [r["label"] for r in rows]},
         feature_fn=features,
-        min_df=2,
-        C=3.0,
+        min_df=HYPER["min_df"],
+        C=HYPER["C"],
         seed=seed,
     )
     return arrays, {**meta, "version": VERSION, "labels": LABELS}

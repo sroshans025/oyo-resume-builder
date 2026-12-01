@@ -1,0 +1,50 @@
+{"doc": "dev-0", "family": "software", "level": "senior", "source": "hand", "split": "dev", "text": "Senior Platform Engineer who has run the deployment tooling for a payments company for nine years."}
+{"doc": "dev-1", "family": "software", "level": "junior", "source": "hand", "split": "dev", "text": "Junior web developer, a recent graduate building forms and pages in React."}
+{"doc": "dev-2", "family": "software", "level": "intern", "source": "hand", "split": "dev", "text": "Summer placement student on a mobile team, fixing small bugs in an Android app."}
+{"doc": "dev-3", "family": "software", "level": "lead", "source": "hand", "split": "dev", "text": "Engineering lead managing a team of seven developers and two testers."}
+{"doc": "dev-4", "family": "software", "level": "mid", "source": "hand", "split": "dev", "text": "Backend developer with four years of experience writing APIs in Java and Spring."}
+{"doc": "dev-5", "family": "software", "level": "senior", "source": "hand", "split": "dev", "text": "Principal engineer who defines the technical standards for three product teams."}
+{"doc": "dev-6", "family": "software", "level": "mid", "source": "hand", "split": "dev", "text": "Test automation engineer, five years writing Cypress and Selenium suites."}
+{"doc": "dev-7", "family": "data", "level": "junior", "source": "hand", "split": "dev", "text": "Graduate data analyst learning SQL and Power BI while supporting the finance team."}
+{"doc": "dev-8", "family": "data", "level": "senior", "source": "hand", "split": "dev", "text": "Senior data engineer with ten years building Spark and Kafka pipelines."}
+{"doc": "dev-9", "family": "data", "level": "mid", "source": "hand", "split": "dev", "text": "Data scientist with three years deploying churn and demand models for a retailer."}
+{"doc": "dev-10", "family": "data", "level": "intern", "source": "hand", "split": "dev", "text": "Analytics intern cleaning survey data in Python for a university research group."}
+{"doc": "dev-11", "family": "data", "level": "lead", "source": "hand", "split": "dev", "text": "Head of analytics responsible for a team of twelve analysts and engineers."}
+{"doc": "dev-12", "family": "design", "level": "mid", "source": "hand", "split": "dev", "text": "UX designer with four years of experience running research and prototyping in Figma."}
+{"doc": "dev-13", "family": "design", "level": "junior", "source": "hand", "split": "dev", "text": "Junior illustrator producing icons and packaging layouts under an art director."}
+{"doc": "dev-14", "family": "design", "level": "senior", "source": "hand", "split": "dev", "text": "Senior brand designer who owns the visual identity for a global retailer."}
+{"doc": "dev-15", "family": "design", "level": "lead", "source": "hand", "split": "dev", "text": "Creative director managing a studio of ten designers and copywriters."}
+{"doc": "dev-16", "family": "product", "level": "mid", "source": "hand", "split": "dev", "text": "Product manager with three years of experience prioritising features for a subscription app."}
+{"doc": "dev-17", "family": "product", "level": "senior", "source": "hand", "split": "dev", "text": "Senior product manager responsible for the enterprise roadmap for eight years."}
+{"doc": "dev-18", "family": "product", "level": "junior", "source": "hand", "split": "dev", "text": "Assistant product owner writing tickets and checking acceptance criteria for two squads."}
+{"doc": "dev-19", "family": "marketing", "level": "mid", "source": "hand", "split": "dev", "text": "Content marketing manager with four years growing organic traffic for a software firm."}
+{"doc": "dev-20", "family": "marketing", "level": "junior", "source": "hand", "split": "dev", "text": "Marketing coordinator scheduling emails and updating the website, first role after university."}
+{"doc": "dev-21", "family": "marketing", "level": "senior", "source": "hand", "split": "dev", "text": "Senior communications manager with twelve years handling press and public affairs."}
+{"doc": "dev-22", "family": "marketing", "level": "lead", "source": "hand", "split": "dev", "text": "Director of marketing leading a team of fifteen across brand and performance."}
+{"doc": "dev-23", "family": "sales", "level": "mid", "source": "hand", "split": "dev", "text": "Account manager with three years retaining mid-sized customers in logistics."}
+{"doc": "dev-24", "family": "sales", "level": "senior", "source": "hand", "split": "dev", "text": "Senior business development manager who has closed seven-figure partnerships for a decade."}
+{"doc": "dev-25", "family": "sales", "level": "junior", "source": "hand", "split": "dev", "text": "Sales assistant supporting the team with quotes and customer calls."}
+{"doc": "dev-26", "family": "sales", "level": "lead", "source": "hand", "split": "dev", "text": "Head of sales managing eight account executives and the regional quota."}
+{"doc": "dev-27", "family": "finance", "level": "mid", "source": "hand", "split": "dev", "text": "Financial accountant with five years of month-end close and statutory reporting."}
+{"doc": "dev-28", "family": "finance", "level": "junior", "source": "hand", "split": "dev", "text": "Trainee accountant preparing reconciliations and filing returns under supervision."}
+{"doc": "dev-29", "family": "finance", "level": "senior", "source": "hand", "split": "dev", "text": "Senior tax manager with eleven years advising corporate clients."}
+{"doc": "dev-30", "family": "finance", "level": "lead", "source": "hand", "split": "dev", "text": "Finance director overseeing treasury, reporting and a team of nine."}
+{"doc": "dev-31", "family": "operations", "level": "mid", "source": "hand", "split": "dev", "text": "Operations coordinator with four years planning shipments and supplier calls."}
+{"doc": "dev-32", "family": "operations", "level": "junior", "source": "hand", "split": "dev", "text": "Warehouse administrator entering orders and checking deliveries, one year in."}
+{"doc": "dev-33", "family": "operations", "level": "senior", "source": "hand", "split": "dev", "text": "Senior supply chain manager with twelve years optimising inventory across Europe."}
+{"doc": "dev-34", "family": "operations", "level": "lead", "source": "hand", "split": "dev", "text": "Operations director running three distribution centres and four hundred staff."}
+{"doc": "dev-35", "family": "people", "level": "mid", "source": "hand", "split": "dev", "text": "HR advisor with four years of employee relations and policy work."}
+{"doc": "dev-36", "family": "people", "level": "junior", "source": "hand", "split": "dev", "text": "Recruitment assistant booking interviews and screening applications."}
+{"doc": "dev-37", "family": "people", "level": "senior", "source": "hand", "split": "dev", "text": "Senior talent partner who has hired engineering leaders for ten years."}
+{"doc": "dev-38", "family": "healthcare", "level": "mid", "source": "hand", "split": "dev", "text": "Occupational therapist with four years of experience in community rehabilitation."}
+{"doc": "dev-39", "family": "healthcare", "level": "junior", "source": "hand", "split": "dev", "text": "Newly qualified paramedic starting on the ambulance service."}
+{"doc": "dev-40", "family": "healthcare", "level": "senior", "source": "hand", "split": "dev", "text": "Senior sonographer with fifteen years of obstetric ultrasound experience."}
+{"doc": "dev-41", "family": "healthcare", "level": "lead", "source": "hand", "split": "dev", "text": "Practice manager running a surgery with twenty clinical and admin staff."}
+{"doc": "dev-42", "family": "education", "level": "mid", "source": "hand", "split": "dev", "text": "Geography teacher with five years of experience planning fieldwork and exams."}
+{"doc": "dev-43", "family": "education", "level": "junior", "source": "hand", "split": "dev", "text": "Newly qualified teacher in a primary school, completing the first induction year."}
+{"doc": "dev-44", "family": "education", "level": "senior", "source": "hand", "split": "dev", "text": "Senior lecturer in mechanical engineering with fourteen years of teaching and research."}
+{"doc": "dev-45", "family": "education", "level": "lead", "source": "hand", "split": "dev", "text": "Deputy headteacher responsible for curriculum and a staff of sixty."}
+{"doc": "dev-46", "family": "other", "level": "mid", "source": "hand", "split": "dev", "text": "Sous chef with four years running the pastry section of a busy restaurant."}
+{"doc": "dev-47", "family": "other", "level": "junior", "source": "hand", "split": "dev", "text": "Apprentice electrician learning installation work on site."}
+{"doc": "dev-48", "family": "other", "level": "senior", "source": "hand", "split": "dev", "text": "Senior solicitor with twelve years in commercial property."}
+{"doc": "dev-49", "family": "other", "level": "intern", "source": "hand", "split": "dev", "text": "Work placement at a veterinary clinic, helping with reception and records."}

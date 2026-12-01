@@ -14,7 +14,7 @@ Measured results: [backend/ml/RESULTS.md](../backend/ml/RESULTS.md). Labelling: 
 | M2 | Requirement classifier | heading lists / cue regexes in `jobmatch.parse_job_description` | n-grams + current-heading context, two heads (kind, category), sequential decoding | gate passed |
 | M3 | Skill tagger | adds skills the lexicon misses in job descriptions | token BIO tagger (word, shape, affix, ±2 window, lexicon as a feature) | gate passed |
 | M4 | Skill embeddings | adds related-skill candidates in `match_resume` (only ever "verify") | document co-occurrence → PPMI → truncated SVD (LSA) | gate passed — see curated-subset caveat in RESULTS.md |
-| M5 | Bullet quality scorer | `health.check_clarity` weak-bullet / outcome checks | n-grams + layout, five heads (quality + 4 flags) | **gate failed — off** |
+| M5 | Bullet quality scorer | `health.check_clarity` weak-bullet / outcome checks | n-grams + layout, five heads (quality + 4 flags) | gate passed after hand-written rows were added to training (failed before) |
 | M6 | STAR detector | rubric Structure & Evidence regexes | sentence n-grams + position in answer | gate passed |
 | M7 | Parse confidence (entry level) | adds a "check this entry" note to the import review | shape n-grams + what the fixed split produced, logistic regression | gate passed — entry level only, see RESULTS.md |
 | M8 | Spelling checker | the fixed `COMMON_MISSPELLINGS` list in the health check and proofreader | in-house vocabulary, edit-distance candidates, character trigram model, logistic classifier | gate passed |
@@ -88,6 +88,7 @@ pip install -r requirements-ml.txt
 python -m ml.train all              # deterministic (fixed seeds); prints each artefact's SHA-256
 python -m ml.evaluate               # table per model; exits 1 if any gate fails; records gates in meta.json
 python -m ml.tune m11               # pick a threshold on the DEV set (hand-written, separate from the test set)
+python -m ml.crossval m6            # does adding hand-labelled rows to training help? (held-out folds; never the test set)
 python -m ml.evaluate --smoke       # CI: pipeline check, never fatal
 python -m ml.label stats            # test-set counts
 ```
@@ -112,6 +113,6 @@ Thresholds were set before evaluation and were not tuned on the test sets.
   curated list exists, validated on fresh data.
 - M5: failed its false-"strong" gate; needs non-numeric result examples and a dev set for its "strong" policy.
 - M7 is entry-level, not whole-document: whole-document parse confidence needs opted-in real resumes and what users change in the import review.
-- M10 proposes a bullet for half the requirements that have none, and its threshold could not be validated (the dev set is too small). Thresholds are chosen on the dev sets in `ml/data/dev/` with `python -m ml.tune <model>` — never on the test set; M2 and M11 were set this way. M5 still fails (its safer policy costs accuracy).
+- M10 proposes a bullet for half the requirements that have none, and its threshold could not be validated (the dev set is too small). Thresholds are chosen on the dev sets in `ml/data/dev/` with `python -m ml.tune <model>` — never on the test set; M2 and M11 were set this way. M5 now passes, but only after hand-written rows were added to its training; it is the least proven passing model.
 - M8's vocabulary is small (about 6,000 words): rarer misspellings of rarer words are missed (recall 69%).
 - A model that fails to improve on the rules at a later evaluation is switched off by the gate (`ML_MODELS=gated`); M5 already is.

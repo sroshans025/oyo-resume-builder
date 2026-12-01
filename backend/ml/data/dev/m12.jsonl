@@ -1,0 +1,40 @@
+{"doc": "dev-0", "label": "specific", "source": "hand", "split": "dev", "text": "I replaced the shared inbox rules with a labelling scheme and trained the six agents on it in one afternoon."}
+{"doc": "dev-1", "label": "specific", "source": "hand", "split": "dev", "text": "I measured how long each stage of the loan application took and found the credit check was waiting on a manual fax."}
+{"doc": "dev-2", "label": "specific", "source": "hand", "split": "dev", "text": "We moved the weekly stock take from Friday afternoons to Monday mornings, and the discrepancies stopped."}
+{"doc": "dev-3", "label": "specific", "source": "hand", "split": "dev", "text": "I wrote a macro that merged the three sales spreadsheets and emailed the combined file to the regional leads."}
+{"doc": "dev-4", "label": "specific", "source": "hand", "split": "dev", "text": "I asked the three longest-serving drivers to map the worst junctions, then rerouted the morning deliveries around them."}
+{"doc": "dev-5", "label": "specific", "source": "hand", "split": "dev", "text": "I called every parent who had missed a payment and set up a plan with each one over the phone."}
+{"doc": "dev-6", "label": "specific", "source": "hand", "split": "dev", "text": "I checked the migration against a sample of two hundred records and fixed the date format before the full run."}
+{"doc": "dev-7", "label": "specific", "source": "hand", "split": "dev", "text": "I split the long policy into four short pages and tested them with the new starters."}
+{"doc": "dev-8", "label": "specific", "source": "hand", "split": "dev", "text": "When the printer jammed during the exam I swapped in the spare, reprinted the papers and delayed the start by ten minutes."}
+{"doc": "dev-9", "label": "specific", "source": "hand", "split": "dev", "text": "I asked finance for the last three years of figures and plotted the seasonal dips myself."}
+{"doc": "dev-10", "label": "specific", "source": "hand", "split": "dev", "text": "Rather than escalate, I rewrote the macro so it skipped blank rows and sent the fix to the other branches."}
+{"doc": "dev-11", "label": "specific", "source": "hand", "split": "dev", "text": "I rang the supplier, got the rate cut by eight percent and wrote it into the new contract."}
+{"doc": "dev-12", "label": "specific", "source": "hand", "split": "dev", "text": "I taught the volunteers to log each donation in the spreadsheet so the totals matched the bank every Friday."}
+{"doc": "dev-13", "label": "specific", "source": "hand", "split": "dev", "text": "I took over the Tuesday clinic so that Dr Shah could attend the training day."}
+{"doc": "dev-14", "label": "specific", "source": "hand", "split": "dev", "text": "Our checkout error came from a stale cookie, so I cleared it on login and the complaints stopped."}
+{"doc": "dev-15", "label": "vague", "source": "hand", "split": "dev", "text": "I am a strong team player who works well with others."}
+{"doc": "dev-16", "label": "vague", "source": "hand", "split": "dev", "text": "It was a great experience and I learned a lot from it."}
+{"doc": "dev-17", "label": "vague", "source": "hand", "split": "dev", "text": "I always put the customer first."}
+{"doc": "dev-18", "label": "vague", "source": "hand", "split": "dev", "text": "Things went well overall and everyone was pleased."}
+{"doc": "dev-19", "label": "vague", "source": "hand", "split": "dev", "text": "I am very organised and good with deadlines."}
+{"doc": "dev-20", "label": "vague", "source": "hand", "split": "dev", "text": "I have worked in a range of different environments over the years."}
+{"doc": "dev-21", "label": "vague", "source": "hand", "split": "dev", "text": "I believe honesty is the best policy in any workplace."}
+{"doc": "dev-22", "label": "vague", "source": "hand", "split": "dev", "text": "At Sainsbury's I was responsible for a number of different tasks."}
+{"doc": "dev-23", "label": "vague", "source": "hand", "split": "dev", "text": "I think I handled it in a positive and professional way."}
+{"doc": "dev-24", "label": "vague", "source": "hand", "split": "dev", "text": "In 2021 I took on more responsibility and grew as a person."}
+{"doc": "dev-25", "label": "vague", "source": "hand", "split": "dev", "text": "I am a fast learner and adapt easily to change."}
+{"doc": "dev-26", "label": "vague", "source": "hand", "split": "dev", "text": "We achieved some great results as a team."}
+{"doc": "dev-27", "label": "vague", "source": "hand", "split": "dev", "text": "I would describe myself as dedicated and ambitious."}
+{"doc": "dev-28", "label": "vague", "source": "hand", "split": "dev", "text": "The role gave me valuable experience in lots of areas."}
+{"doc": "dev-29", "label": "vague", "source": "hand", "split": "dev", "text": "Communication is key and I am a strong communicator."}
+{"doc": "dev-30", "label": "filler", "source": "hand", "split": "dev", "text": "So, um, basically it was, like, a thing we had to do, you know."}
+{"doc": "dev-31", "label": "filler", "source": "hand", "split": "dev", "text": "Well, actually, I guess, kind of, sort of, we just, um, got on with it."}
+{"doc": "dev-32", "label": "filler", "source": "hand", "split": "dev", "text": "You know, like, it was just, um, a normal sort of day, basically."}
+{"doc": "dev-33", "label": "filler", "source": "hand", "split": "dev", "text": "Uh, so, yeah, there was, like, this other thing, and, um, whatever."}
+{"doc": "dev-34", "label": "filler", "source": "hand", "split": "dev", "text": "I mean, it was, like, honestly, you know, fine, I suppose, kind of."}
+{"doc": "dev-35", "label": "filler", "source": "hand", "split": "dev", "text": "Er, so, basically, um, I did the, like, the stuff, you know."}
+{"doc": "dev-36", "label": "filler", "source": "hand", "split": "dev", "text": "Right, so, yeah, um, anyway, that was, like, basically it."}
+{"doc": "dev-37", "label": "filler", "source": "hand", "split": "dev", "text": "Um, well, to be honest, it was, you know, sort of complicated, really."}
+{"doc": "dev-38", "label": "filler", "source": "hand", "split": "dev", "text": "So, like, we did a bunch of, um, things and, uh, stuff happened."}
+{"doc": "dev-39", "label": "filler", "source": "hand", "split": "dev", "text": "Actually, basically, I just, um, kind of did my bit, you know."}

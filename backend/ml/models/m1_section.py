@@ -28,6 +28,8 @@ LABELS = [
     "languages",
     "references",
 ]
+#: Training settings (chosen on the dev set with python -m ml.improve).
+HYPER = {"C": 2.0, "min_df": 3}
 VERSION = "1.0.0"
 DENSE = [
     "pos",
@@ -102,8 +104,8 @@ def train(rows: list[dict], seed: int):
         ctxs=[ctx_of(r) for r in rows],
         feature_fn=features,
         dense=DENSE,
-        min_df=3,
-        C=2.0,
+        min_df=HYPER["min_df"],
+        C=HYPER["C"],
         seed=seed,
     )
     return arrays, {**meta, "version": VERSION, "labels": LABELS}

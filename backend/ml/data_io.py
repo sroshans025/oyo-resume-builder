@@ -65,4 +65,7 @@ def train_rows(key: str, synthetic: list[dict] | None = None) -> list[dict]:
     rows = list(synthetic if synthetic is not None else read_jsonl(data_dir() / "synthetic" / f"{key}.jsonl"))
     rows += [r for r in read_jsonl(data_dir() / "train" / f"{key}.jsonl") if r.get("split") == "train"]
     test_texts = {norm(r["text"]) for r in read_jsonl(TEST_DIR / f"{key}.jsonl") if "text" in r}
+    from .hand import hand_training_rows
+
+    rows += hand_training_rows(key)
     return [r for r in rows if norm(r.get("text", "")) not in test_texts and r.get("split") == "train"]

@@ -105,8 +105,22 @@ def test_training_rows_exclude_anything_in_the_test_set(tmp_path, monkeypatch):
         {"text": "• I rewrote the  query.", "label": "action", "source": "synthetic", "split": "train"},
         {"text": "We shipped on time.", "label": "result", "source": "synthetic", "split": "train"},
     ]
+    from ml import hand
+
+    monkeypatch.setattr(hand, "WEIGHT_OVERRIDE", {"m6": 0})  # this test is about synthetic rows only
     kept = data_io.train_rows("m6", synthetic)
     assert [r["text"] for r in kept] == ["We shipped on time."]
     data_io.write_jsonl(test_dir / "m6.jsonl", [{"text": "x", "label": "none", "source": "synthetic", "split": "test"}])
     with pytest.raises(ValueError):
         data_io.test_rows("m6")
+
+
+def test_hand_rows_are_added_to_training_with_their_weight_and_never_from_the_test_set(monkeypatch):
+    from ml import hand
+
+    monkeypatch.setattr(hand, "WEIGHT_OVERRIDE", {"m12": 3})
+    base = data_io.train_rows("m12", [])
+    dev = data_io.dev_rows("m12")
+    assert len(base) == 3 * len(dev) and all(r["source"] == "hand" and r["split"] == "train" for r in base)
+    test_texts = {data_io.norm(r["text"]) for r in data_io.test_rows("m12")}
+    assert not ({data_io.norm(r["text"]) for r in base} & test_texts)

@@ -53,6 +53,10 @@ MODELS = {
 
 # Default confidence thresholds (overridable at runtime via ML_THRESHOLD_Mx). Evaluation scores the deployed
 # behaviour: the model's answer when its confidence is at or above the threshold, the rules otherwise.
+#: How many times each hand-labelled row (ml/data/dev/) is repeated in training. 0 = synthetic data only.
+#: Set only after `python -m ml.crossval <model>` shows a clear gain on held-out hand rows.
+HAND_WEIGHT: dict[str, int] = {"m2": 3, "m5": 3, "m6": 20, "m9": 10, "m10": 10}  # cross-validated on held-out hand rows
+
 DEFAULT_THRESHOLDS = {
     "m1": 0.8,
     "m2": 0.35,

@@ -15,6 +15,8 @@ from collections import Counter
 from ml.features import ngram_features
 from ml.models.linear_text import LinearTextPredictor, fit_linear_text
 
+#: Training settings (chosen on the dev set with python -m ml.improve).
+HYPER = {"C": 2.0, "min_df": 3}
 VERSION = "1.1.0"  # 1.1: training rows carry the same heading context decode() uses (train/serve skew fix)
 KINDS = ["required", "preferred", "responsibility", "other"]
 CATEGORIES = ["skill", "experience", "education", "soft", "other"]
@@ -85,8 +87,8 @@ def train(rows: list[dict], seed: int):
         ctxs=[{"heading": r.get("heading", "")} for r in rows],
         feature_fn=features,
         dense=DENSE,
-        min_df=3,
-        C=2.0,
+        min_df=HYPER["min_df"],
+        C=HYPER["C"],
         seed=seed,
     )
     return arrays, {**meta, "version": VERSION, "labels": KINDS, "categories": CATEGORIES}

@@ -16,20 +16,47 @@ threshold, rules otherwise (what users get). Gates apply to *deployed*.
 | Model | Task | Metric | Rules | Deployed | Gate |
 |---|---|---|---|---|---|
 | M1 | section headings | macro-F1 | 73.0% | 84.5% | passed |
-| M2 | job requirements | macro-F1 | 57.7% | 68.6% (threshold 0.35 chosen on dev; was 64.0% at 0.75) | passed |
+| M2 | job requirements | macro-F1 | 57.7% | **75.8%** (was 64.0% originally) | passed |
 | M3 | skill spans | span F1 | 67.7% | 86.9% | passed |
 | M4 | related skills | precision@5 | see section | see section | passed, with a caveat |
-| M5 | bullet quality | false "strong" rate | 6.5% | 2.2% after a dev-chosen policy, but accuracy 77.7% < rules 81.1% | **still failed, stays off** |
-| M6 | STAR sentences | macro-F1 | 47.7% | 68.2% | passed |
+| M5 | bullet quality | accuracy / false "strong" | 81.1% / 6.5% | **87.4% / 2.9%** | **passed** (failed before hand rows were added to training) |
+| M6 | STAR sentences | macro-F1 | 47.7% | **78.4%** (was 68.2%) | passed |
 | M7 | entry parse confidence | AUC | 56.3% | 99.0% | passed (entry level only) |
 | M8 | spelling | word F1 | 39.6% | 80.3% | passed |
-| M9 | entry header fields | core-field accuracy | 49.5% | 85.5% | passed |
-| M10 | requirement evidence | correct | 45.8% | 68.8% | passed, weak on "no evidence" (threshold not validated) |
+| M9 | entry header fields | core-field accuracy | 49.5% | **89.5%** (was 85.5%) | passed |
+| M10 | requirement evidence | correct | 45.8% | **70.8%** (was 68.8%) | passed, still weak on "no evidence" |
 | M11 | rewrite verb family | macro-F1 | 57.5% | 79.7% (threshold 0.25 chosen on dev; was 71.4% at 0.50) | passed |
 | M12 | answer specificity | macro-F1 | 86.3% | 95.7% | passed |
 | M13 | role and level | mean macro-F1 | 83.0% | 90.3% | passed |
 
-Total peak memory across all thirteen models: 110 MB (limit 200 MB). Details per model follow.
+Total peak memory across all thirteen models: 111 MB (limit 200 MB). The per-model sections below are the
+original measurements; the table above is current (see the two later sections for what changed).
+
+## Hand-labelled rows in training (cross-validated)
+
+Hyperparameter sweeps (regularisation strength, amount of synthetic data) moved dev scores by 1–2 points, which is
+noise at these sizes, so they were not adopted. What helped was real wording: the hand-written rows in
+`ml/data/dev/` (never the test sets) were added to training, repeated `w` times. Whether that helps was checked
+first by 5-fold cross-validation on those rows (`python -m ml.crossval <model>`): train on synthetic data + the other
+folds' hand rows, score on the held-out fold. Deployed score, mean over folds:
+
+| Model | Hand rows | Synthetic only | With hand rows | Weight | Test, before → after |
+|---|---|---|---|---|---|
+| M6 STAR detector | 50 | 69.2% | **81.6%** | 20 | 68.2% → **78.4%** |
+| M9 entry tagger | 45 | 84.4% | **90.0%** | 10 | 85.5% → **89.5%** |
+| M10 evidence matcher | 34 | 49.5% | **58.6%** | 10 | 68.8% → **70.8%** |
+| M2 requirements | 90 | 67.7% | **70.5%** | 3 | 68.6% → **75.8%** |
+| M5 bullet scorer | 134 | 86.5% | **88.0%** | 3 | 77.7% → **87.4%** (false "strong" 2.9%; gate now passes) |
+
+No clear gain, so not adopted (weight 0): M11 (+0.1), M12 (0.0), M13 (0.0), M7 (0.0). Not tried for lack of hand-written
+rows: M1, M3, M4, M8 — their numbers are unchanged. The test sets were run once, after the weights were fixed.
+
+Caveats, in order of importance:
+- The dev rows and the test rows were written by the same person, so part of the gain is the model learning that
+  person's phrasing. Expect a smaller gain on real resumes. Real opted-in data is the real fix.
+- Once the dev rows are in training they are no longer independent, so thresholds that were chosen on them
+  (M2 0.35, M5's strong policy) are not re-validated; M10's 34-row set is too small to trust its +9.0.
+- M5 now passes its gate, but it failed twice before this: treat it as the least proven of the passing models.
 
 ## Thresholds chosen on a dev set (a later pass)
 
