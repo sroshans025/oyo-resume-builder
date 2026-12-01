@@ -13,7 +13,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from .config import TEST_DIR, data_dir
+from .config import DEV_DIR, TEST_DIR, data_dir
 
 VALID_SOURCES = {"synthetic", "hand", "opted_in"}
 
@@ -44,6 +44,19 @@ def test_rows(key: str) -> list[dict]:
     bad = [r for r in rows if r.get("source") not in ("hand", "opted_in") or r.get("split") != "test"]
     if bad:
         raise ValueError(f"{key}: {len(bad)} test row(s) are not hand-written/opted-in test rows")
+    return rows
+
+
+def dev_rows(key: str) -> list[dict]:
+    """Hand-written rows for choosing thresholds. Must not overlap the test set (checked)."""
+    rows = read_jsonl(DEV_DIR / f"{key}.jsonl")
+    bad = [r for r in rows if r.get("source") != "hand" or r.get("split") != "dev"]
+    if bad:
+        raise ValueError(f"{key}: {len(bad)} dev row(s) are not hand-written dev rows")
+    test_texts = {norm(r.get("text", "")) for r in read_jsonl(TEST_DIR / f"{key}.jsonl")}
+    clash = [r for r in rows if norm(r.get("text", "")) in test_texts]
+    if clash:
+        raise ValueError(f"{key}: {len(clash)} dev row(s) also appear in the test set")
     return rows
 
 

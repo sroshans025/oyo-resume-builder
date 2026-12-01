@@ -64,7 +64,7 @@ records which models contributed. The UI shows "Scored by: Infyro models … / r
 | `ML_MODELS` | `gated` | `gated` (models whose recorded gate passed), `all`, or a list such as `m1,m6` |
 | `ML_ARTEFACT_DIR` | `backend/ml/artefacts` | where trained artefacts live |
 | `ML_DATA_DIR` | `~/.infyro-ml/data` | training data — outside the repository |
-| `ML_THRESHOLD_M1`…`M13` | 0.80, 0.75, 0.60, 0.55, 0.70, 0.60, 0.50, 0.70, 0.60, 0.50, 0.50, 0.60, 0.60 | per-model confidence thresholds |
+| `ML_THRESHOLD_M1`…`M13` | 0.80, 0.35, 0.60, 0.55, 0.70, 0.60, 0.50, 0.70, 0.60, 0.50, 0.25, 0.60, 0.60 | per-model confidence thresholds |
 
 ## Data
 
@@ -87,6 +87,7 @@ cd backend
 pip install -r requirements-ml.txt
 python -m ml.train all              # deterministic (fixed seeds); prints each artefact's SHA-256
 python -m ml.evaluate               # table per model; exits 1 if any gate fails; records gates in meta.json
+python -m ml.tune m11               # pick a threshold on the DEV set (hand-written, separate from the test set)
 python -m ml.evaluate --smoke       # CI: pipeline check, never fatal
 python -m ml.label stats            # test-set counts
 ```
@@ -111,6 +112,6 @@ Thresholds were set before evaluation and were not tuned on the test sets.
   curated list exists, validated on fresh data.
 - M5: failed its false-"strong" gate; needs non-numeric result examples and a dev set for its "strong" policy.
 - M7 is entry-level, not whole-document: whole-document parse confidence needs opted-in real resumes and what users change in the import review.
-- M10 proposes a bullet for half the requirements that have none; M11's default threshold wastes 38% of its confident answers; M2's needs a dev set. Thresholds should be set on a separate dev set, never on the test set.
+- M10 proposes a bullet for half the requirements that have none, and its threshold could not be validated (the dev set is too small). Thresholds are chosen on the dev sets in `ml/data/dev/` with `python -m ml.tune <model>` — never on the test set; M2 and M11 were set this way. M5 still fails (its safer policy costs accuracy).
 - M8's vocabulary is small (about 6,000 words): rarer misspellings of rarer words are missed (recall 69%).
 - A model that fails to improve on the rules at a later evaluation is switched off by the gate (`ML_MODELS=gated`); M5 already is.

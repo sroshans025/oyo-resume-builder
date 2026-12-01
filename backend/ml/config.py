@@ -9,6 +9,7 @@ from pathlib import Path
 ML_ROOT = Path(__file__).resolve().parent
 REPO_DATA_DIR = ML_ROOT / "data"  # schemas, tiny fixtures and the hand-written test sets only
 TEST_DIR = REPO_DATA_DIR / "test"
+DEV_DIR = REPO_DATA_DIR / "dev"  # hand-written rows used ONLY to choose thresholds/policies; never the test set
 FIXTURE_DIR = REPO_DATA_DIR / "fixtures"
 
 SEED = 1729
@@ -54,7 +55,7 @@ MODELS = {
 # behaviour: the model's answer when its confidence is at or above the threshold, the rules otherwise.
 DEFAULT_THRESHOLDS = {
     "m1": 0.8,
-    "m2": 0.75,
+    "m2": 0.35,
     "m3": 0.6,
     "m4": 0.55,
     "m5": 0.7,
@@ -63,7 +64,7 @@ DEFAULT_THRESHOLDS = {
     "m8": 0.7,
     "m9": 0.6,
     "m10": 0.5,
-    "m11": 0.5,
+    "m11": 0.25,
     "m12": 0.6,
     "m13": 0.6,
 }

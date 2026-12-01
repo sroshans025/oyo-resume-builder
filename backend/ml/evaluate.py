@@ -88,6 +88,23 @@ def performance(module, pred, rows: list[dict]) -> dict:
     }
 
 
+def score_rows(module, pred, meta: dict, rows: list[dict], thr: float) -> dict:
+    """rules / model / deployed scores for any model on any list of labelled rows (test rows or dev rows)."""
+    if hasattr(module, "evaluate"):
+        return module.evaluate(pred, rows, thr)
+    labels = meta.get("labels") or sorted({r["label"] for r in rows})
+    truth = [r["label"] for r in rows]
+    rules = [module.baseline(r) for r in rows]
+    model = [module.predict_row(pred, r) for r in rows]
+    deployed = [lab if conf >= thr else rule for (lab, conf), rule in zip(model, rules, strict=True)]
+    return {
+        "rules": classification(truth, rules, labels),
+        "model": classification(truth, [m[0] for m in model], labels),
+        "deployed": classification(truth, deployed, labels),
+        "model_share": sum(conf >= thr for _l, conf in model) / len(model),
+    }
+
+
 def evaluate_one(key: str, root: Path | None = None) -> dict:
     from . import registry
     from .data_io import test_rows
@@ -102,20 +119,7 @@ def evaluate_one(key: str, root: Path | None = None) -> dict:
         tracemalloc.stop()
         return {"key": key, "status": f"not trained ({exc})"}
     thr = DEFAULT_THRESHOLDS[key]
-    if hasattr(module, "evaluate"):
-        result = module.evaluate(pred, rows, thr)
-    else:
-        labels = meta.get("labels") or sorted({r["label"] for r in rows})
-        truth = [r["label"] for r in rows]
-        rules = [module.baseline(r) for r in rows]
-        model = [module.predict_row(pred, r) for r in rows]
-        deployed = [lab if conf >= thr else rule for (lab, conf), rule in zip(model, rules, strict=True)]
-        result = {
-            "rules": classification(truth, rules, labels),
-            "model": classification(truth, [m[0] for m in model], labels),
-            "deployed": classification(truth, deployed, labels),
-            "model_share": sum(conf >= thr for _l, conf in model) / len(model),
-        }
+    result = score_rows(module, pred, meta, rows, thr)
     # Memory: peak of load + a full evaluation pass. Stop tracing BEFORE timing — tracemalloc
     # instruments every allocation and would inflate the latency figures.
     _cur, peak = tracemalloc.get_traced_memory()

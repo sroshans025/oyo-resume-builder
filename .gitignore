@@ -38,4 +38,5 @@ backend/ml/data/*
 !backend/ml/data/schemas/
 !backend/ml/data/fixtures/
 !backend/ml/data/test/
+!backend/ml/data/dev/
 !backend/ml/data/README.md

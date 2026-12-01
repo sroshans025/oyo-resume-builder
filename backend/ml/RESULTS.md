@@ -16,20 +16,39 @@ threshold, rules otherwise (what users get). Gates apply to *deployed*.
 | Model | Task | Metric | Rules | Deployed | Gate |
 |---|---|---|---|---|---|
 | M1 | section headings | macro-F1 | 73.0% | 84.5% | passed |
-| M2 | job requirements | macro-F1 | 57.7% | 64.0% | passed |
+| M2 | job requirements | macro-F1 | 57.7% | 68.6% (threshold 0.35 chosen on dev; was 64.0% at 0.75) | passed |
 | M3 | skill spans | span F1 | 67.7% | 86.9% | passed |
 | M4 | related skills | precision@5 | see section | see section | passed, with a caveat |
-| M5 | bullet quality | false "strong" rate | 6.5% | 5.8% (limit 5%) | **failed, stays off** |
+| M5 | bullet quality | false "strong" rate | 6.5% | 2.2% after a dev-chosen policy, but accuracy 77.7% < rules 81.1% | **still failed, stays off** |
 | M6 | STAR sentences | macro-F1 | 47.7% | 68.2% | passed |
 | M7 | entry parse confidence | AUC | 56.3% | 99.0% | passed (entry level only) |
 | M8 | spelling | word F1 | 39.6% | 80.3% | passed |
 | M9 | entry header fields | core-field accuracy | 49.5% | 85.5% | passed |
-| M10 | requirement evidence | correct | 45.8% | 68.8% | passed, weak on "no evidence" |
-| M11 | rewrite verb family | macro-F1 | 57.5% | 71.4% | passed, threshold open |
+| M10 | requirement evidence | correct | 45.8% | 68.8% | passed, weak on "no evidence" (threshold not validated) |
+| M11 | rewrite verb family | macro-F1 | 57.5% | 79.7% (threshold 0.25 chosen on dev; was 71.4% at 0.50) | passed |
 | M12 | answer specificity | macro-F1 | 86.3% | 95.7% | passed |
 | M13 | role and level | mean macro-F1 | 83.0% | 90.3% | passed |
 
 Total peak memory across all thirteen models: 110 MB (limit 200 MB). Details per model follow.
+
+## Thresholds chosen on a dev set (a later pass)
+
+Confidence thresholds had been preset (and for M2, M10, M11 flagged as open issues). They were then chosen on
+separate hand-written **dev sets** (`ml/data/dev/`, written after the test sets and checked not to overlap them)
+with `python -m ml.tune <model>`. The rule was fixed beforehand: the value with the best deployed metric on the dev
+set, ties to the higher value. The test set was then run once per model. Outcomes, including the ones that did
+not work:
+
+| Model | Dev set | Chosen on dev | Test result before → after |
+|---|---|---|---|
+| M2 | 90 lines from 6 new job descriptions | threshold 0.75 → **0.35** | macro-F1 64.0% → **68.6%** |
+| M11 | 80 duty phrases | threshold 0.50 → **0.25** (grid edge) | macro-F1 71.4% → **79.7%** |
+| M10 | 34 requirements, 6 with no evidence | nominally 0.80, but only one row better than 0.50 (50.0% → 52.9%) | 68.8% → 60.4% — **reverted to 0.50**; this reversal was decided after seeing the test number, and the dev set is too small to validate any threshold for M10 |
+| M5 | 134 bullets (16 added so the dev set contains "has a number, no result") | strong needs confidence ≥ 0.70; a rules-only "strong" (digit proxy) becomes "ok" | false "strong" 5.8% → **2.2%** (passes the 5% cap), but accuracy 81.1% → 77.7% (rules: 81.1%) — **gate still failed**; M5 stays off |
+
+M5 note: the false "strong" calls were coming mostly from the rules fallback (any bullet with a digit counts as
+strong), which the first dev set could not show; the extended dev set did. Making the system safer cost more accuracy
+than the rules have, so the model is still not worth enabling.
 
 ## M1 — section classifier · v1.0.0 · threshold 0.80 · GATE PASSED
 

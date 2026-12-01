@@ -13,6 +13,11 @@ from collections import Counter
 from ml.features import ngram_features
 from ml.models.linear_text import LinearTextPredictor, fit_linear_text
 
+#: Minimum model confidence to call a bullet "strong" (otherwise "ok"). Chosen on the dev set (python -m ml.tune m5).
+STRONG_MIN = 0.7
+#: When the model is not confident and the rules would call a bullet "strong" just because it contains a digit, call it
+#: "ok" instead (a number alone is not a result). Chosen on the dev set.
+RULE_STRONG_DOWNGRADE = True
 VERSION = "1.0.0"
 LABELS = ["weak", "ok", "strong"]
 FLAGS = ["has_result", "has_metric", "starts_with_verb", "vague"]
@@ -81,11 +86,15 @@ def deployed_scores(pred: Predictor, text: str, threshold: float) -> dict:
     out = {"engines": {}}
     for head in ["label", *FLAGS]:
         value, conf = res[head]
+        if head == "label" and value == "strong" and conf < STRONG_MIN:
+            value = "ok"  # a false "strong" misleads more than a missed one: only call a bullet strong when sure
         if conf >= threshold:
             out[head] = value if head == "label" else int(value)
             out["engines"][head] = "model"
         else:
             out[head] = rules[head]
+            if head == "label" and RULE_STRONG_DOWNGRADE and out[head] == "strong":
+                out[head] = "ok"
             out["engines"][head] = "rules"
     out["confidence"] = res["label"][1]
     return out

@@ -114,6 +114,16 @@ Edge cases: "We fixed the bug" → `action` (team action still counts as action;
 
 ---
 
+# Dev sets (thresholds and policies)
+
+`backend/ml/data/dev/<model>.jsonl` holds extra hand-written rows (`split: dev`) used **only** to choose confidence
+thresholds and policies with `python -m ml.tune`. Write them after the test set, in the same format, and never copy a
+test row (the loader rejects overlaps). Include the failure cases you want the tuning to see — the first M5 dev set
+lacked "a number but no result" bullets and so could not show the very problem it was meant to fix. Dev sets exist
+for M2, M5, M10 and M11. Choosing a value after looking at the test result is tuning on the test set: do not.
+
+---
+
 # Second wave (M7–M13)
 
 Same rules: write the examples yourself, label what a careful reader would conclude, and write the test set
