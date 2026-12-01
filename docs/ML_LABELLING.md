@@ -111,3 +111,58 @@ Label each sentence of an interview answer:
 Edge cases: "We fixed the bug" → `action` (team action still counts as action; the rubric separately notes
 "we vs I"). A sentence with both action and result ("I rewrote the query, which cut load time to 2s") → label the
 **main clause** (`action`) unless the sentence is mostly about the outcome. Hypotheticals ("I would…") → `none`.
+
+---
+
+# Second wave (M7–M13)
+
+Same rules: write the examples yourself, label what a careful reader would conclude, and write the test set
+before training. The test-set file formats are the ones the `conv_*` helpers produced; each row is `source: hand`.
+
+## M13 — role family and seniority
+
+One headline or summary line per row: a family (`software, data, design, product, marketing, sales, finance,
+operations, people, healthcare, education, other`) and a level. Levels: `intern` (placement, internship, work
+experience), `junior` (graduate, entry level, first role, under about two years), `mid` (about three to six years or
+independent ownership), `senior` (seven-plus years, staff/principal-style ownership, mentoring), `lead` (manages
+people or a function: manager, head of, director, team lead). Decide from the whole line, not the title alone.
+
+## M12 — answer specificity (interview-answer sentences)
+
+`specific` = names what was done, used, changed or measured (an action plus an object, a tool, a person, a duration
+or a result). `vague` = a generic claim, self-description or opinion with nothing checkable — even if it contains a
+number or a company name ("I worked at Amazon for 3 years and it was a great experience"). `filler` = hesitation or
+hedging with little or no content ("um, so basically, like, stuff"). A specific sentence with one filler word is still
+`specific`. Include hard cases: specific answers with hedges, vague answers with names or numbers.
+
+## M8 — spelling
+
+Per bullet, list every misspelled word (lower-case) or write `ok`. Include bullets full of *valid* unusual words
+(tool names, people and place names, British spellings, hyphenated compounds) — they are what a spelling checker
+falsely flags. Do not count deliberate abbreviations or product names as typos.
+
+## M9 — entry headers
+
+One entry header per row, dates removed, two lines separated by `¶`. Gold values must be substrings of the text.
+Experience: `role`, `org`, `loc`. Education: `inst`, `deg` (the qualification, including "(Hons)"), `field` (the
+subject), `loc`. Grades such as "2:1" are not labelled. Include company-first, two-line and location-bearing layouts.
+
+## M11 — rewrite verb family
+
+A duty-style phrase ("Responsible for the monthly sales report"). Label the family that best describes the *work*:
+`build` (creating something), `improve` (making something better, faster or cheaper), `analyze` (data, reports,
+metrics, audits), `lead` (managing, coordinating, mentoring people or projects), `communicate` (presenting, writing,
+training, negotiating), `support` (helping users or customers, maintenance, administration), `research` (experiments,
+studies, testing options), `operate` (routine processing and handling).
+
+## M10 — requirement evidence
+
+Write a pool of resume bullets once. For each requirement list five candidate bullets and mark which (if any)
+genuinely demonstrate it. Include requirements with **no** supporting bullet — the model must say so — and
+distractors that share words with the requirement without proving it.
+
+## M7 — parse confidence (entry level)
+
+Reuses the M9 test headers. The label is computed, not hand-assigned: the fixed splitter's role/organisation (or
+school/degree) either equals the gold answer or does not. Whole-document parse confidence needs opted-in real resumes.
+

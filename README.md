@@ -82,7 +82,7 @@ Secrets stay on the server — nothing in `.env` is exposed to the browser. Rest
 ```bash
 cd backend
 pip install -r requirements-ml.txt   # training only
-python -m ml.train all               # train M1–M6 from scratch (deterministic, synthetic data)
+python -m ml.train all               # train M1–M13 from scratch (deterministic, synthetic data)
 python -m ml.evaluate                # compare with the rules on hand-written test sets; records gates
 ```
 
@@ -190,7 +190,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for HTTPS, object storage, backups 
 - **Parsing is heuristic.** Common single-column layouts and LinkedIn's PDF export are handled; complex multi-column
   designs and scanned PDFs are flagged rather than solved (no OCR). Users review every import.
 - **Models are trained on synthetic data** and evaluated on author-written test sets; real-world accuracy will
-  differ. M5 (bullet scorer) failed its gate and stays off; M7 is not built yet.
+  differ. M5 (bullet scorer) failed its gate and stays off; M10 and M11 pass with known weaknesses (see backend/ml/RESULTS.md).
 - **Preview vs. PDF:** both use the same type sizes and metric-compatible fonts (Arial/Times or Liberation), so line
   breaks normally match; the browser preview is a close rendition, not a byte-identical one.
 - **Docker stack not run here** (Docker isn't installed on the development machine); tests ran on SQLite.

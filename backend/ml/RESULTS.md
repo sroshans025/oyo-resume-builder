@@ -11,6 +11,26 @@ Latency and memory figures were re-measured after fixing an evaluator bug (it ti
 *rules* = current rule-based code · *model* = model on every row · *deployed* = model when confidence ≥
 threshold, rules otherwise (what users get). Gates apply to *deployed*.
 
+## Summary
+
+| Model | Task | Metric | Rules | Deployed | Gate |
+|---|---|---|---|---|---|
+| M1 | section headings | macro-F1 | 73.0% | 84.5% | passed |
+| M2 | job requirements | macro-F1 | 57.7% | 64.0% | passed |
+| M3 | skill spans | span F1 | 67.7% | 86.9% | passed |
+| M4 | related skills | precision@5 | see section | see section | passed, with a caveat |
+| M5 | bullet quality | false "strong" rate | 6.5% | 5.8% (limit 5%) | **failed, stays off** |
+| M6 | STAR sentences | macro-F1 | 47.7% | 68.2% | passed |
+| M7 | entry parse confidence | AUC | 56.3% | 99.0% | passed (entry level only) |
+| M8 | spelling | word F1 | 39.6% | 80.3% | passed |
+| M9 | entry header fields | core-field accuracy | 49.5% | 85.5% | passed |
+| M10 | requirement evidence | correct | 45.8% | 68.8% | passed, weak on "no evidence" |
+| M11 | rewrite verb family | macro-F1 | 57.5% | 71.4% | passed, threshold open |
+| M12 | answer specificity | macro-F1 | 86.3% | 95.7% | passed |
+| M13 | role and level | mean macro-F1 | 83.0% | 90.3% | passed |
+
+Total peak memory across all thirteen models: 110 MB (limit 200 MB). Details per model follow.
+
 ## M1 — section classifier · v1.0.0 · threshold 0.80 · GATE PASSED
 
 Test set: 254 lines from 13 hand-written resumes (175 `none`, 4–13 headings per class).
@@ -144,3 +164,123 @@ the latency check — that was the evaluator bug above, not the model.)
 Used only to add skills the lexicon misses in job descriptions; `enforce_facts` stays lexicon-only (tested).
 Precision drops ~4 points versus the lexicon: some extra spans are generic phrases, which can add a requirement
 skill the resume can't match (it then shows as "not found", never as a false "demonstrated").
+
+# Second wave: models M7–M13
+
+Built after the first six, with the same rules: the hand-written test set is written first, the model ships only
+if it beats the rules on it, and every number below comes from `python -m ml.evaluate`. As before, the author of
+each test set also wrote the synthetic generators, so these numbers likely overstate real-world accuracy.
+
+## M13 — role family and seniority reader · v1.0.0 · threshold 0.60 · GATE PASSED
+
+Test set: 120 hand-written headlines/summaries (12 role families, 5 seniority levels). Training: 5,000 synthetic
+lines. Gate metric = mean of the family and level macro-F1.
+
+| | rules | model | deployed |
+|---|---|---|---|
+| mean macro-F1 | 83.0% | 87.3% | **90.3%** |
+| family macro-F1 | 89.0% | 93.7% | 98.3% |
+| level macro-F1 | 77.1% | 80.8% | 82.4% |
+
+Weakest class: `junior` (deployed F1 65%; 12 of 26 junior lines read as mid-level). The rules here are a decent
+keyword system, so the margin is modest. Latency 0.25 ms mean / 0.51 ms p95 · deterministic.
+Used for: the "level fit" note on the job-match report (informational; never changes a score).
+
+## M12 — answer specificity · v1.0.0 · threshold 0.60 · GATE PASSED
+
+Test set: 164 hand-written interview-answer sentences (53 specific, 56 vague, 55 filler). The first 128 rows scored
+98.4% deployed against 91.3% for the rules, which was too easy, so 36 harder rows (hedges inside specific answers,
+vague answers containing a name or a number) were added **after seeing that result**; the numbers below are for all
+164. Training: 4,887 synthetic sentences.
+
+| | rules | model | deployed |
+|---|---|---|---|
+| macro-F1 | 86.3% | 96.3% | **95.7%** |
+| accuracy | 86.6% | 96.3% | 95.7% |
+
+Confusions: 5 vague sentences read as specific; 2 specific read as vague. `filler` is near-perfect (it is the easy
+class). Used for: the interview rubric's Clarity note and a follow-up that points at vague sentences.
+
+## M8 — spelling checker · v1.0.0 · threshold 0.70 · GATE PASSED
+
+Test set: 118 hand-written bullets — 58 with 77 misspelled words (most not in the fixed list), 60 clean bullets
+full of valid but unusual words (tools, names, British spellings). Training: 14,155 synthetic examples built from
+an in-house vocabulary of 5,915 words (an authored word list + skill lexicon + the project's own text). Gate:
+word-level F1 ≥ fixed list + 0.03 **and** precision ≥ 85%.
+
+| | fixed list (rules) | model | deployed |
+|---|---|---|---|
+| word F1 | 39.6% | 81.2% | **80.3%** |
+| precision | 100% | 96.4% | 96.4% |
+| recall | 24.7% | 70.1% | 68.8% |
+| clean bullets with a false alarm | 0% | 3.3% | 3.3% |
+
+A bug found while building: the word-form generator produced "shiping" for "ship", which then sat in the
+vocabulary as a valid word; fixed before evaluation of the final model. Remaining weakness: recall 69% — rarer
+misspellings of rarer words are missed. Latency 0.53 ms mean / 1.37 ms p95.
+Used for: the health check's "Possible typos" finding and the proofreader.
+
+## M9 — entry tagger (imports) · v1.0.0 · threshold 0.60 · GATE PASSED
+
+Test set: 100 hand-written entry headers (60 experience, 40 education; company-first, role-first, one- and
+two-line layouts). Training: 12,000 synthetic headers (names disjoint from the test set; common job titles, degree
+names and cities overlap by nature). Gate metric: accuracy on the fields the fixed split can produce (role,
+organisation / institution, degree).
+
+| | rules | model | deployed |
+|---|---|---|---|
+| core fields | 49.5% | 88.0% | **85.5%** |
+| all fields (incl. location, field of study) | 34.7% | 91.2% | 89.5% |
+
+Per field, deployed: role 93%, organisation 65%, institution 95%, degree 95%, field of study 97%, location 100%.
+Organisation is the weakest (65%). The rules never extract location or field of study (0%). Latency 0.69 ms mean.
+Used for: the import parser — fixes company-first headers and fills location and field of study.
+
+## M11 — rewrite pattern picker · v1.0.0 · threshold 0.50 · GATE PASSED
+
+Test set: 120 hand-written duty phrases (15 per verb family, 8 families). Training: 6,000 synthetic phrases.
+
+| | keyword hints (rules) | model | deployed |
+|---|---|---|---|
+| macro-F1 | 57.5% | 79.7% | **71.4%** |
+| accuracy | 55.8% | 80.0% | 70.8% |
+
+**Open issue:** the deployed number is lower than the model alone because the default 0.50 threshold sends 38% of
+phrases back to the keyword hints (which default to "operate"). The threshold should be set on a separate dev set,
+not on this test set, so it was left alone. Used for: which verb family the writing assistant tries first.
+
+## M10 — evidence matcher · v1.0.0 · threshold 0.50 · GATE PASSED (with a weakness — see below)
+
+Test set: 48 hand-written requirements × 5 candidate bullets (40 requirements with 1–2 supporting bullets, 8 with
+none). A row is correct when the top bullet is a supporting one, or when the system abstains on a row with none.
+Training: 5,000 synthetic pairs from a small competency table.
+
+| | overlap rule | model | deployed |
+|---|---|---|---|
+| correct | 45.8% | 68.8% | **68.8%** |
+| right bullet when one exists | 35.0% | 72.5% | 72.5% |
+| says "no evidence" when there is none | 100% | **50%** | 50% |
+
+**Weakness:** when no bullet supports a requirement, the model still proposes one for 4 of the 8 such rows, where
+the strict overlap rule never does. The match is shown as "possible related evidence", the status stays "verify"
+(never "demonstrated"), and the threshold needs a dev set. Used for: job-match requirements that name no skill.
+
+## M7 — parse confidence (entry level) · v1.0.0 · threshold 0.50 · GATE PASSED
+
+**Scope note:** the plan was whole-document parse confidence. The hand-written set has only 13 whole resumes, too
+few to judge it, so M7 is *entry-level*: given an entry header and what the fixed splitter produced, how likely is
+the split right? Whole-document confidence needs opted-in real resumes. Test set: the same 100 hand-written entry
+headers as M9; the label is whether the fixed splitter's role/organisation (or school/degree) equals the true
+answer — which it did for only **21 of 100** entries (the set is deliberately heavy on layouts the splitter fails
+on, so the failure rate is far higher than in real resumes). Training: 9,000 synthetic headers. Gate: AUC ≥ heuristic + 0.05.
+
+| | role-word heuristic (rules) | model |
+|---|---|---|
+| AUC | 56.3% | **99.0%** |
+| entries flagged "check this" | 10 of 100 | 80 of 100 |
+| of the 79 wrong parses, caught | 13% | 100% |
+| flags that were really wrong | 100% | 99% |
+
+Treat 99% with caution: the splitter fails in a regular, learnable way, and the test prevalence of failures is far
+above real life, so on real resumes the model would flag far fewer entries and its precision there is unmeasured.
+Used for: the import review's "Check these entries" note (never changes parsed values).

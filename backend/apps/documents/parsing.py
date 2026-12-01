@@ -292,20 +292,41 @@ ENTRY_FIELDS = {
 }
 
 
-def _model_entry(stype: str, head: list[str], item: dict, engines: Counter | None) -> None:
+def _review_entry(stype: str, head: list[str], item: dict, flags: list[str] | None) -> None:
+    """Flags an entry whose fixed split the in-house parse-confidence model (M7) doubts, so the import review can say
+    "check this one". Only ever adds a note; it never changes the parsed values."""
+    spec = ENTRY_FIELDS.get(stype)
+    if spec is None or flags is None or not any(h.strip() for h in head):
+        return
+    from apps.intelligence import ml_runtime
+
+    if ml_runtime.predictor("m7") is None:
+        return
+    kind = spec[0]
+    fields = (
+        {"role": item.get("role", ""), "org": item.get("organization", "")}
+        if kind == "exp"
+        else {"inst": item.get("institution", ""), "deg": item.get("degree", "")}
+    )
+    p = ml_runtime.safe_call("m7", lambda m: m.p_correct(kind, head[:2], fields))
+    if p is not None and p < ml_runtime.threshold("m7"):
+        flags.append(" / ".join(h.strip() for h in head[:2] if h.strip())[:80])
+
+
+def _model_entry(stype: str, head: list[str], item: dict, engines: Counter | None) -> bool:
     """Fills the entry's role/organisation/location (or institution/degree/field/location) from the in-house entry
     tagger (M9) where it is confident. Anything it leaves alone keeps the value the heading split produced."""
     spec = ENTRY_FIELDS.get(stype)
     if spec is None or engines is None or not any(h.strip() for h in head):
-        return
+        return False
     from apps.intelligence import ml_runtime
 
     if ml_runtime.predictor("m9") is None:
-        return
+        return False
     kind, mapping = spec
     found = ml_runtime.safe_call("m9", lambda p: p.fields(kind, head[:2]))
     if not found:
-        return
+        return False
     thr = ml_runtime.threshold("m9")
     changed = 0
     for field, key in mapping.items():
@@ -313,11 +334,21 @@ def _model_entry(stype: str, head: list[str], item: dict, engines: Counter | Non
         if value and conf >= thr and item.get(key) != value:
             item[key] = value[:200]
             changed += 1
+    loc = item.get("location", "")
+    if loc:  # a field the model was unsure about keeps the split's text, which may still end with the location
+        for key in ("institution", "organization"):
+            value = item.get(key, "")
+            tail = re.search(rf"\s*[|,—–-]\s*{re.escape(loc)}$", value)
+            if tail:
+                item[key] = value[: tail.start()]
     if changed:
         engines["m9"] += 1
+    return bool(changed)
 
 
-def _build_items(stype: str, lines: list[str], engines: Counter | None = None) -> list[dict]:
+def _build_items(
+    stype: str, lines: list[str], engines: Counter | None = None, flags: list[str] | None = None
+) -> list[dict]:
     items: list[dict] = []
     cur: dict | None = None
 
@@ -418,7 +449,8 @@ def _build_items(stype: str, lines: list[str], engines: Counter | None = None) -
                     "link": "",
                     "description": " ".join(it["bullets"]),
                 }
-        _model_entry(stype, head, item, engines)
+        if not _model_entry(stype, head, item, engines):
+            _review_entry(stype, head, item, flags)
         out.append(item)
     return [i for i in out if any(v for k, v in i.items() if k not in ("current",))][: C.MAX_ITEMS]
 
@@ -449,6 +481,7 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
 
     nonempty = [ln for ln in lines if ln.strip()]
     engines: Counter = Counter()
+    review_flags: list[str] = []
     for i, line in enumerate(nonempty):
         ctx = {
             "pos": round(i / max(1, len(nonempty) - 1), 3),
@@ -518,7 +551,7 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
         elif stype == "skills":
             sec["data"] = {"groups": _parse_skills(body)}
         else:
-            sec["data"] = {"items": _build_items(stype, body, engines)}
+            sec["data"] = {"items": _build_items(stype, body, engines, review_flags)}
         sections.append(sec)
         seen_types.add(stype)
 
@@ -565,6 +598,20 @@ def structure_resume(text: str) -> tuple[dict, float, list[dict]]:
                 f"Sections detected by Infyro's in-house section model (v{ml_runtime.versions().get('m1', '?')})",
                 f"{engines['model']} heading decision(s) came from the in-house model and {engines['rules']} from the "
                 "heading rules. Review the proposed sections before importing.",
+            )
+        )
+    if review_flags:
+        from apps.intelligence import ml_runtime
+
+        shown = "; ".join(f"“{f}”" for f in review_flags[:5])
+        warnings.append(
+            _w(
+                "entry_review",
+                "info",
+                "Check these entries",
+                f"The role and organisation (or school and degree) may be the wrong way round in: {shown}"
+                + (f" and {len(review_flags) - 5} more" if len(review_flags) > 5 else "")
+                + f". Flagged by Infyro's parse-confidence model (v{ml_runtime.versions().get('m7', '?')}); the other entries looked fine.",
             )
         )
     if engines["m9"]:

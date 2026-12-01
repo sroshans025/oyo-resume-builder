@@ -5,7 +5,7 @@ Training, evaluation and artefacts for the optional models used by AI Resume Bui
 
 ```bash
 pip install -r requirements-ml.txt   # training-only dependencies (scikit-learn, SciPy)
-python -m ml.train all               # train M1–M6 from scratch (deterministic)
+python -m ml.train all               # train M1–M13 from scratch (deterministic)
 python -m ml.evaluate                # compare with the rules; exit 1 if a gate fails
 ```
 

@@ -45,7 +45,7 @@ Layers are separated by module, not by service:
    object drives the browser preview and the ReportLab/python-docx renderers, so switching is lossless and exports
    match the preview. PDF fonts are resolved at runtime (DejaVu → Arial → bundled Vera) for Unicode coverage.
 5. **Rules first, models where they measurably help.** Health checks, job matching, parsing and the interview rubric
-   are rule-based and explainable. In-house models (M1–M6) may replace individual rule decisions only when
+   are rule-based and explainable. In-house models (M1–M13) may replace individual rule decisions only when
    `ML_ENABLED` is on, the model passed its evaluation gate on held-out hand-written data, and its confidence clears a
    threshold; otherwise the rule decides. Every finding, requirement and rubric records which engine decided, and each
    report records model versions.

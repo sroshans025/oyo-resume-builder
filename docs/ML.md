@@ -16,9 +16,15 @@ Measured results: [backend/ml/RESULTS.md](../backend/ml/RESULTS.md). Labelling: 
 | M4 | Skill embeddings | adds related-skill candidates in `match_resume` (only ever "verify") | document co-occurrence → PPMI → truncated SVD (LSA) | gate passed — see curated-subset caveat in RESULTS.md |
 | M5 | Bullet quality scorer | `health.check_clarity` weak-bullet / outcome checks | n-grams + layout, five heads (quality + 4 flags) | **gate failed — off** |
 | M6 | STAR detector | rubric Structure & Evidence regexes | sentence n-grams + position in answer | gate passed |
-| M7 | Parse-confidence model | `structure_resume` confidence formula | — | **not built**: needs correction data from opted-in users |
+| M7 | Parse confidence (entry level) | adds a "check this entry" note to the import review | shape n-grams + what the fixed split produced, logistic regression | gate passed — entry level only, see RESULTS.md |
+| M8 | Spelling checker | the fixed `COMMON_MISSPELLINGS` list in the health check and proofreader | in-house vocabulary, edit-distance candidates, character trigram model, logistic classifier | gate passed |
+| M9 | Entry tagger | the import parser's split on the first separator | token tagger with segment-aware features (as M3) | gate passed |
+| M10 | Evidence matcher | the word-overlap fallback for requirements that name no skill | overlap, tf-idf, character and learned-embedding similarity, logistic regression | gate passed — weak at saying "no evidence" |
+| M11 | Rewrite pattern picker | the writing assistant's keyword hints for which verb family to try first | n-grams, logistic regression | gate passed — threshold needs a dev set |
+| M12 | Answer specificity | the rubric's single filler-word regex | n-grams + dense cues, logistic regression | gate passed |
+| M13 | Role and level reader | (new) keyword rules for the level-fit note | two-head n-gram classifier (family, seniority) | gate passed |
 
-No model generates text. Summaries, bullet rewrites and cover letters come from the offline rule/template
+No model generates text. M11 only chooses which verb family the assistant's templates try first. Summaries, bullet rewrites and cover letters come from the offline rule/template
 assistant (`apps/intelligence/ai/offline.py`); all of its output passes the Pydantic schemas and `enforce_facts`.
 
 ## Architecture
@@ -58,7 +64,7 @@ records which models contributed. The UI shows "Scored by: Infyro models … / r
 | `ML_MODELS` | `gated` | `gated` (models whose recorded gate passed), `all`, or a list such as `m1,m6` |
 | `ML_ARTEFACT_DIR` | `backend/ml/artefacts` | where trained artefacts live |
 | `ML_DATA_DIR` | `~/.infyro-ml/data` | training data — outside the repository |
-| `ML_THRESHOLD_M1`…`M7` | 0.80, 0.75, 0.60, 0.55, 0.70, 0.60, 0.50 | per-model confidence thresholds |
+| `ML_THRESHOLD_M1`…`M13` | 0.80, 0.75, 0.60, 0.55, 0.70, 0.60, 0.50, 0.70, 0.60, 0.50, 0.50, 0.60, 0.60 | per-model confidence thresholds |
 
 ## Data
 
@@ -104,4 +110,7 @@ Thresholds were set before evaluation and were not tuned on the test sets.
 - M4: dilutes curated related-skill lists (86 % → 52 % precision on that subset); consider using it only where no
   curated list exists, validated on fresh data.
 - M5: failed its false-"strong" gate; needs non-numeric result examples and a dev set for its "strong" policy.
-- M7: needs parse-correction data (what users change in the import review) from opted-in users.
+- M7 is entry-level, not whole-document: whole-document parse confidence needs opted-in real resumes and what users change in the import review.
+- M10 proposes a bullet for half the requirements that have none; M11's default threshold wastes 38% of its confident answers; M2's needs a dev set. Thresholds should be set on a separate dev set, never on the test set.
+- M8's vocabulary is small (about 6,000 words): rarer misspellings of rarer words are missed (recall 69%).
+- A model that fails to improve on the rules at a later evaluation is switched off by the gate (`ML_MODELS=gated`); M5 already is.
