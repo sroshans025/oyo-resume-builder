@@ -1,0 +1,120 @@
+{"doc": "hand-0", "family": "software", "level": "senior", "source": "hand", "split": "test", "text": "Senior Backend Engineer. Eight years designing payment services in Go and Postgres."}
+{"doc": "hand-1", "family": "software", "level": "junior", "source": "hand", "split": "test", "text": "Junior front-end developer building React interfaces; first role after a coding bootcamp."}
+{"doc": "hand-2", "family": "software", "level": "intern", "source": "hand", "split": "test", "text": "Software engineering intern, summer placement working on a Django admin tool."}
+{"doc": "hand-3", "family": "software", "level": "lead", "source": "hand", "split": "test", "text": "Engineering manager leading two teams of backend developers across three time zones."}
+{"doc": "hand-4", "family": "software", "level": "mid", "source": "hand", "split": "test", "text": "Full stack developer with four years shipping features in TypeScript and Node."}
+{"doc": "hand-5", "family": "software", "level": "senior", "source": "hand", "split": "test", "text": "Staff engineer who owns the mobile release pipeline and mentors six developers."}
+{"doc": "hand-6", "family": "software", "level": "junior", "source": "hand", "split": "test", "text": "Graduate Android developer. Built a habit-tracking app in Kotlin for my final project."}
+{"doc": "hand-7", "family": "software", "level": "mid", "source": "hand", "split": "test", "text": "DevOps engineer maintaining Kubernetes clusters and CI pipelines for a fintech startup."}
+{"doc": "hand-8", "family": "software", "level": "lead", "source": "hand", "split": "test", "text": "Principal engineer setting architecture direction for the platform group."}
+{"doc": "hand-9", "family": "software", "level": "mid", "source": "hand", "split": "test", "text": "Embedded software engineer writing C firmware for industrial sensors, five years in."}
+{"doc": "hand-10", "family": "software", "level": "junior", "source": "hand", "split": "test", "text": "Associate developer maintaining a legacy Java billing system under senior guidance."}
+{"doc": "hand-11", "family": "software", "level": "lead", "source": "hand", "split": "test", "text": "Lead QA automation engineer with ten years of test framework design in Python."}
+{"doc": "hand-12", "family": "software", "level": "mid", "source": "hand", "split": "test", "text": "Site reliability engineer on call for a streaming service, three years experience."}
+{"doc": "hand-13", "family": "software", "level": "intern", "source": "hand", "split": "test", "text": "Placement student developer at a logistics firm, writing unit tests in C#."}
+{"doc": "hand-14", "family": "data", "level": "senior", "source": "hand", "split": "test", "text": "Senior data scientist building demand forecasting models for a national retailer."}
+{"doc": "hand-15", "family": "data", "level": "junior", "source": "hand", "split": "test", "text": "Junior data analyst writing SQL reports and Tableau dashboards for the sales team."}
+{"doc": "hand-16", "family": "data", "level": "mid", "source": "hand", "split": "test", "text": "Analytics engineer with three years modelling data in dbt and Snowflake."}
+{"doc": "hand-17", "family": "data", "level": "intern", "source": "hand", "split": "test", "text": "Data science intern applying scikit-learn to customer churn data over the summer."}
+{"doc": "hand-18", "family": "data", "level": "lead", "source": "hand", "split": "test", "text": "Head of data leading a team of analysts and machine learning engineers."}
+{"doc": "hand-19", "family": "data", "level": "mid", "source": "hand", "split": "test", "text": "Machine learning engineer deploying recommendation models to production, four years."}
+{"doc": "hand-20", "family": "data", "level": "junior", "source": "hand", "split": "test", "text": "Recent statistics graduate looking for a first role analysing survey data in R."}
+{"doc": "hand-21", "family": "data", "level": "senior", "source": "hand", "split": "test", "text": "Principal analyst responsible for the company's experimentation and A/B testing programme."}
+{"doc": "hand-22", "family": "data", "level": "mid", "source": "hand", "split": "test", "text": "Business intelligence developer who builds Power BI reports for finance and operations."}
+{"doc": "hand-23", "family": "data", "level": "senior", "source": "hand", "split": "test", "text": "Data engineer with nine years building Spark pipelines and warehouse schemas."}
+{"doc": "hand-24", "family": "data", "level": "junior", "source": "hand", "split": "test", "text": "Research assistant cleaning and visualising clinical datasets with Python and pandas."}
+{"doc": "hand-25", "family": "data", "level": "lead", "source": "hand", "split": "test", "text": "Analytics manager coordinating reporting across five regional teams."}
+{"doc": "hand-26", "family": "design", "level": "senior", "source": "hand", "split": "test", "text": "Senior product designer leading end-to-end design for a banking app."}
+{"doc": "hand-27", "family": "design", "level": "junior", "source": "hand", "split": "test", "text": "Junior graphic designer creating social media assets and brand collateral."}
+{"doc": "hand-28", "family": "design", "level": "mid", "source": "hand", "split": "test", "text": "UX researcher with four years running usability studies for B2B software."}
+{"doc": "hand-29", "family": "design", "level": "intern", "source": "hand", "split": "test", "text": "Design intern supporting the brand team with illustration and layout work."}
+{"doc": "hand-30", "family": "design", "level": "lead", "source": "hand", "split": "test", "text": "Design director managing a team of eight designers and researchers."}
+{"doc": "hand-31", "family": "design", "level": "mid", "source": "hand", "split": "test", "text": "Visual designer producing packaging and campaign artwork for consumer brands."}
+{"doc": "hand-32", "family": "design", "level": "junior", "source": "hand", "split": "test", "text": "Entry-level UI designer with a portfolio of mobile prototypes made in Figma."}
+{"doc": "hand-33", "family": "design", "level": "senior", "source": "hand", "split": "test", "text": "Senior UX designer who defines interaction patterns across the design system."}
+{"doc": "hand-34", "family": "design", "level": "mid", "source": "hand", "split": "test", "text": "Motion designer making product videos and animated explainers, five years in."}
+{"doc": "hand-35", "family": "design", "level": "lead", "source": "hand", "split": "test", "text": "Head of design building the studio's creative process and hiring plan."}
+{"doc": "hand-36", "family": "product", "level": "senior", "source": "hand", "split": "test", "text": "Senior product manager owning the roadmap for a logistics marketplace."}
+{"doc": "hand-37", "family": "product", "level": "junior", "source": "hand", "split": "test", "text": "Associate product manager writing user stories and triaging customer feedback."}
+{"doc": "hand-38", "family": "product", "level": "mid", "source": "hand", "split": "test", "text": "Product owner with three years running sprints and backlog for a SaaS platform."}
+{"doc": "hand-39", "family": "product", "level": "intern", "source": "hand", "split": "test", "text": "Product management intern researching competitors and drafting specs."}
+{"doc": "hand-40", "family": "product", "level": "lead", "source": "hand", "split": "test", "text": "Director of product responsible for strategy across three business lines."}
+{"doc": "hand-41", "family": "product", "level": "mid", "source": "hand", "split": "test", "text": "Technical program manager coordinating releases between engineering and support."}
+{"doc": "hand-42", "family": "product", "level": "lead", "source": "hand", "split": "test", "text": "Group product manager mentoring four PMs and setting quarterly goals."}
+{"doc": "hand-43", "family": "product", "level": "junior", "source": "hand", "split": "test", "text": "Business analyst turned product assistant documenting requirements for internal tools."}
+{"doc": "hand-44", "family": "product", "level": "mid", "source": "hand", "split": "test", "text": "Growth product manager running onboarding experiments to lift activation."}
+{"doc": "hand-45", "family": "product", "level": "senior", "source": "hand", "split": "test", "text": "Principal product manager defining the pricing model for the enterprise tier."}
+{"doc": "hand-46", "family": "marketing", "level": "senior", "source": "hand", "split": "test", "text": "Senior digital marketing manager with eight years in paid search and email."}
+{"doc": "hand-47", "family": "marketing", "level": "junior", "source": "hand", "split": "test", "text": "Junior content writer producing blog posts and newsletters for a travel company."}
+{"doc": "hand-48", "family": "marketing", "level": "mid", "source": "hand", "split": "test", "text": "SEO specialist improving organic traffic for e-commerce sites, four years."}
+{"doc": "hand-49", "family": "marketing", "level": "intern", "source": "hand", "split": "test", "text": "Marketing intern helping schedule social posts and report on engagement."}
+{"doc": "hand-50", "family": "marketing", "level": "lead", "source": "hand", "split": "test", "text": "Head of marketing leading brand, demand generation and a team of ten."}
+{"doc": "hand-51", "family": "marketing", "level": "mid", "source": "hand", "split": "test", "text": "Social media manager growing communities across Instagram and TikTok."}
+{"doc": "hand-52", "family": "marketing", "level": "junior", "source": "hand", "split": "test", "text": "Marketing assistant coordinating events and updating the CRM."}
+{"doc": "hand-53", "family": "marketing", "level": "senior", "source": "hand", "split": "test", "text": "Senior brand strategist shaping positioning for consumer launches."}
+{"doc": "hand-54", "family": "marketing", "level": "mid", "source": "hand", "split": "test", "text": "Communications officer writing press releases and managing media relations."}
+{"doc": "hand-55", "family": "marketing", "level": "lead", "source": "hand", "split": "test", "text": "Marketing director accountable for the annual budget and agency relationships."}
+{"doc": "hand-56", "family": "sales", "level": "senior", "source": "hand", "split": "test", "text": "Senior account executive closing six-figure enterprise software deals."}
+{"doc": "hand-57", "family": "sales", "level": "junior", "source": "hand", "split": "test", "text": "Sales development representative booking meetings through outbound calls and email."}
+{"doc": "hand-58", "family": "sales", "level": "mid", "source": "hand", "split": "test", "text": "Account manager with three years retaining mid-market customers."}
+{"doc": "hand-59", "family": "sales", "level": "intern", "source": "hand", "split": "test", "text": "Sales intern shadowing the account team and qualifying inbound leads."}
+{"doc": "hand-60", "family": "sales", "level": "lead", "source": "hand", "split": "test", "text": "Regional sales director managing quota for a team of fourteen."}
+{"doc": "hand-61", "family": "sales", "level": "mid", "source": "hand", "split": "test", "text": "Business development manager opening partnerships in the energy sector."}
+{"doc": "hand-62", "family": "sales", "level": "junior", "source": "hand", "split": "test", "text": "Retail sales associate with strong customer service and till experience."}
+{"doc": "hand-63", "family": "sales", "level": "senior", "source": "hand", "split": "test", "text": "Key account manager looking after the company's largest wholesale clients."}
+{"doc": "hand-64", "family": "sales", "level": "lead", "source": "hand", "split": "test", "text": "Head of customer success leading onboarding and renewals teams."}
+{"doc": "hand-65", "family": "sales", "level": "mid", "source": "hand", "split": "test", "text": "Inside sales executive hitting monthly targets selling medical supplies."}
+{"doc": "hand-66", "family": "finance", "level": "senior", "source": "hand", "split": "test", "text": "Senior financial analyst preparing forecasts and board reporting."}
+{"doc": "hand-67", "family": "finance", "level": "junior", "source": "hand", "split": "test", "text": "Junior accountant handling accounts payable and bank reconciliations."}
+{"doc": "hand-68", "family": "finance", "level": "mid", "source": "hand", "split": "test", "text": "Management accountant with four years of month-end close and budgeting."}
+{"doc": "hand-69", "family": "finance", "level": "intern", "source": "hand", "split": "test", "text": "Finance intern assisting with audit sampling and expense checks."}
+{"doc": "hand-70", "family": "finance", "level": "lead", "source": "hand", "split": "test", "text": "Finance manager overseeing payroll, treasury and a team of five."}
+{"doc": "hand-71", "family": "finance", "level": "mid", "source": "hand", "split": "test", "text": "Credit analyst assessing loan applications for small businesses."}
+{"doc": "hand-72", "family": "finance", "level": "senior", "source": "hand", "split": "test", "text": "Senior auditor leading statutory audits for listed clients."}
+{"doc": "hand-73", "family": "finance", "level": "junior", "source": "hand", "split": "test", "text": "Bookkeeper recording invoices and VAT returns for small firms."}
+{"doc": "hand-74", "family": "finance", "level": "lead", "source": "hand", "split": "test", "text": "Financial controller responsible for reporting, controls and the audit relationship."}
+{"doc": "hand-75", "family": "finance", "level": "mid", "source": "hand", "split": "test", "text": "Investment analyst building valuation models for equity research."}
+{"doc": "hand-76", "family": "operations", "level": "senior", "source": "hand", "split": "test", "text": "Senior operations manager improving warehouse throughput across two sites."}
+{"doc": "hand-77", "family": "operations", "level": "junior", "source": "hand", "split": "test", "text": "Logistics coordinator scheduling deliveries and tracking shipments."}
+{"doc": "hand-78", "family": "operations", "level": "mid", "source": "hand", "split": "test", "text": "Supply chain planner with three years managing inventory and suppliers."}
+{"doc": "hand-79", "family": "operations", "level": "intern", "source": "hand", "split": "test", "text": "Operations intern supporting procurement and supplier onboarding."}
+{"doc": "hand-80", "family": "operations", "level": "lead", "source": "hand", "split": "test", "text": "Head of operations leading fulfilment, quality and customer support."}
+{"doc": "hand-81", "family": "operations", "level": "mid", "source": "hand", "split": "test", "text": "Project manager delivering construction fit-outs on time and on budget."}
+{"doc": "hand-82", "family": "operations", "level": "junior", "source": "hand", "split": "test", "text": "Administrative assistant managing diaries, travel and office supplies."}
+{"doc": "hand-83", "family": "operations", "level": "senior", "source": "hand", "split": "test", "text": "Senior procurement specialist negotiating contracts with strategic suppliers."}
+{"doc": "hand-84", "family": "operations", "level": "lead", "source": "hand", "split": "test", "text": "Plant manager accountable for safety and output at a food factory."}
+{"doc": "hand-85", "family": "operations", "level": "mid", "source": "hand", "split": "test", "text": "Quality assurance inspector auditing production lines against ISO standards."}
+{"doc": "hand-86", "family": "people", "level": "senior", "source": "hand", "split": "test", "text": "Senior HR business partner advising directors on restructures and policy."}
+{"doc": "hand-87", "family": "people", "level": "junior", "source": "hand", "split": "test", "text": "HR assistant maintaining employee records and arranging interviews."}
+{"doc": "hand-88", "family": "people", "level": "mid", "source": "hand", "split": "test", "text": "Talent acquisition specialist filling technical roles, three years in agency and in house."}
+{"doc": "hand-89", "family": "people", "level": "intern", "source": "hand", "split": "test", "text": "Recruitment intern screening CVs and scheduling candidate calls."}
+{"doc": "hand-90", "family": "people", "level": "lead", "source": "hand", "split": "test", "text": "Head of people leading culture, reward and learning for 400 staff."}
+{"doc": "hand-91", "family": "people", "level": "mid", "source": "hand", "split": "test", "text": "Learning and development coordinator designing onboarding programmes."}
+{"doc": "hand-92", "family": "people", "level": "senior", "source": "hand", "split": "test", "text": "Senior recruiter running full-cycle hiring for engineering leaders."}
+{"doc": "hand-93", "family": "people", "level": "junior", "source": "hand", "split": "test", "text": "Payroll administrator processing monthly pay runs and benefit changes."}
+{"doc": "hand-94", "family": "healthcare", "level": "senior", "source": "hand", "split": "test", "text": "Senior staff nurse on a cardiac ward, twelve years of acute care experience."}
+{"doc": "hand-95", "family": "healthcare", "level": "junior", "source": "hand", "split": "test", "text": "Newly qualified nurse completing preceptorship on a surgical unit."}
+{"doc": "hand-96", "family": "healthcare", "level": "mid", "source": "hand", "split": "test", "text": "Physiotherapist treating musculoskeletal outpatients, five years in the NHS."}
+{"doc": "hand-97", "family": "healthcare", "level": "intern", "source": "hand", "split": "test", "text": "Medical student on clinical placement in general practice."}
+{"doc": "hand-98", "family": "healthcare", "level": "lead", "source": "hand", "split": "test", "text": "Ward manager responsible for staffing, safety and a team of thirty nurses."}
+{"doc": "hand-99", "family": "healthcare", "level": "mid", "source": "hand", "split": "test", "text": "Pharmacist dispensing and advising patients in a community pharmacy."}
+{"doc": "hand-100", "family": "healthcare", "level": "junior", "source": "hand", "split": "test", "text": "Healthcare assistant supporting patients with daily care and observations."}
+{"doc": "hand-101", "family": "healthcare", "level": "senior", "source": "hand", "split": "test", "text": "Consultant radiographer reporting on CT and MRI scans."}
+{"doc": "hand-102", "family": "healthcare", "level": "mid", "source": "hand", "split": "test", "text": "Dental hygienist with three years in a busy private practice."}
+{"doc": "hand-103", "family": "healthcare", "level": "lead", "source": "hand", "split": "test", "text": "Clinical lead for mental health services across the borough."}
+{"doc": "hand-104", "family": "education", "level": "senior", "source": "hand", "split": "test", "text": "Senior teacher of mathematics and head of year, ten years in secondary schools."}
+{"doc": "hand-105", "family": "education", "level": "junior", "source": "hand", "split": "test", "text": "Newly qualified primary teacher with a strong record in phonics."}
+{"doc": "hand-106", "family": "education", "level": "mid", "source": "hand", "split": "test", "text": "Secondary science teacher with four years planning practical lessons."}
+{"doc": "hand-107", "family": "education", "level": "intern", "source": "hand", "split": "test", "text": "Teaching assistant placement supporting reading groups in a Year 2 class."}
+{"doc": "hand-108", "family": "education", "level": "lead", "source": "hand", "split": "test", "text": "Headteacher leading a primary school of 350 pupils."}
+{"doc": "hand-109", "family": "education", "level": "mid", "source": "hand", "split": "test", "text": "University lecturer in economics teaching undergraduate modules."}
+{"doc": "hand-110", "family": "education", "level": "junior", "source": "hand", "split": "test", "text": "Private tutor preparing students for GCSE English and maths."}
+{"doc": "hand-111", "family": "education", "level": "lead", "source": "hand", "split": "test", "text": "Head of department for modern languages managing six teachers."}
+{"doc": "hand-112", "family": "other", "level": "junior", "source": "hand", "split": "test", "text": "Barista and shift supervisor in a busy city centre cafe."}
+{"doc": "hand-113", "family": "other", "level": "mid", "source": "hand", "split": "test", "text": "Chef de partie preparing menus and training commis chefs."}
+{"doc": "hand-114", "family": "other", "level": "senior", "source": "hand", "split": "test", "text": "Senior electrician with fifteen years in commercial installations."}
+{"doc": "hand-115", "family": "other", "level": "intern", "source": "hand", "split": "test", "text": "Work experience placement at a local solicitors' office."}
+{"doc": "hand-116", "family": "other", "level": "lead", "source": "hand", "split": "test", "text": "Restaurant general manager running a team of forty."}
+{"doc": "hand-117", "family": "other", "level": "mid", "source": "hand", "split": "test", "text": "Paralegal drafting contracts and managing case files for a property team."}
+{"doc": "hand-118", "family": "other", "level": "junior", "source": "hand", "split": "test", "text": "Warehouse operative picking and packing orders accurately."}
+{"doc": "hand-119", "family": "other", "level": "senior", "source": "hand", "split": "test", "text": "Senior legal counsel advising on commercial contracts and compliance."}

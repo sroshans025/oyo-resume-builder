@@ -598,8 +598,12 @@ def match_resume(content: dict, jd: dict) -> dict:
     total_w = sum(WEIGHTS[r["kind"]] for r in results)
     score = round(100 * sum(WEIGHTS[r["kind"]] * POINTS[r["status"]] for r in results) / total_w) if total_w else None
     counts = Counter(r["status"] for r in results)
+    from . import rolelevel
+
+    role_fit = rolelevel.level_fit(content, jd)
     return {
         "match_score": score,
+        "role_fit": role_fit,
         "requirements": results,
         "counts": {k: counts.get(k, 0) for k in STATUS_LABELS},
         "experience_months": months,
@@ -609,6 +613,7 @@ def match_resume(content: dict, jd: dict) -> dict:
         "model_versions": {
             **{k: v for k, v in (jd.get("engine") or {}).items() if v},
             **({"m4": ml_runtime.versions().get("m4", "?")} if m4_used else {}),
+            **({"m13": ml_runtime.versions().get("m13", "?")} if role_fit and role_fit["uses_model"] else {}),
         },
     }
 

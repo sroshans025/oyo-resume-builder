@@ -208,6 +208,9 @@ function MatchReport({ r }: { r: Report }) {
           {r.summary?.jd_warnings?.map((w: string) => <Callout key={w} tone="info">{w}</Callout>)}
         </aside>
         <div className="min-w-0 space-y-5">
+          {r.summary?.role_fit?.note && (
+            <Callout tone="info" title={r.summary.role_fit.fit === "aligned" ? "Level fit" : "Level fit: worth a look"}>{r.summary.role_fit.note}</Callout>
+          )}
           <Callout tone="info" title="A missing keyword isn't a missing skill">
             “Not found” only means we couldn't find evidence in this resume's text. Add evidence only for skills you genuinely have; treat real gaps as learning goals.
           </Callout>

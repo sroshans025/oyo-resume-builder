@@ -221,6 +221,7 @@ class ReportViewSet(
                     "formula": result["formula"],
                     "counts": result["counts"],
                     "experience_months": result["experience_months"],
+                    "role_fit": result.get("role_fit"),
                     "disclaimer": health.DISCLAIMER,
                     "jd_warnings": jd.parsed.get("warnings", []),
                     "distinction_supported": jd.parsed.get("distinction_supported", False),

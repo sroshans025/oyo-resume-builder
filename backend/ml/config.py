@@ -40,8 +40,30 @@ MODELS = {
     "m5": ModelSpec("m5", "bullet_scorer", "Bullet quality scorer", "bullet -> weak/ok/strong + flags"),
     "m6": ModelSpec("m6", "star_detector", "STAR detector", "sentence -> situation/task/action/result/none"),
     "m7": ModelSpec("m7", "parse_confidence", "Parse-confidence model", "parser features -> P(correct)"),
+    "m8": ModelSpec("m8", "spelling_checker", "Spelling checker", "word -> typo or valid (+ suggestion)"),
+    "m9": ModelSpec(
+        "m9", "entity_tagger", "Entry entity tagger", "header tokens -> title/company/location/degree/school"
+    ),
+    "m10": ModelSpec("m10", "evidence_matcher", "Evidence matcher", "requirement + bullet -> P(bullet supports it)"),
+    "m11": ModelSpec("m11", "rewrite_bank", "Rewrite pattern picker", "weak bullet -> rewrite pattern"),
+    "m12": ModelSpec("m12", "answer_specificity", "Answer specificity", "answer sentence -> specific / vague / filler"),
+    "m13": ModelSpec("m13", "role_level", "Role and level reader", "headline -> role family + seniority"),
 }
 
 # Default confidence thresholds (overridable at runtime via ML_THRESHOLD_Mx). Evaluation scores the deployed
 # behaviour: the model's answer when its confidence is at or above the threshold, the rules otherwise.
-DEFAULT_THRESHOLDS = {"m1": 0.8, "m2": 0.75, "m3": 0.6, "m4": 0.55, "m5": 0.7, "m6": 0.6, "m7": 0.5}
+DEFAULT_THRESHOLDS = {
+    "m1": 0.8,
+    "m2": 0.75,
+    "m3": 0.6,
+    "m4": 0.55,
+    "m5": 0.7,
+    "m6": 0.6,
+    "m7": 0.5,
+    "m8": 0.7,
+    "m9": 0.6,
+    "m10": 0.5,
+    "m11": 0.5,
+    "m12": 0.6,
+    "m13": 0.6,
+}
