@@ -9,8 +9,6 @@ ml/config.py (HAND_WEIGHT) after cross-validation, and can be overridden for exp
 
 from __future__ import annotations
 
-import re
-
 from .config import HAND_WEIGHT
 
 OVERRIDE: dict[str, list[dict]] | None = None  # cross-validation: key -> dev-format rows to train on
@@ -95,6 +93,3 @@ def hand_training_rows(key: str) -> list[dict]:
         return []
     base = to_training_rows(key, rows)
     return [dict(r, doc=f"{r.get('doc', 'hand')}#{k}") for k in range(max(1, w)) for r in base]
-
-
-_ = re  # (kept for clarity when extending conversions)

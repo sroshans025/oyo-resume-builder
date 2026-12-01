@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Infyro AI Resume API
+  title: AI Resume Builder API (Infyro)
   version: 1.0.0
   description: REST API for resumes, analysis, job matching, applications, interview
     practice and career planning.
@@ -1430,6 +1430,18 @@ paths:
       - dashboard
       security:
       - sessionAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/examples/:
+    get:
+      operationId: examples_retrieve
+      summary: Example resumes for common professions (public)
+      tags:
+      - examples
+      security:
+      - sessionAuth: []
+      - {}
       responses:
         '200':
           description: No response body
@@ -3580,6 +3592,66 @@ paths:
               schema:
                 $ref: '#/components/schemas/ResumeList'
           description: ''
+  /api/resumes/{id}/keywords/:
+    post:
+      operationId: resumes_keywords_create
+      description: Scopes every query to request.user and stamps owner on create.
+      summary: Quick keyword match between the saved draft and a pasted job description
+        (nothing stored)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this resume.
+        required: true
+      tags:
+      - resumes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KeywordsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/KeywordsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/KeywordsRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeList'
+          description: ''
+  /api/resumes/{id}/score/:
+    get:
+      operationId: resumes_score_retrieve
+      description: Scopes every query to request.user and stamps owner on create.
+      summary: Live quality score, ATS checks and completeness for the saved draft
+        (nothing stored)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this resume.
+        required: true
+      tags:
+      - resumes
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeList'
+          description: ''
   /api/resumes/{id}/versions/:
     get:
       operationId: resumes_versions_list
@@ -3715,6 +3787,34 @@ paths:
       - sessionAuth: []
       responses:
         '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeDetail'
+          description: ''
+  /api/resumes/from-example/:
+    post:
+      operationId: resumes_from_example_create
+      description: Scopes every query to request.user and stamps owner on create.
+      summary: Create a resume from an example (your name and email replace the example's)
+      tags:
+      - resumes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FromExampleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FromExampleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FromExampleRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '201':
           content:
             application/json:
               schema:
@@ -3917,6 +4017,24 @@ paths:
         required: true
       security:
       - sessionAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/shared/{token}/pdf/:
+    get:
+      operationId: shared_pdf_retrieve
+      summary: Download a shared resume as PDF (only when the owner allowed downloads)
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+        required: true
+      tags:
+      - shared
+      security:
+      - sessionAuth: []
+      - {}
       responses:
         '200':
           description: No response body
@@ -4972,6 +5090,26 @@ components:
       description: |-
         * `pdf` - pdf
         * `docx` - docx
+    FromExampleRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          default: ''
+          maxLength: 120
+        template:
+          oneOf:
+          - type: string
+            default: ''
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+      required:
+      - slug
     GeneratedFile:
       type: object
       properties:
@@ -5393,6 +5531,15 @@ components:
           maxLength: 30000
       required:
       - text
+    KeywordsRequest:
+      type: object
+      properties:
+        job_description:
+          type: string
+          minLength: 40
+          maxLength: 20000
+      required:
+      - job_description
     Kind43dEnum:
       enum:
       - health
@@ -6509,6 +6656,10 @@ components:
           type: boolean
         ai_consent:
           type: boolean
+        ml_training_consent:
+          type: boolean
+          description: User opted in to letting a de-identified copy of their content
+            train Infyro's in-house models.
         show_contact_in_shares:
           type: boolean
         notify_in_app:
@@ -6567,6 +6718,10 @@ components:
           maxItems: 200
     PatchedResumeListRequest:
       type: object
+      description: |-
+        List/update representation. Pass context {"with_content": True} to embed
+        content (used for thumbnails); expects the queryset annotations and the
+        sections prefetch from ResumeViewSet.get_queryset to avoid N+1 queries.
       properties:
         title:
           type: string
@@ -6578,6 +6733,7 @@ components:
         template:
           type: string
           minLength: 1
+        design: {}
         status:
           $ref: '#/components/schemas/Status1afEnum'
     PatchedShareGrantRequest:
@@ -6597,9 +6753,12 @@ components:
           $ref: '#/components/schemas/ScopeEnum'
         include_contact:
           type: boolean
+        allow_download:
+          type: boolean
+          description: Let viewers download the resume as a PDF.
         expires_in_days:
           type: integer
-          maximum: 30
+          maximum: 365
           minimum: 1
           writeOnly: true
           default: 7
@@ -6828,6 +6987,15 @@ components:
           format: date-time
           readOnly: true
           nullable: true
+        ml_training_consent:
+          type: boolean
+          description: User opted in to letting a de-identified copy of their content
+            train Infyro's in-house models.
+        ml_training_consent_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
         show_contact_in_shares:
           type: boolean
         notify_in_app:
@@ -6859,6 +7027,7 @@ components:
       required:
       - ai_consent_at
       - completion
+      - ml_training_consent_at
       - updated_at
     ProfileRequest:
       type: object
@@ -6910,6 +7079,10 @@ components:
           type: boolean
         ai_consent:
           type: boolean
+        ml_training_consent:
+          type: boolean
+          description: User opted in to letting a de-identified copy of their content
+            train Infyro's in-house models.
         show_contact_in_shares:
           type: boolean
         notify_in_app:
@@ -7117,6 +7290,8 @@ components:
         rules_version:
           type: string
           maxLength: 20
+        model_versions:
+          description: 'In-house model versions that contributed, e.g. {''m2'': ''1.0.0''}.'
       required:
       - created_at
       - finding_count
@@ -7216,6 +7391,10 @@ components:
       - title
     ResumeDetail:
       type: object
+      description: |-
+        List/update representation. Pass context {"with_content": True} to embed
+        content (used for thumbnails); expects the queryset annotations and the
+        sections prefetch from ResumeViewSet.get_queryset to avoid N+1 queries.
       properties:
         id:
           type: integer
@@ -7228,6 +7407,11 @@ components:
           maxLength: 120
         template:
           type: string
+        design: {}
+        style:
+          type: object
+          additionalProperties: {}
+          readOnly: true
         status:
           $ref: '#/components/schemas/Status1afEnum'
         source:
@@ -7249,6 +7433,10 @@ components:
           readOnly: true
         latest_score:
           type: string
+          readOnly: true
+        completion:
+          type: object
+          additionalProperties: {}
           readOnly: true
         created_at:
           type: string
@@ -7262,6 +7450,7 @@ components:
           type: string
           readOnly: true
       required:
+      - completion
       - content
       - copied_from
       - created_at
@@ -7271,11 +7460,16 @@ components:
       - revision
       - section_count
       - source
+      - style
       - template
       - title
       - updated_at
     ResumeList:
       type: object
+      description: |-
+        List/update representation. Pass context {"with_content": True} to embed
+        content (used for thumbnails); expects the queryset annotations and the
+        sections prefetch from ResumeViewSet.get_queryset to avoid N+1 queries.
       properties:
         id:
           type: integer
@@ -7288,6 +7482,11 @@ components:
           maxLength: 120
         template:
           type: string
+        design: {}
+        style:
+          type: object
+          additionalProperties: {}
+          readOnly: true
         status:
           $ref: '#/components/schemas/Status1afEnum'
         source:
@@ -7310,6 +7509,10 @@ components:
         latest_score:
           type: string
           readOnly: true
+        completion:
+          type: object
+          additionalProperties: {}
+          readOnly: true
         created_at:
           type: string
           format: date-time
@@ -7319,6 +7522,7 @@ components:
           format: date-time
           readOnly: true
       required:
+      - completion
       - copied_from
       - created_at
       - id
@@ -7327,11 +7531,16 @@ components:
       - revision
       - section_count
       - source
+      - style
       - template
       - title
       - updated_at
     ResumeListRequest:
       type: object
+      description: |-
+        List/update representation. Pass context {"with_content": True} to embed
+        content (used for thumbnails); expects the queryset annotations and the
+        sections prefetch from ResumeViewSet.get_queryset to avoid N+1 queries.
       properties:
         title:
           type: string
@@ -7343,6 +7552,7 @@ components:
         template:
           type: string
           minLength: 1
+        design: {}
         status:
           $ref: '#/components/schemas/Status1afEnum'
       required:
@@ -7474,6 +7684,9 @@ components:
           $ref: '#/components/schemas/ScopeEnum'
         include_contact:
           type: boolean
+        allow_download:
+          type: boolean
+          description: Let viewers download the resume as a PDF.
         expires_at:
           type: string
           format: date-time
@@ -7533,9 +7746,12 @@ components:
           $ref: '#/components/schemas/ScopeEnum'
         include_contact:
           type: boolean
+        allow_download:
+          type: boolean
+          description: Let viewers download the resume as a PDF.
         expires_in_days:
           type: integer
-          maximum: 30
+          maximum: 365
           minimum: 1
           writeOnly: true
           default: 7
@@ -7710,11 +7926,15 @@ components:
           type: string
         ats_notes:
           type: string
-        style: {}
+        style:
+          type: object
+          additionalProperties: {}
+          readOnly: true
       required:
       - description
       - name
       - slug
+      - style
     TextRequestRequest:
       type: object
       properties:
@@ -7981,6 +8201,7 @@ components:
             pattern: ^[-a-zA-Z0-9_]+$
           - type: string
             maxLength: 0
+        design: {}
         created_at:
           type: string
           format: date-time
@@ -8019,6 +8240,7 @@ components:
             pattern: ^[-a-zA-Z0-9_]+$
           - type: string
             maxLength: 0
+        design: {}
         created_at:
           type: string
           format: date-time
