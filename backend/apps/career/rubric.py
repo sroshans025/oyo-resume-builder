@@ -62,8 +62,14 @@ def _model_star(sentences: list[str]) -> tuple[dict, int, dict] | None:
         labelled.append({"text": sentence[:200], "label": label, "engine": engine})
         if label in star:
             star[label] = True
+        # One sentence can carry two STAR elements ("When I was an intern, my task was to…"), but the model gives it one
+        # label. An explicit task or outcome phrase is strong evidence on its own, so it still counts.
+        if TASK.search(sentence):
+            star["task"] = True
+        if RESULT.search(sentence):
+            star["result"] = True
         if label == "action" and re.search(r"\bI\b", sentence):
-            i_actions += 1
+            i_actions += max(1, len(ACTION.findall(sentence)))  # "I profiled…, I added… and I rewrote…" is three
     engine = ml_runtime.decision("m6", 1.0).as_dict() if used_model else {"engine": "rules"}
     if used_model:
         engine.pop("confidence", None)

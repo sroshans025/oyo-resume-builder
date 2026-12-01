@@ -87,3 +87,45 @@ def test_training_is_deterministic(m1_dir, tmp_path):
     again = train_one("m1", scale=0.3, out=tmp_path)
     first = json.loads((m1_dir / "section_classifier" / "meta.json").read_text())
     assert again["sha256"] == first["sha256"]
+
+
+STANDARD_RESUME = """PRIYA SHARMA
+Data Analyst
+priya.sharma@example.com | +91 98765 43210
+
+SUMMARY
+Data analyst with experience in SQL and Power BI dashboards.
+
+EXPERIENCE
+Data Analyst Intern | Northwind Retail
+Jan 2024 - Jun 2024
+• Built Power BI dashboards for weekly sales reporting
+• Wrote SQL queries to clean 2 years of order data
+
+EDUCATION
+B.Tech Computer Science, Anna University
+2020 - 2024
+
+SKILLS
+Python, SQL, Power BI, Excel
+"""
+
+
+def test_a_standard_heading_is_never_dropped_by_the_model(ml_on):
+    """Regression: with the model on, "SKILLS" (an exact synonym) was read as body text and the section vanished."""
+    content, _conf, _warnings = structure_resume(STANDARD_RESUME)
+    types = {s["type"] for s in content["sections"]}
+    assert {"summary", "experience", "education", "skills"} <= types
+
+
+def test_decide_label_policy():
+    from ml.models.m1_section import decide_label
+
+    assert decide_label("skills", "none", 0.99, 0.8) == "skills"  # model may not remove an exact match
+    assert decide_label("summary", "experience", 0.99, 0.8) == "summary"  # nor relabel one
+    assert decide_label("none", "projects", 0.9, 0.8) == "projects"  # but may add a heading the rules miss
+    assert decide_label("none", "projects", 0.5, 0.8) == "none"  # when it is confident
+    # ...and never out of body text: the line after a heading, a comma list, or a sentence
+    assert decide_label("none", "skills", 0.99, 0.8, "Python, SQL, Power BI", False) == "none"
+    assert decide_label("none", "skills", 0.99, 0.8, "Python", True) == "none"
+    assert decide_label("none", "summary", 0.99, 0.8, "Data analyst with SQL experience.", False) == "none"

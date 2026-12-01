@@ -25,7 +25,7 @@ export default function Interview() {
       {q.isLoading ? <SkeletonCards /> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.data!.results.length === 0 ? (
         <EmptyState icon={<MessagesSquare className="size-6" />} title="Start practising" description="Pick a saved job description and resume to generate likely questions, then answer in your own words." action={<Button onClick={() => setOpen(true)} icon={<Plus className="size-4" />}>New session</Button>} />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {q.data!.results.map((s) => (
             <div key={s.id} className="card relative p-5 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
               <div className="flex items-start gap-3">

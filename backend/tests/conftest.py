@@ -1,4 +1,5 @@
 import io
+import os
 
 import pytest
 from django.core.cache import cache
@@ -20,6 +21,10 @@ def _isolation(settings, tmp_path):
         },
     }
     settings.AI_PROVIDER = "offline"
+    # Rule behaviour is tested with models off. `TEST_WITH_ML=1 pytest` runs the whole suite with every model that passed
+    # its gate enabled (needs trained artefacts; tests that assert exact rule output may then differ by design).
+    settings.ML_ENABLED = os.environ.get("TEST_WITH_ML") == "1"
+    settings.ML_MODELS = "gated"
     settings.CELERY_TASK_ALWAYS_EAGER = True
     cache.clear()  # resets throttle counters and AI quotas between tests
     yield

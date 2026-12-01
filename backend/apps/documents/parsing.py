@@ -254,9 +254,19 @@ def heading_type(line: str, ctx: dict | None = None, engines: Counter | None = N
 
         res = ml_runtime.safe_call("m1", lambda p: p.classify(line, ctx))
         if res is not None and res[1] >= ml_runtime.threshold("m1"):
-            label = None if res[0] == "none" else res[0]
+            from ml.models.m1_section import decide_label
+
+            decided = decide_label(
+                rule or "none",
+                res[0],
+                res[1],
+                ml_runtime.threshold("m1"),
+                line,
+                bool(rule_heading_type(ctx.get("prev") or "")),
+            )
+            label = None if decided == "none" else decided
             if engines is not None and (label or rule):
-                engines["model"] += 1
+                engines["model" if label != rule else "rules"] += 1
             return label
     if engines is not None and rule:
         engines["rules"] += 1

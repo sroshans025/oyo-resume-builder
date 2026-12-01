@@ -111,6 +111,29 @@ def train(rows: list[dict], seed: int):
     return arrays, {**meta, "version": VERSION, "labels": LABELS}
 
 
+def decide_label(
+    rule: str, label: str, conf: float, threshold: float, line: str = "", prev_is_heading: bool = False
+) -> str:
+    """Deployed policy for one line ("none" = not a heading). An exact match on a known heading ("SKILLS", "Summary")
+    is final: the model may not remove it or relabel it. Where the rules see nothing, a confident model may add a
+    heading (unusual wording, letter-spaced or noisy PDF text) — but never out of body text: not on the line right after
+    a heading (that line is the section's content, and a heading with no content would be discarded), and not on a
+    comma-separated list or a full sentence. Used at runtime and in the evaluation, so both measure the same thing."""
+    if rule != "none":
+        return rule
+    if conf < threshold or label == "none":
+        return "none"
+    if prev_is_heading or line.count(",") >= 2 or line.rstrip().endswith((".", "!", "?")):
+        return "none"
+    return label
+
+
+def decide_row(row: dict, rule: str, label: str, conf: float, threshold: float) -> str:
+    from apps.documents.parsing import rule_heading_type
+
+    return decide_label(rule, label, conf, threshold, row["text"], bool(rule_heading_type(row.get("prev") or "")))
+
+
 def baseline(row: dict) -> str:
     from apps.documents.parsing import heading_type
 

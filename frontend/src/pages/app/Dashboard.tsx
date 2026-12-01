@@ -94,7 +94,7 @@ export default function Dashboard() {
       </header>
 
       {/* Quick actions */}
-      <section className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {[
           { to: "/app/resumes?new=1", icon: FilePlus2, title: "Blank resume", text: "Guided sections, live preview" },
           { to: "/app/examples", icon: Library, title: "From an example", text: "9 professions to adapt" },
@@ -158,8 +158,8 @@ export default function Dashboard() {
       {!d ? (
         <div className="grid gap-4 lg:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-48 rounded-lg" />)}</div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-3">
-          <div className="space-y-5 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div className="min-w-0 space-y-5 lg:col-span-2">
             {d.next_actions.length > 0 && (
               <Card className="overflow-hidden">
                 <CardHeader title="Suggested next steps" description="Based on your saved work — nothing here happens automatically." />
@@ -205,7 +205,7 @@ export default function Dashboard() {
             </Card>
           </div>
 
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5">
             {d.profile.completion.percent < 100 && (
               <Card className="p-5">
                 <div className="flex items-baseline justify-between">

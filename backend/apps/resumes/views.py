@@ -281,7 +281,9 @@ class ResumeViewSet(OwnedViewSetMixin, viewsets.ModelViewSet):
         def load(ref):
             if ref in (None, "", "draft"):
                 return resume.get_content(), "Current draft"
-            v = resume.versions.filter(pk=ref).first()
+            if not str(ref).isdigit():  # "abc", "1.5", "-1": not a version id
+                return None, None
+            v = resume.versions.filter(pk=int(ref)).first()
             if v is None:
                 return None, None
             return v.content, f"Version {v.number}"

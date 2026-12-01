@@ -80,7 +80,7 @@ def main():
 
         step("Landing page")
         page.goto(args.base + "/")
-        expect(page.get_by_role("heading", name=re.compile("A resume that reads well"))).to_be_visible()
+        expect(page.get_by_role("heading", name=re.compile("Write a resume that gets read"))).to_be_visible()
         shot("01-home", full=True)
         for path in ["/features", "/pricing", "/about", "/templates", "/privacy", "/does-not-exist"]:
             page.goto(args.base + path)

@@ -96,7 +96,13 @@ def score_rows(module, pred, meta: dict, rows: list[dict], thr: float) -> dict:
     truth = [r["label"] for r in rows]
     rules = [module.baseline(r) for r in rows]
     model = [module.predict_row(pred, r) for r in rows]
-    deployed = [lab if conf >= thr else rule for (lab, conf), rule in zip(model, rules, strict=True)]
+    decide = getattr(module, "decide_row", None)  # a model may define its own deployed policy
+    if decide:
+        deployed = [
+            decide(row, rule, lab, conf, thr) for row, (lab, conf), rule in zip(rows, model, rules, strict=True)
+        ]
+    else:
+        deployed = [lab if conf >= thr else rule for (lab, conf), rule in zip(model, rules, strict=True)]
     return {
         "rules": classification(truth, rules, labels),
         "model": classification(truth, [m[0] for m in model], labels),
