@@ -194,7 +194,7 @@ export interface RubricCriterion { key: string; label: string; score: number; no
 export interface Answer {
   id: number; question: number; text: string; star: Record<string, string>;
   rubric: { criteria: RubricCriterion[]; total: number; max: number; star_detected: Record<string, boolean>;
-    engine?: { engine: "model" | "rules"; model?: string; version?: string };
+    engine?: { engine: "model" | "rules"; model?: string; version?: string; also?: Record<string, string> };
     needs_concrete_example: boolean; follow_ups: string[]; disclaimer: string };
   feedback: { summary: string; strengths: string[]; improvements: string[]; follow_ups: string[]; mode: string; provider: string;
     notice: { code: string; message: string } | null };

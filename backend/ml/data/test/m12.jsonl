@@ -1,0 +1,164 @@
+{"doc": "hand-0", "label": "specific", "source": "hand", "split": "test", "text": "I rebuilt the rota in a shared spreadsheet so each of the twelve nurses had two fixed weekends off."}
+{"doc": "hand-1", "label": "specific", "source": "hand", "split": "test", "text": "We moved the nightly backup from a cron script to a managed job, and restores dropped from forty minutes to six."}
+{"doc": "hand-2", "label": "specific", "source": "hand", "split": "test", "text": "I interviewed eight customers who had cancelled and found that five of them never saw the export feature."}
+{"doc": "hand-3", "label": "specific", "source": "hand", "split": "test", "text": "I wrote the migration script in Python, ran it against a copy of production, and fixed three encoding bugs before go-live."}
+{"doc": "hand-4", "label": "specific", "source": "hand", "split": "test", "text": "The supplier had shipped the wrong fabric, so I called their account manager and arranged a replacement delivery by Friday."}
+{"doc": "hand-5", "label": "specific", "source": "hand", "split": "test", "text": "I trained four new starters on the till system and shadowed each of them for their first two shifts."}
+{"doc": "hand-6", "label": "specific", "source": "hand", "split": "test", "text": "After the audit flagged duplicate invoices, I added a check on supplier and amount that caught eleven duplicates in the first month."}
+{"doc": "hand-7", "label": "specific", "source": "hand", "split": "test", "text": "I proposed splitting the monolith along billing and onboarding, then led the first extraction over two sprints."}
+{"doc": "hand-8", "label": "specific", "source": "hand", "split": "test", "text": "I measured how long each step of the returns process took and found the courier label step alone took two days."}
+{"doc": "hand-9", "label": "specific", "source": "hand", "split": "test", "text": "I reorganised the stockroom by delivery day, which cut picking errors from roughly one in thirty orders to one in ninety."}
+{"doc": "hand-10", "label": "specific", "source": "hand", "split": "test", "text": "I asked my manager to move the deadline, showing her the testing plan and the two risks we could not cover."}
+{"doc": "hand-11", "label": "specific", "source": "hand", "split": "test", "text": "I drafted a one-page guide for the front desk and tested it with three receptionists before sending it to all branches."}
+{"doc": "hand-12", "label": "specific", "source": "hand", "split": "test", "text": "Our churn dashboard double counted paused accounts, so I rewrote the SQL view and reconciled it against finance's numbers."}
+{"doc": "hand-13", "label": "specific", "source": "hand", "split": "test", "text": "I volunteered to cover the Saturday clinic and rearranged my own appointments so that no patient was cancelled."}
+{"doc": "hand-14", "label": "specific", "source": "hand", "split": "test", "text": "I negotiated a six percent discount by agreeing to a two-year contract with the printer."}
+{"doc": "hand-15", "label": "specific", "source": "hand", "split": "test", "text": "The pilot ran in the Leeds store for six weeks, and I collected feedback from each shift lead every Friday."}
+{"doc": "hand-16", "label": "specific", "source": "hand", "split": "test", "text": "I replaced the manual copy and paste with a script that pulls the report from the API and emails it at seven each morning."}
+{"doc": "hand-17", "label": "specific", "source": "hand", "split": "test", "text": "I sat with the angry customer for half an hour, walked through her bill line by line, and refunded the charge we had made twice."}
+{"doc": "hand-18", "label": "specific", "source": "hand", "split": "test", "text": "I split the fifty-page policy into a one-page checklist and a reference appendix, and the team started using the checklist the next week."}
+{"doc": "hand-19", "label": "specific", "source": "hand", "split": "test", "text": "I built a lookup table of postcodes to depots so dispatch no longer had to search the old PDF."}
+{"doc": "hand-20", "label": "specific", "source": "hand", "split": "test", "text": "I led the retrospective, grouped the complaints into three themes, and we agreed two changes to the release checklist."}
+{"doc": "hand-21", "label": "specific", "source": "hand", "split": "test", "text": "I noticed the conversion rate fell after we changed the button colour, so I reverted it and ran a proper A/B test."}
+{"doc": "hand-22", "label": "specific", "source": "hand", "split": "test", "text": "I gave the new analyst a small reporting task first, reviewed it with her, and then handed over the monthly forecast."}
+{"doc": "hand-23", "label": "specific", "source": "hand", "split": "test", "text": "I contacted the three vendors who missed the deadline and agreed new delivery dates in writing."}
+{"doc": "hand-24", "label": "specific", "source": "hand", "split": "test", "text": "I wrote unit tests for the payment module until coverage reached eighty percent and then added a pipeline check to keep it there."}
+{"doc": "hand-25", "label": "specific", "source": "hand", "split": "test", "text": "I booked the venue, sent invitations to ninety guests, and kept a spreadsheet of dietary requirements for the caterer."}
+{"doc": "hand-26", "label": "specific", "source": "hand", "split": "test", "text": "The classroom had no working projector, so I printed the slides as handouts and ran the lesson as a group discussion."}
+{"doc": "hand-27", "label": "specific", "source": "hand", "split": "test", "text": "I kept the project to budget by dropping two optional features and telling the sponsor why in a short email."}
+{"doc": "hand-28", "label": "specific", "source": "hand", "split": "test", "text": "I learned the basics of Tableau in a weekend and rebuilt the sales report the following Monday."}
+{"doc": "hand-29", "label": "specific", "source": "hand", "split": "test", "text": "I mapped every handover in the patient discharge process and found that the pharmacy was never told the discharge time."}
+{"doc": "hand-30", "label": "specific", "source": "hand", "split": "test", "text": "I wrote to the council with the photographs and the reference number, and they repaired the pavement within two weeks."}
+{"doc": "hand-31", "label": "specific", "source": "hand", "split": "test", "text": "I changed our onboarding email from a long welcome note to three short messages, and replies to the first one doubled."}
+{"doc": "hand-32", "label": "specific", "source": "hand", "split": "test", "text": "I paired with the junior developer for an hour each day for a month until she could ship a change on her own."}
+{"doc": "hand-33", "label": "specific", "source": "hand", "split": "test", "text": "I checked the figures against the original invoices and found a transposed digit that had overstated the total by nine hundred pounds."}
+{"doc": "hand-34", "label": "specific", "source": "hand", "split": "test", "text": "I proposed trialling a four-hour support rota change and tracked response times in a simple table before and after."}
+{"doc": "hand-35", "label": "specific", "source": "hand", "split": "test", "text": "I stayed late on Thursday to repack the pallet myself after the courier damaged it, so the order still left on time."}
+{"doc": "hand-36", "label": "specific", "source": "hand", "split": "test", "text": "I made a checklist for opening the shop, laminated it, and taped it by the till."}
+{"doc": "hand-37", "label": "specific", "source": "hand", "split": "test", "text": "I explained the risk to the director with a single chart showing delays by supplier and she approved the extra stock."}
+{"doc": "hand-38", "label": "specific", "source": "hand", "split": "test", "text": "I translated the manual into Spanish for the two new colleagues and checked the wording with a native speaker."}
+{"doc": "hand-39", "label": "specific", "source": "hand", "split": "test", "text": "I removed our dependency on the old reporting tool by exporting its data to Postgres and rewriting the five reports in SQL."}
+{"doc": "hand-40", "label": "specific", "source": "hand", "split": "test", "text": "I asked the team for one blocker each in the morning meeting and followed up on every one by lunchtime."}
+{"doc": "hand-41", "label": "vague", "source": "hand", "split": "test", "text": "I am a hard worker and a quick learner."}
+{"doc": "hand-42", "label": "vague", "source": "hand", "split": "test", "text": "It went really well in the end."}
+{"doc": "hand-43", "label": "vague", "source": "hand", "split": "test", "text": "I always try to give one hundred percent."}
+{"doc": "hand-44", "label": "vague", "source": "hand", "split": "test", "text": "We worked together as a team to get it done."}
+{"doc": "hand-45", "label": "vague", "source": "hand", "split": "test", "text": "That experience taught me a lot."}
+{"doc": "hand-46", "label": "vague", "source": "hand", "split": "test", "text": "I have strong communication skills and get on with everyone."}
+{"doc": "hand-47", "label": "vague", "source": "hand", "split": "test", "text": "I think communication is very important in any role."}
+{"doc": "hand-48", "label": "vague", "source": "hand", "split": "test", "text": "The project was a big success for the company."}
+{"doc": "hand-49", "label": "vague", "source": "hand", "split": "test", "text": "I am passionate about delivering great customer service."}
+{"doc": "hand-50", "label": "vague", "source": "hand", "split": "test", "text": "Everyone was happy with the outcome."}
+{"doc": "hand-51", "label": "vague", "source": "hand", "split": "test", "text": "I like to take initiative and think outside the box."}
+{"doc": "hand-52", "label": "vague", "source": "hand", "split": "test", "text": "I just try to stay positive and keep going when things get hard."}
+{"doc": "hand-53", "label": "vague", "source": "hand", "split": "test", "text": "We had some challenges but we overcame them."}
+{"doc": "hand-54", "label": "vague", "source": "hand", "split": "test", "text": "I believe in leading by example."}
+{"doc": "hand-55", "label": "vague", "source": "hand", "split": "test", "text": "I handled it professionally and things improved."}
+{"doc": "hand-56", "label": "vague", "source": "hand", "split": "test", "text": "I am a people person and enjoy working with others."}
+{"doc": "hand-57", "label": "vague", "source": "hand", "split": "test", "text": "It was a very busy period but I managed."}
+{"doc": "hand-58", "label": "vague", "source": "hand", "split": "test", "text": "I have a lot of experience in this area."}
+{"doc": "hand-59", "label": "vague", "source": "hand", "split": "test", "text": "The team really appreciated my help."}
+{"doc": "hand-60", "label": "vague", "source": "hand", "split": "test", "text": "I worked on a number of different projects over the years."}
+{"doc": "hand-61", "label": "vague", "source": "hand", "split": "test", "text": "I always make sure the work is done to a high standard."}
+{"doc": "hand-62", "label": "vague", "source": "hand", "split": "test", "text": "My manager said I did a great job."}
+{"doc": "hand-63", "label": "vague", "source": "hand", "split": "test", "text": "I enjoy new challenges and learning new things."}
+{"doc": "hand-64", "label": "vague", "source": "hand", "split": "test", "text": "There were a few problems, but we sorted them out."}
+{"doc": "hand-65", "label": "vague", "source": "hand", "split": "test", "text": "I think it is important to be organised and flexible."}
+{"doc": "hand-66", "label": "vague", "source": "hand", "split": "test", "text": "I do whatever it takes to get the job done."}
+{"doc": "hand-67", "label": "vague", "source": "hand", "split": "test", "text": "It was a good learning experience for me."}
+{"doc": "hand-68", "label": "vague", "source": "hand", "split": "test", "text": "I got along well with the other departments."}
+{"doc": "hand-69", "label": "vague", "source": "hand", "split": "test", "text": "The results were very positive overall."}
+{"doc": "hand-70", "label": "vague", "source": "hand", "split": "test", "text": "I have always been good with people and numbers."}
+{"doc": "hand-71", "label": "vague", "source": "hand", "split": "test", "text": "I tend to stay calm under pressure."}
+{"doc": "hand-72", "label": "vague", "source": "hand", "split": "test", "text": "I was involved in a lot of the day to day tasks."}
+{"doc": "hand-73", "label": "vague", "source": "hand", "split": "test", "text": "I make a real difference wherever I work."}
+{"doc": "hand-74", "label": "vague", "source": "hand", "split": "test", "text": "We improved things a lot over that year."}
+{"doc": "hand-75", "label": "vague", "source": "hand", "split": "test", "text": "I would say my main strength is being reliable."}
+{"doc": "hand-76", "label": "vague", "source": "hand", "split": "test", "text": "I gave it my all and it paid off."}
+{"doc": "hand-77", "label": "vague", "source": "hand", "split": "test", "text": "The customers were generally satisfied."}
+{"doc": "hand-78", "label": "vague", "source": "hand", "split": "test", "text": "I worked at Tesco for five years and enjoyed it."}
+{"doc": "hand-79", "label": "vague", "source": "hand", "split": "test", "text": "I put a lot of effort into the final report."}
+{"doc": "hand-80", "label": "vague", "source": "hand", "split": "test", "text": "Things got better after that."}
+{"doc": "hand-81", "label": "vague", "source": "hand", "split": "test", "text": "I am always looking for ways to improve."}
+{"doc": "hand-82", "label": "vague", "source": "hand", "split": "test", "text": "It was a team effort and everyone played their part."}
+{"doc": "hand-83", "label": "vague", "source": "hand", "split": "test", "text": "I have good attention to detail."}
+{"doc": "hand-84", "label": "vague", "source": "hand", "split": "test", "text": "I can adapt to most situations quickly."}
+{"doc": "hand-85", "label": "filler", "source": "hand", "split": "test", "text": "Um, so basically, yeah, it was kind of a thing that we had to sort out."}
+{"doc": "hand-86", "label": "filler", "source": "hand", "split": "test", "text": "You know, like, it was sort of busy and stuff was going on."}
+{"doc": "hand-87", "label": "filler", "source": "hand", "split": "test", "text": "So, uh, I guess, basically, what happened was, like, things."}
+{"doc": "hand-88", "label": "filler", "source": "hand", "split": "test", "text": "Well, actually, it is hard to say, you know, because it was kind of complicated."}
+{"doc": "hand-89", "label": "filler", "source": "hand", "split": "test", "text": "Um, let me think, yeah, so, basically, hmm."}
+{"doc": "hand-90", "label": "filler", "source": "hand", "split": "test", "text": "I mean, like, it was just one of those things, you know what I mean?"}
+{"doc": "hand-91", "label": "filler", "source": "hand", "split": "test", "text": "Uh, so, yeah, so basically we did, like, a bunch of stuff."}
+{"doc": "hand-92", "label": "filler", "source": "hand", "split": "test", "text": "Sort of, kind of, I would say it was, um, fine I suppose."}
+{"doc": "hand-93", "label": "filler", "source": "hand", "split": "test", "text": "So, yeah, that is basically, like, about it really."}
+{"doc": "hand-94", "label": "filler", "source": "hand", "split": "test", "text": "And then, you know, stuff happened and, um, we carried on."}
+{"doc": "hand-95", "label": "filler", "source": "hand", "split": "test", "text": "Basically it was, like, a lot of things going on at the same time, you know."}
+{"doc": "hand-96", "label": "filler", "source": "hand", "split": "test", "text": "Er, well, it depends, sort of, on how you look at it, basically."}
+{"doc": "hand-97", "label": "filler", "source": "hand", "split": "test", "text": "Um, I am not sure how to say this, but, like, it was kind of a big deal."}
+{"doc": "hand-98", "label": "filler", "source": "hand", "split": "test", "text": "So, I mean, there was this thing, and, uh, we just, you know, did it."}
+{"doc": "hand-99", "label": "filler", "source": "hand", "split": "test", "text": "Right, so, basically, yeah, no, it was fine, you know."}
+{"doc": "hand-100", "label": "filler", "source": "hand", "split": "test", "text": "Like, honestly, um, it was just, basically, a lot, you know."}
+{"doc": "hand-101", "label": "filler", "source": "hand", "split": "test", "text": "Well, I suppose, actually, it was sort of okay, kind of."}
+{"doc": "hand-102", "label": "filler", "source": "hand", "split": "test", "text": "Hmm, so, um, what was the question again, anyway, yeah."}
+{"doc": "hand-103", "label": "filler", "source": "hand", "split": "test", "text": "It was, like, you know, one of those days where, um, everything just, like, happened."}
+{"doc": "hand-104", "label": "filler", "source": "hand", "split": "test", "text": "So yeah, basically, sort of, that was it, I guess."}
+{"doc": "hand-105", "label": "filler", "source": "hand", "split": "test", "text": "Uh, there were, like, loads of things, and, you know, whatever."}
+{"doc": "hand-106", "label": "filler", "source": "hand", "split": "test", "text": "And, um, yeah, so, we basically just, like, got on with it."}
+{"doc": "hand-107", "label": "filler", "source": "hand", "split": "test", "text": "I mean, kind of, sort of, you could say it worked, basically."}
+{"doc": "hand-108", "label": "filler", "source": "hand", "split": "test", "text": "So, yeah, um, it was, like, whatever, you know, normal stuff."}
+{"doc": "hand-109", "label": "filler", "source": "hand", "split": "test", "text": "Actually, basically, to be honest, like, it was sort of a mess, you know."}
+{"doc": "hand-110", "label": "filler", "source": "hand", "split": "test", "text": "Um, well, uh, it is kind of hard to explain, really."}
+{"doc": "hand-111", "label": "filler", "source": "hand", "split": "test", "text": "So, like, the thing was, um, there was this other thing."}
+{"doc": "hand-112", "label": "filler", "source": "hand", "split": "test", "text": "You know, like, we just did the usual things, and, yeah."}
+{"doc": "hand-113", "label": "filler", "source": "hand", "split": "test", "text": "Uh, I think, maybe, basically, it was sort of fine."}
+{"doc": "hand-114", "label": "filler", "source": "hand", "split": "test", "text": "Basically, um, I guess you could say, like, we managed."}
+{"doc": "hand-115", "label": "filler", "source": "hand", "split": "test", "text": "So, yeah, so, um, anyway, that is, like, what happened."}
+{"doc": "hand-116", "label": "filler", "source": "hand", "split": "test", "text": "It was, uh, you know, kind of a, like, a whole thing."}
+{"doc": "hand-117", "label": "filler", "source": "hand", "split": "test", "text": "Well, um, basically, there were just, like, a few bits and pieces."}
+{"doc": "hand-118", "label": "filler", "source": "hand", "split": "test", "text": "So, I mean, it was, you know, sort of what it was, basically."}
+{"doc": "hand-119", "label": "filler", "source": "hand", "split": "test", "text": "Er, so, um, yeah, kind of, I do not really know, stuff."}
+{"doc": "hand-120", "label": "filler", "source": "hand", "split": "test", "text": "And basically, like, yeah, we just, um, did what we could."}
+{"doc": "hand-121", "label": "filler", "source": "hand", "split": "test", "text": "Um, so, like, honestly, it was kind of just, you know, normal."}
+{"doc": "hand-122", "label": "filler", "source": "hand", "split": "test", "text": "I guess, sort of, that is, um, basically everything."}
+{"doc": "hand-123", "label": "filler", "source": "hand", "split": "test", "text": "Right, so, uh, yeah, and then, like, things just, you know, worked out."}
+{"doc": "hand-124", "label": "filler", "source": "hand", "split": "test", "text": "Well, you know, it was, like, sort of one of those, um, situations."}
+{"doc": "hand-125", "label": "filler", "source": "hand", "split": "test", "text": "So, basically, uh, we kind of, you know, did stuff, and that was it."}
+{"doc": "hand-126", "label": "filler", "source": "hand", "split": "test", "text": "Um, yeah, actually, no, so, like, it was, basically, fine, I guess."}
+{"doc": "hand-127", "label": "filler", "source": "hand", "split": "test", "text": "It was, like, basically just, um, a lot of, you know, things and stuff."}
+{"doc": "hand-128", "label": "specific", "source": "hand", "split": "test", "text": "Honestly I just rewrote the whole intake form in Word and sent it to the three clinics."}
+{"doc": "hand-129", "label": "specific", "source": "hand", "split": "test", "text": "So I built a macro that matched the invoices to purchase orders, and the matching rate went up a lot."}
+{"doc": "hand-130", "label": "specific", "source": "hand", "split": "test", "text": "The new rota, which I drafted with the ward sister, started in March."}
+{"doc": "hand-131", "label": "specific", "source": "hand", "split": "test", "text": "My part was the data cleaning, using regular expressions on the address field."}
+{"doc": "hand-132", "label": "specific", "source": "hand", "split": "test", "text": "Basically I called every supplier on the list and asked for their lead times."}
+{"doc": "hand-133", "label": "specific", "source": "hand", "split": "test", "text": "Sam and I split the work: he took the API and I took the tests."}
+{"doc": "hand-134", "label": "specific", "source": "hand", "split": "test", "text": "I checked our spend against the contract and found we were paying for forty unused licences."}
+{"doc": "hand-135", "label": "specific", "source": "hand", "split": "test", "text": "Rather than hire, I retrained two warehouse staff on the new scanner."}
+{"doc": "hand-136", "label": "specific", "source": "hand", "split": "test", "text": "I used to dread the monthly close, so I wrote a checklist and walked the team through it."}
+{"doc": "hand-137", "label": "specific", "source": "hand", "split": "test", "text": "We ran the survey in January and the clear message was that the app was slow on Android."}
+{"doc": "hand-138", "label": "specific", "source": "hand", "split": "test", "text": "I took the Friday shift for a month so that Ravi could attend his course."}
+{"doc": "hand-139", "label": "specific", "source": "hand", "split": "test", "text": "The fix was a one-line change to the cache key, which I found by reading the logs."}
+{"doc": "hand-140", "label": "vague", "source": "hand", "split": "test", "text": "I have ten years of experience managing teams and I enjoy it."}
+{"doc": "hand-141", "label": "vague", "source": "hand", "split": "test", "text": "At Barclays I handled many different customer queries every day."}
+{"doc": "hand-142", "label": "vague", "source": "hand", "split": "test", "text": "In 2019 I was promoted because I worked very hard."}
+{"doc": "hand-143", "label": "vague", "source": "hand", "split": "test", "text": "I worked on the London project and it was a great success."}
+{"doc": "hand-144", "label": "vague", "source": "hand", "split": "test", "text": "I really believe that good communication solves most problems, in my experience."}
+{"doc": "hand-145", "label": "vague", "source": "hand", "split": "test", "text": "I worked at Amazon for 3 years and it was a great experience."}
+{"doc": "hand-146", "label": "vague", "source": "hand", "split": "test", "text": "During my time at Google I learned a huge amount."}
+{"doc": "hand-147", "label": "vague", "source": "hand", "split": "test", "text": "I have 5 years of experience and I am very passionate about the work."}
+{"doc": "hand-148", "label": "vague", "source": "hand", "split": "test", "text": "In 2020 things were difficult but we got through it as a team."}
+{"doc": "hand-149", "label": "vague", "source": "hand", "split": "test", "text": "I was at the Leeds branch and everyone was lovely to work with."}
+{"doc": "hand-150", "label": "vague", "source": "hand", "split": "test", "text": "At Deloitte I did a lot of different tasks."}
+{"doc": "hand-151", "label": "vague", "source": "hand", "split": "test", "text": "I think my background in retail gives me a good foundation for most things."}
+{"doc": "hand-152", "label": "filler", "source": "hand", "split": "test", "text": "So, um, I think, you know, it was, like, a mix of, kind of, various things."}
+{"doc": "hand-153", "label": "filler", "source": "hand", "split": "test", "text": "I mean, basically, it was the whole, like, you know, project thing."}
+{"doc": "hand-154", "label": "filler", "source": "hand", "split": "test", "text": "Well, um, yeah, so the, uh, the report, or whatever, was, like, due."}
+{"doc": "hand-155", "label": "filler", "source": "hand", "split": "test", "text": "Actually, to be honest, I guess I did, like, basically all of it, sort of."}
+{"doc": "hand-156", "label": "filler", "source": "hand", "split": "test", "text": "It was, um, a lot of, like, various bits, you know, and, uh, pieces."}
+{"doc": "hand-157", "label": "filler", "source": "hand", "split": "test", "text": "So, yeah, we, like, kind of, sort of, did the thing with the, um, customers."}
+{"doc": "hand-158", "label": "filler", "source": "hand", "split": "test", "text": "Um, yeah, so, the thing with the, like, the team was, you know, sort of ongoing."}
+{"doc": "hand-159", "label": "filler", "source": "hand", "split": "test", "text": "I mean, it was, like, basically fine, um, in general, you know, overall."}
+{"doc": "hand-160", "label": "filler", "source": "hand", "split": "test", "text": "So, uh, we had this, like, project, and, um, yeah, it was, you know, a project."}
+{"doc": "hand-161", "label": "filler", "source": "hand", "split": "test", "text": "Honestly, like, I would say, um, it was sort of, kind of, you know, a process."}
+{"doc": "hand-162", "label": "filler", "source": "hand", "split": "test", "text": "Well, so, basically, the, uh, the situation was, like, you know, a situation."}
+{"doc": "hand-163", "label": "filler", "source": "hand", "split": "test", "text": "Um, right, so, I think, like, we just, you know, kind of, did our bit."}

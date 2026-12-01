@@ -7,6 +7,7 @@ This is practice guidance only — not a prediction of any hiring decision."""
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 STOP = set(
     "a an and or the of to in for with on at by from as is are was were be been i my me we our you your it this that "
@@ -70,6 +71,31 @@ def _model_star(sentences: list[str]) -> tuple[dict, int, dict] | None:
     return star, i_actions, {**engine, "sentences": labelled}
 
 
+def _model_specificity(sentences: list[str]) -> dict | None:
+    """Per-sentence specific/vague/filler readings from the in-house model (M12), falling back to the rubric's own
+    filler regex and a simple specificity rule sentence by sentence. None when M12 is unavailable or never confident."""
+    from apps.intelligence import ml_runtime
+
+    pred = ml_runtime.predictor("m12")
+    if pred is None or not sentences:
+        return None
+    from ml.models.m12_specificity import rule_label
+
+    thr = ml_runtime.threshold("m12")
+    counts: Counter = Counter()
+    used = 0
+    for sentence in sentences:
+        res = ml_runtime.safe_call("m12", lambda p, s=sentence: p.label(s))
+        if res is not None and res[1] >= thr:
+            counts[res[0]] += 1
+            used += 1
+        else:
+            counts[rule_label(sentence)] += 1
+    if not used:
+        return None
+    return {"counts": dict(counts), "used": used, "version": ml_runtime.versions().get("m12", "?")}
+
+
 def score_answer(question: str, answer: str, focus_terms: list[str] | None = None) -> dict:
     words = _words(answer)
     n = len(words)
@@ -130,13 +156,17 @@ def score_answer(question: str, answer: str, focus_terms: list[str] | None = Non
     )
 
     avg = n / max(1, len(sentences))
-    fillers = len(FILLER.findall(answer))
+    spec = _model_specificity(sentences)
+    fillers = spec["counts"].get("filler", 0) if spec else len(FILLER.findall(answer))
+    vague = spec["counts"].get("vague", 0) if spec else 0
     clarity = 5
     if avg > 30:
         clarity -= 2
     elif avg > 24:
         clarity -= 1
     clarity -= min(2, fillers)
+    if vague >= max(2, len(sentences) // 2):
+        clarity -= 1
     if n < 15:
         clarity = min(clarity, 2)
     criteria.append(
@@ -144,8 +174,11 @@ def score_answer(question: str, answer: str, focus_terms: list[str] | None = Non
             "key": "clarity",
             "label": "Clarity",
             "score": max(1, clarity),
-            "note": f"Average sentence length {round(avg)} words; {fillers} filler phrase(s).",
-            "tip": "Use shorter sentences and remove filler words.",
+            "note": f"Average sentence length {round(avg)} words; {fillers} filler "
+            + ("sentence(s)" if spec else "phrase(s)")
+            + (f"; {vague} sentence(s) read as vague." if spec else "."),
+            "tip": "Use shorter sentences and remove filler words."
+            + (" Swap general claims for one concrete detail." if vague else ""),
         }
     )
 
@@ -175,6 +208,10 @@ def score_answer(question: str, answer: str, focus_terms: list[str] | None = Non
         follow_ups.append("Can you give a specific example of a time you did this?")
     if i_actions and "we" in words and words.count("we") > words.count("i"):
         follow_ups.append("What was your personal contribution, as opposed to the team's?")
+    if vague >= 2:
+        follow_ups.append("Which sentence could become a concrete example: what you did, with what, and what changed?")
+    if spec:
+        engine = {**engine, "also": {"m12": spec["version"]}}
     return {
         "criteria": criteria,
         "total": sum(c["score"] for c in criteria),

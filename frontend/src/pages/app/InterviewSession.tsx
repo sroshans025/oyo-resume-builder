@@ -156,7 +156,7 @@ function Feedback({ a }: { a: Answer }) {
           {a.feedback.improvements.length > 0 && <div><p className="font-semibold text-warning">To improve</p><ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-2">{a.feedback.improvements.map((x) => <li key={x}>{x}</li>)}</ul></div>}
         </div>
         {r.follow_ups.length > 0 && <div><p className="font-semibold">Likely follow-up questions</p><ul className="mt-1.5 list-disc space-y-1 pl-5 text-fg-2">{r.follow_ups.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-        <ScoredBy models={r.engine?.engine === "model" && r.engine.model ? { [r.engine.model]: r.engine.version ?? "?" } : null} />
+        <ScoredBy models={r.engine?.engine === "model" && r.engine.model ? { [r.engine.model]: r.engine.version ?? "?", ...(r.engine.also ?? {}) } : r.engine?.also ?? null} />
         <p className="text-xs text-muted">{r.disclaimer}</p>
       </div>
     </div>

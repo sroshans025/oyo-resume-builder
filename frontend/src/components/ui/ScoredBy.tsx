@@ -7,6 +7,13 @@ const MODEL_NAMES: Record<string, string> = {
   m4: "skill embeddings",
   m5: "bullet scorer",
   m6: "STAR detector",
+  m7: "parse-confidence model",
+  m8: "spelling checker",
+  m9: "entry tagger",
+  m10: "evidence matcher",
+  m11: "rewrite picker",
+  m12: "answer specificity model",
+  m13: "role reader",
 };
 
 /**
