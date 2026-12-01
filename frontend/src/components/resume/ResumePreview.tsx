@@ -30,8 +30,9 @@ const MUTED = "#475569";
 
 export const DEFAULT_STYLE: TemplateStyle = {
   font: "sans", accent: "#1f2937", heading: "caps-rule", density: "comfortable", align: "left", name_size: 22,
-  header: "stacked", date_align: "inline", font_scale: 1, page_size: "a4",
+  header: "stacked", date_align: "inline", font_scale: 1, page_size: "a4", name_case: "normal", bullet: "dot",
 };
+const BULLETS = { dot: "•", dash: "–", square: "▪" } as const;
 
 export function withDefaults(style?: Partial<TemplateStyle> | null): TemplateStyle {
   return { ...DEFAULT_STYLE, ...(style ?? {}) } as TemplateStyle;
@@ -108,7 +109,9 @@ export function ResumeDocument({
   const band = style.header === "band";
   const split = style.header === "split";
   const center = style.align === "center" && style.header === "stacked";
-  const ruled = style.heading !== "bold";
+  const tinted = style.heading === "tint";
+  const ruled = style.heading !== "bold" && !tinted;
+  const upperHeadings = style.heading !== "bold" && style.heading !== "underline";
   const fontFamily = FONTS[style.font] ?? FONTS.sans;
   const p = content.personal;
   const contact = [
@@ -121,7 +124,7 @@ export function ResumeDocument({
   const sz = (pt: number) => pt * PT;
 
   const name = (
-    <h1 style={{ fontSize: sz(nameSize), lineHeight: 1.2, fontWeight: 700, color: band ? "#fff" : INK, letterSpacing: 0 }}>
+    <h1 style={{ fontSize: sz(nameSize), lineHeight: 1.2, fontWeight: 700, color: band ? "#fff" : INK, letterSpacing: 0, textTransform: style.name_case === "upper" ? "uppercase" : undefined }}>
       {p.full_name || <span style={{ color: band ? "rgba(255,255,255,.6)" : "#cbd5e1" }}>Your name</span>}
     </h1>
   );
@@ -165,6 +168,7 @@ export function ResumeDocument({
         {name}
         {headline}
         {contactLine}
+        {style.header === "rule" && <div style={{ height: 2.2 * PT, background: style.accent, marginTop: sz(7) }} />}
       </div>
     );
   }
@@ -190,13 +194,14 @@ export function ResumeDocument({
           <h2
             style={{
               fontWeight: 700,
-              color: ruled ? style.accent : INK,
+              color: style.heading === "bold" ? INK : style.accent,
               fontSize: sz(base + 1),
               lineHeight: `${sz(lead + 1)}px`,
-              paddingTop: sz(m.sectionGap),
-              marginBottom: ruled ? sz(2) : sz(3),
+              ...(tinted
+                ? { marginTop: sz(m.sectionGap + 3), padding: `${sz(2)}px ${sz(4)}px`, background: mix(style.accent, "#ffffff", 0.88), marginBottom: sz(5) }
+                : { paddingTop: sz(m.sectionGap), marginBottom: ruled ? sz(2) : sz(3) }),
               letterSpacing: 0,
-              textTransform: ruled ? "uppercase" : undefined,
+              textTransform: upperHeadings ? "uppercase" : undefined,
               breakAfter: "avoid",
             }}
           >
@@ -205,20 +210,20 @@ export function ResumeDocument({
           {ruled && (
             <div
               style={{
-                height: (style.heading === "accent-bar" ? 1.4 : 0.6) * PT,
+                height: (({ "accent-bar": 1.4, underline: 0.9 } as Record<string, number>)[style.heading] ?? 0.6) * PT,
                 background: style.accent,
                 margin: `${sz(1)}px 0 ${sz(4)}px`,
               }}
             />
           )}
-          <SectionBody section={s} gap={sz(m.itemGap * scale)} rightDates={style.date_align === "right"} bullet={sz(base)} />
+          <SectionBody section={s} gap={sz(m.itemGap * scale)} rightDates={style.date_align === "right"} bullet={sz(base)} glyph={BULLETS[style.bullet] ?? "•"} />
         </section>
       ))}
     </article>
   );
 }
 
-function SectionBody({ section: s, gap, rightDates, bullet }: { section: Section; gap: number; rightDates: boolean; bullet: number }) {
+function SectionBody({ section: s, gap, rightDates, bullet, glyph }: { section: Section; gap: number; rightDates: boolean; bullet: number; glyph: string }) {
   if (s.type === "summary" || s.type === "custom") return <p className="whitespace-pre-line">{s.data.text}</p>;
   if (s.type === "skills")
     return (
@@ -257,7 +262,7 @@ function SectionBody({ section: s, gap, rightDates, bullet }: { section: Section
                 {bullets.map((b: string, i: number) => (
                   <li key={i} className="relative" style={{ listStyle: "none" }}>
                     <span className="absolute" style={{ left: -11 * PT, fontSize: bullet }} aria-hidden>
-                      •
+                      {glyph}
                     </span>
                     {b}
                   </li>

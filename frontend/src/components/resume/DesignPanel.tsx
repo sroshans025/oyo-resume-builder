@@ -165,6 +165,7 @@ export function DesignPanel({
               { value: "stacked", label: "Stacked", hint: "Name, headline and contact on separate lines" },
               { value: "split", label: "Split", hint: "Name left, contact details right" },
               { value: "band", label: "Banner", hint: "Colour banner behind your name" },
+              { value: "rule", label: "Rule", hint: "A heavy colour rule under the header" },
             ]}
           />
           {style.header === "stacked" && (
@@ -181,8 +182,20 @@ export function DesignPanel({
               { value: "caps-rule", label: "Rule" },
               { value: "accent-bar", label: "Bar" },
               { value: "small-caps", label: "Caps" },
+              { value: "tint", label: "Band", hint: "Tinted band behind each heading" },
+              { value: "underline", label: "Underline" },
               { value: "bold", label: "Plain" },
             ]}
+          />
+        </Row>
+
+        <Row label="Name and bullets">
+          <Segmented label="Name style" value={style.name_case} onChange={(v) => set("name_case", v)} options={[{ value: "normal", label: "Name" }, { value: "upper", label: "NAME" }]} />
+          <Segmented
+            label="Bullet style"
+            value={style.bullet}
+            onChange={(v) => set("bullet", v)}
+            options={[{ value: "dot", label: "• Dot" }, { value: "dash", label: "– Dash" }, { value: "square", label: "▪ Square" }]}
           />
         </Row>
 

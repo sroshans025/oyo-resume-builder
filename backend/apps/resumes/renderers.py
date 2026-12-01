@@ -114,6 +114,7 @@ DENSITY = {
     "spacious": Metrics(base=10.6, leading=1.45, margin_mm=19, section_gap=15, item_gap=8),
 }
 PAGE_SIZES = {"a4": A4, "letter": LETTER}
+BULLET_GLYPHS = {"dot": "•", "dash": "–", "square": "▪"}
 
 
 def full_style(style: dict | None) -> dict:
@@ -184,6 +185,12 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
     width = pagesize[0] - 2 * margin
     on_band = header_mode == "band"
     name_size = style["name_size"] * (float(style.get("font_scale") or 1.0) ** 0.5)
+    tinted = heading_mode == "tint"
+    upper_headings = heading_mode in ("caps-rule", "accent-bar", "small-caps", "tint")
+    ruled = heading_mode in ("caps-rule", "accent-bar", "small-caps", "underline")
+    bullet_glyph = BULLET_GLYPHS.get(style["bullet"], "•")
+    if bullet_glyph == "▪" and regular in ("Helvetica", "Times-Roman"):  # core fonts have no square bullet
+        bullet_glyph = "•"
 
     s_name = ParagraphStyle(
         "name",
@@ -217,8 +224,10 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
         fontSize=m.base + 1,
         leading=lead + 1,
         textColor=accent if heading_mode != "bold" else colors.HexColor(INK),
-        spaceBefore=m.section_gap,
-        spaceAfter=2 if heading_mode != "bold" else 3,
+        spaceBefore=m.section_gap + (3 if tinted else 0),
+        spaceAfter=5 if tinted else (2 if heading_mode != "bold" else 3),
+        backColor=colors.HexColor(mix(accent_hex, "#ffffff", 0.88)) if tinted else None,
+        borderPadding=(2, 4, 2, 4) if tinted else 0,
     )
     s_body = ParagraphStyle("body", fontName=regular, fontSize=m.base, leading=lead, textColor=colors.HexColor(BODY))
     s_item = ParagraphStyle("item", parent=s_body, fontName=bold, textColor=colors.HexColor(INK))
@@ -227,7 +236,10 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
 
     p = content.get("personal", {})
     contact = contact_items(p)
-    header: list = [Paragraph(_p(p.get("full_name") or title), s_name)]
+    name_text = p.get("full_name") or title
+    if style["name_case"] == "upper":
+        name_text = name_text.upper()
+    header: list = [Paragraph(_p(name_text), s_name)]
     if p.get("headline"):
         header.append(Paragraph(_p(p["headline"]), s_headline))
 
@@ -253,6 +265,8 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
         if contact:
             header.append(Paragraph("  ·  ".join(_contact_markup(c) for c in contact), s_contact))
         story.extend(header)
+        if header_mode == "rule":
+            story.append(HRFlowable(width="100%", thickness=2.2, color=accent, spaceBefore=7, spaceAfter=0))
     story.append(Spacer(1, 4))
 
     def first_page(canvas, doc):
@@ -284,14 +298,13 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
     for section in content.get("sections", []):
         if not section.get("visible", True) or not section_lines(section):
             continue
-        ruled = heading_mode in ("caps-rule", "accent-bar", "small-caps")
-        heading_text = section["title"].upper() if ruled else section["title"]
+        heading_text = section["title"].upper() if upper_headings else section["title"]
         block: list = [Paragraph(_p(heading_text), s_heading)]
         if ruled:
             block.append(
                 HRFlowable(
                     width="100%",
-                    thickness=1.4 if heading_mode == "accent-bar" else 0.6,
+                    thickness={"accent-bar": 1.4, "underline": 0.9}.get(heading_mode, 0.6),
                     color=accent,
                     spaceBefore=1,
                     spaceAfter=4,
@@ -323,9 +336,9 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
             if bullets:
                 entry.append(
                     ListFlowable(
-                        [ListItem(Paragraph(_p(b), s_body), leftIndent=11, value="•") for b in bullets],
+                        [ListItem(Paragraph(_p(b), s_body), leftIndent=11, value=bullet_glyph) for b in bullets],
                         bulletType="bullet",
-                        start="•",
+                        start=bullet_glyph,
                         leftIndent=11,
                         bulletFontName=regular,
                         bulletFontSize=m.base,
@@ -433,6 +446,13 @@ def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
     contact = contact_line(p)
     on_band = header_mode == "band"
     white = RGBColor(0xFF, 0xFF, 0xFF)
+    tinted = heading_mode == "tint"
+    upper_headings = heading_mode in ("caps-rule", "accent-bar", "small-caps", "tint")
+    ruled = heading_mode in ("caps-rule", "accent-bar", "small-caps", "underline")
+    bullet_glyph = BULLET_GLYPHS.get(style["bullet"], "•")
+    full_name = p.get("full_name") or title
+    if style["name_case"] == "upper":
+        full_name = full_name.upper()
 
     def header_para(text, size, bold_=False, color=None, align=None):
         para = doc.add_paragraph()
@@ -453,7 +473,7 @@ def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
         left, right = table.rows[0].cells
         left.width, right.width = int(text_width * 0.6), int(text_width * 0.4)
         lp = left.paragraphs[0]
-        r = lp.add_run(p.get("full_name") or title)
+        r = lp.add_run(full_name)
         r.bold, r.font.size = True, Pt(style["name_size"])
         if p.get("headline"):
             hr = left.add_paragraph().add_run(p["headline"])
@@ -468,27 +488,30 @@ def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
         align = WD_ALIGN_PARAGRAPH.CENTER if center else None
         if on_band:
             header_para(" ", 6)
-        header_para(p.get("full_name") or title, style["name_size"], True, white if on_band else None, align)
+        last = header_para(full_name, style["name_size"], True, white if on_band else None, align)
         if p.get("headline"):
-            header_para(p["headline"], m.base + 1.4, False, white if on_band else accent, align)
+            last = header_para(p["headline"], m.base + 1.4, False, white if on_band else accent, align)
         if contact:
-            header_para("  ·  ".join(contact), m.base - 0.6, False, white if on_band else muted, align)
+            last = header_para("  ·  ".join(contact), m.base - 0.6, False, white if on_band else muted, align)
         if on_band:
             header_para(" ", 6)
+        if header_mode == "rule":
+            bottom_rule(last, 16)
 
     for section in content.get("sections", []):
         if not section.get("visible", True) or not section_lines(section):
             continue
-        ruled = heading_mode in ("caps-rule", "accent-bar", "small-caps")
         h = doc.add_paragraph()
         h.paragraph_format.space_before = Pt(m.section_gap)
         h.paragraph_format.space_after = Pt(3)
-        hr = h.add_run(section["title"].upper() if ruled else section["title"])
+        if tinted:
+            shade(h, mix(accent_hex, "#ffffff", 0.88))
+        hr = h.add_run(section["title"].upper() if upper_headings else section["title"])
         hr.bold = True
         hr.font.color.rgb = accent if heading_mode != "bold" else RGBColor.from_string(INK.lstrip("#").upper())
         hr.font.size = Pt(m.base + 1)
         if ruled:
-            bottom_rule(h, 12 if heading_mode == "accent-bar" else 4)
+            bottom_rule(h, {"accent-bar": 12, "underline": 6}.get(heading_mode, 4))
         stype, data = section["type"], section["data"]
         if stype in ("summary", "custom"):
             doc.add_paragraph(data.get("text", ""))
@@ -521,8 +544,16 @@ def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
                     if item.get(f):
                         doc.add_paragraph(item[f])
                 for b in item.get("bullets", []):
-                    if b.strip():
+                    if not b.strip():
+                        continue
+                    if bullet_glyph == "•":
                         doc.add_paragraph(b, style="List Bullet")
+                    else:  # dash / square: a hanging-indent paragraph with the glyph typed in
+                        bp = doc.add_paragraph()
+                        bp.paragraph_format.left_indent = Pt(11)
+                        bp.paragraph_format.first_line_indent = Pt(-11)
+                        bp.paragraph_format.tab_stops.add_tab_stop(Pt(11))
+                        bp.add_run(f"{bullet_glyph}\t{b}")
                 if item.get("link"):
                     doc.add_paragraph(item["link"])
     buf = io.BytesIO()

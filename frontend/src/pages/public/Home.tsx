@@ -41,7 +41,7 @@ function TemplateRibbon({ templates }: { templates: Template[] }) {
     <section className="border-b border-line bg-bg-subtle py-16">
       <div className="mx-auto flex max-w-[1200px] items-end justify-between gap-6 px-5 sm:px-8">
         <div>
-          <h2 className="display mt-2 text-[36px] leading-tight">Nine layouts. One rule: stay readable.</h2>
+          <h2 className="display mt-2 text-[36px] leading-tight">Eighteen layouts. One rule: stay readable.</h2>
         </div>
         <Link to="/templates" className="hidden shrink-0 items-center gap-1 text-sm font-medium text-fg-2 hover:text-fg sm:inline-flex">
           All templates <ArrowUpRight className="size-4" />

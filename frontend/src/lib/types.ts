@@ -56,9 +56,10 @@ export interface Section {
 export interface ResumeContent { personal: Personal; sections: Section[] }
 
 export interface TemplateStyle {
-  font: "sans" | "serif"; accent: string; heading: "caps-rule" | "accent-bar" | "bold" | "small-caps";
+  font: "sans" | "serif"; accent: string; heading: "caps-rule" | "accent-bar" | "bold" | "small-caps" | "tint" | "underline";
   density: "compact" | "comfortable" | "spacious"; align: "left" | "center"; name_size: number;
-  header: "stacked" | "split" | "band"; date_align: "inline" | "right"; font_scale: number; page_size: "a4" | "letter";
+  header: "stacked" | "split" | "band" | "rule"; date_align: "inline" | "right"; font_scale: number; page_size: "a4" | "letter";
+  name_case: "normal" | "upper"; bullet: "dot" | "dash" | "square";
 }
 /** Per-resume overrides of the template style; empty means "use the template as designed". */
 export type ResumeDesign = Partial<TemplateStyle>;

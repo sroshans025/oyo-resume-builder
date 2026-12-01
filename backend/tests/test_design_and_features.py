@@ -351,3 +351,98 @@ def test_linkedin_upload_end_to_end(client, django_capture_on_commit_callbacks):
     up = client.get(f"/api/uploads/{r.json()['id']}/").json()
     assert up["parsed"]["personal"]["full_name"] == "Jamie Doe"
     assert not any(w["code"] == "columns" for w in up["warnings"])
+
+
+# --- Template catalogue: every template renders to PDF and Word, and the new style options work ----------
+def _sample_content():
+    c = C.default_content()
+    c["personal"].update(
+        full_name="Jordan Lee",
+        headline="Data analyst",
+        email="jordan@example.com",
+        phone="+44 7700 900123",
+        location="Leeds",
+    )
+    exp = C.empty_section("experience")
+    exp["data"] = {
+        "items": [
+            {
+                "role": "Data Analyst",
+                "organization": "Northfield Retail",
+                "location": "Leeds",
+                "start": "2021",
+                "end": "",
+                "current": True,
+                "bullets": [
+                    "Built weekly sales dashboards for store managers",
+                    "Cut report time from three days to four hours",
+                ],
+            }
+        ]
+    }
+    skills = C.empty_section("skills")
+    skills["data"] = {"groups": [{"id": "g1", "name": "Tools", "skills": ["Python", "SQL", "Tableau"]}]}
+    c["sections"] = [exp, skills]
+    return c
+
+
+def test_catalogue_has_eighteen_distinct_templates():
+    from apps.resumes.templates_catalog import TEMPLATES
+
+    assert len(TEMPLATES) == 18
+    assert len({t["slug"] for t in TEMPLATES}) == 18 and len({t["name"] for t in TEMPLATES}) == 18
+    looks = {tuple(sorted(t["style"].items())) for t in TEMPLATES}
+    assert len(looks) == 18  # no two templates share the same style
+    assert {"Tech", "Finance", "Executive", "Consulting", "Healthcare", "Academic", "Sales", "Legal"} <= {
+        t["category"] for t in TEMPLATES
+    }
+    for t in TEMPLATES:
+        assert {t["description"], t["best_for"], t["readability_notes"], t["ats_notes"]} and all(
+            t[k] for k in ("description", "best_for", "ats_notes")
+        )
+
+
+def test_every_template_renders_to_pdf_and_docx_with_selectable_text():
+    import io
+
+    from docx import Document
+    from pypdf import PdfReader
+
+    from apps.resumes import renderers
+    from apps.resumes.templates_catalog import TEMPLATES
+
+    content = _sample_content()
+    for t in TEMPLATES:
+        style = renderers.full_style(t["style"])
+        pdf, pages = renderers.render_pdf(content, style, "Jordan Lee")
+        text = "".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(pdf)).pages)
+        assert pages == 1 and "Northfield Retail" in text and "Python" in text, t["slug"]
+        assert ("JORDAN LEE" in text) == (style["name_case"] == "upper"), t["slug"]
+        docx_text = "\n".join(
+            p.text for p in Document(io.BytesIO(renderers.render_docx(content, style, "Jordan Lee"))).paragraphs
+        )
+        assert "Northfield Retail" in docx_text and "Built weekly sales dashboards" in docx_text, t["slug"]
+
+
+def test_new_style_options_are_validated_and_drawn():
+    import io
+
+    from docx import Document
+
+    from apps.resumes import renderers
+    from apps.resumes.content import normalize_design
+
+    assert normalize_design({"heading": "tint", "header": "rule", "name_case": "upper", "bullet": "dash"}) == {
+        "heading": "tint",
+        "header": "rule",
+        "name_case": "upper",
+        "bullet": "dash",
+    }
+    for bad in ({"bullet": "star"}, {"name_case": "lower"}, {"heading": "glow"}, {"header": "sidebar"}):
+        with pytest.raises(Exception):  # noqa: B017 - DRF ValidationError
+            normalize_design(bad)
+    docx = Document(
+        io.BytesIO(renderers.render_docx(_sample_content(), {"bullet": "dash", "heading": "tint"}, "Jordan Lee"))
+    )
+    assert any(p.text.startswith("–\tBuilt weekly") for p in docx.paragraphs)
+    assert any("w:shd" in p._p.xml for p in docx.paragraphs)  # tinted heading bands are shading, not text boxes

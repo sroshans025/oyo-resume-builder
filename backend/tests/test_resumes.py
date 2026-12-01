@@ -10,7 +10,7 @@ pytestmark = pytest.mark.django_db
 
 
 def test_create_has_default_sections_and_templates(client):
-    assert len(client.get("/api/templates/").json()) == 9
+    assert len(client.get("/api/templates/").json()) == 18
     r = client.post("/api/resumes/", {"title": "Grad CV", "layout": "fresher", "template": "launch"}, format="json")
     assert r.status_code == 201
     body = r.json()

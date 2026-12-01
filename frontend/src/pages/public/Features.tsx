@@ -17,7 +17,7 @@ const GROUPS: { title: string; text: string; items: string[] }[] = [
   },
   {
     title: "Design controls",
-    text: "Nine single-column templates, then make any of them yours.",
+    text: "Eighteen single-column templates, then make any of them yours.",
     items: [
       "Modern, minimal, creative, corporate, executive and strict ATS layouts",
       "Accent colour, serif or sans typeface and three text sizes",

@@ -247,22 +247,26 @@ def content_hash(content: dict) -> str:
 STYLE_DEFAULTS = {
     "font": "sans",  # sans | serif
     "accent": "#1f2937",
-    "heading": "caps-rule",  # caps-rule | accent-bar | bold | small-caps
+    "heading": "caps-rule",  # caps-rule | accent-bar | bold | small-caps | tint | underline
     "density": "comfortable",  # compact | comfortable | spacious
     "align": "left",  # left | center
     "name_size": 22,
-    "header": "stacked",  # stacked | split | band
+    "header": "stacked",  # stacked | split | band | rule
     "date_align": "inline",  # inline | right
+    "name_case": "normal",  # normal | upper
+    "bullet": "dot",  # dot | dash | square
     "font_scale": 1.0,  # 0.9 – 1.1
     "page_size": "a4",  # a4 | letter
 }
 STYLE_CHOICES = {
     "font": {"sans", "serif"},
-    "heading": {"caps-rule", "accent-bar", "bold", "small-caps"},
+    "heading": {"caps-rule", "accent-bar", "bold", "small-caps", "tint", "underline"},
     "density": {"compact", "comfortable", "spacious"},
     "align": {"left", "center"},
-    "header": {"stacked", "split", "band"},
+    "header": {"stacked", "split", "band", "rule"},
     "date_align": {"inline", "right"},
+    "name_case": {"normal", "upper"},
+    "bullet": {"dot", "dash", "square"},
     "page_size": {"a4", "letter"},
 }
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
