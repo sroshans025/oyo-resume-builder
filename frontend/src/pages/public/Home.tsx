@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import * as Accordion from "@radix-ui/react-accordion";
 import { useQuery } from "@tanstack/react-query";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, Minus, Plus, TriangleAlert } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
+import { Hero } from "./Hero";
 import { ScaledPreview } from "@/components/resume/ResumePreview";
 import { api } from "@/lib/api";
 import { SAMPLE_RESUME } from "@/lib/sample";
@@ -31,83 +31,6 @@ export default function Home() {
       <FAQ />
       <FinalCTA />
     </>
-  );
-}
-
-/* ---- Hero ------------------------------------------------------------------------------ */
-const FALLBACK_STYLES = [
-  { name: "Ledger", style: { accent: "#1e3a5f", header: "split", date_align: "right" } },
-  { name: "Canvas", style: { accent: "#7c3a5c", header: "band", heading: "accent-bar", date_align: "right" } },
-  { name: "Folio", style: { font: "serif", accent: "#44403c", heading: "bold", density: "spacious", date_align: "right" } },
-] as const;
-
-function Hero({ templates }: { templates: Template[] }) {
-  const cycle = templates.length ? templates.filter((t) => ["ledger", "canvas", "folio", "meridian", "summit"].includes(t.slug)) : [];
-  const slides = cycle.length ? cycle.map((t) => ({ name: t.name, style: t.style })) : FALLBACK_STYLES.map((f) => ({ ...f, style: f.style as Template["style"] }));
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = window.setInterval(() => setI((n) => n + 1), 3800);
-    return () => window.clearInterval(id);
-  }, []);
-  const slide = slides[i % slides.length];
-
-  return (
-    <section className="relative overflow-hidden border-b border-line">
-      <div className="mx-auto grid max-w-[1200px] gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-0 lg:pt-20">
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="lg:pb-24">
-          <p className="eyebrow flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-brand-500" aria-hidden /> Resume builder · ATS check · Job match
-          </p>
-          <h1 className="display mt-6 text-[50px] leading-[0.98] text-balance sm:text-[66px] lg:text-[74px]">
-            A resume that reads well
-            <span className="block italic text-muted">to people and parsers.</span>
-          </h1>
-          <p className="mt-7 max-w-[30rem] text-[16.5px] leading-relaxed text-fg-2">
-            Write with a live preview, check every page against clear ATS and quality rules, and tailor to each job
-            description — with AI help that only ever works from your own facts.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <LinkButton to="/register" size="lg" iconRight={<ArrowRight />}>Build my resume</LinkButton>
-            <LinkButton to="/examples" size="lg" variant="secondary">See examples</LinkButton>
-          </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">
-            {["Free to start", "PDF & Word export", "9 ATS-safe templates", "No third-party AI"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-success" aria-hidden /> {t}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }} className="relative lg:self-end" aria-hidden>
-          <div className="relative mx-auto max-w-[460px] lg:mr-0 lg:translate-y-6">
-            <div className="absolute -left-3 top-6 h-full w-full rotate-[-3deg] rounded-[2px] border border-line bg-surface-2" />
-            <AnimatePresence mode="wait">
-              <motion.div key={slide.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }} className="relative">
-                <ScaledPreview content={SAMPLE_RESUME} style={slide.style} showBreaks={false} />
-              </motion.div>
-            </AnimatePresence>
-            <div className="absolute -left-8 top-[38%] hidden rounded-md border border-line bg-surface px-3 py-2 shadow-[var(--shadow-lift)] sm:block">
-              <p className="eyebrow text-[9.5px]">Template</p>
-              <AnimatePresence mode="wait">
-                <motion.p key={slide.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="display text-[22px] leading-tight">
-                  {slide.name}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-            <div className="absolute -right-4 bottom-24 hidden w-[220px] rounded-md border border-line bg-surface p-3.5 shadow-[var(--shadow-lift)] sm:block">
-              <p className="eyebrow text-[9.5px]">ATS check · sample</p>
-              <ul className="mt-2.5 space-y-1.5 text-[12.5px]">
-                <li className="flex items-center gap-2"><Check className="size-3.5 text-success" /> Standard headings</li>
-                <li className="flex items-center gap-2"><Check className="size-3.5 text-success" /> Dates on every role</li>
-                <li className="flex items-center gap-2"><Check className="size-3.5 text-success" /> Selectable text</li>
-                <li className="flex items-center gap-2"><TriangleAlert className="size-3.5 text-warning" /> Add 2 more skills</li>
-              </ul>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
   );
 }
 

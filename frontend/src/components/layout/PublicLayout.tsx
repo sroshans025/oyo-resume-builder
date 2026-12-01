@@ -46,7 +46,15 @@ export function PublicLayout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <header className={cn("sticky top-0 z-40 transition-[background-color,border-color]", scrolled || open ? "border-b border-line bg-bg/90 backdrop-blur-md" : "border-b border-transparent")}>
+      <header
+        className={cn(
+          "sticky top-0 z-40 transition-[background-color,border-color]",
+          scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent",
+          // The home page opens on a dark hero: render the bar with the dark tokens until the page scrolls.
+          location.pathname === "/" && "-mb-16",
+          location.pathname === "/" && !scrolled && !open && "dark text-fg",
+        )}
+      >
         <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-5 sm:px-8">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex">
