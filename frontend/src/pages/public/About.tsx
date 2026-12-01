@@ -2,7 +2,7 @@ import { Building2, Compass, Cpu, Scale, ShieldCheck, Sparkles, UserCheck } from
 import { LinkButton } from "@/components/ui/Button";
 
 const principles = [
-  { icon: UserCheck, title: "You stay in control", text: "AI suggestions are drafts. Nothing changes your resume until you review and accept it." },
+  { icon: UserCheck, title: "You stay in control", text: "Suggestions are drafts. Nothing changes your resume until you review and accept it." },
   { icon: ShieldCheck, title: "Facts are never invented", text: "We don't add employers, degrees, tools, dates or metrics you didn't give us. Missing details become clear placeholders and questions." },
   { icon: Scale, title: "Scores are explained", text: "Every estimate shows the categories, evidence and formula behind it, and what it can't tell you." },
   { icon: Cpu, title: "Models built in-house", text: "Infyro trains its own models from scratch on synthetic and opted-in data — no third-party AI services. A model is used only after it beats the rules on held-out tests, and every report shows whether a model or the rules scored it." },
@@ -58,8 +58,9 @@ export default function About() {
             or claim to have verified a repository or website we haven't checked.
           </p>
           <p className="mt-3">
-            Uploaded documents and job descriptions are treated as untrusted content: instructions hidden inside them are ignored. Live
-            AI is only used after you consent, and only the minimum text needed for each request is sent.
+            Uploaded documents and job descriptions are treated as untrusted content: instructions hidden inside them are ignored. The
+            writing assistant is built in and works from templates and your own text; it does not generate free-form text. The in-house
+            models only score, classify and suggest — they never write or invent content.
           </p>
         </div>
       </section>

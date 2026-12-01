@@ -165,7 +165,7 @@ function TextEditor({ section, onChange, openAI }: { section: Section; onChange:
       trailing={
         section.type === "summary" && (
           <Button size="xs" variant="subtle" icon={<Sparkles className="size-3.5" />} onClick={() => openAI("summary", { onApply: (t) => onChange({ text: t }), applyLabel: "Replace summary" })}>
-            Draft with AI
+            Suggest a summary
           </Button>
         )
       }

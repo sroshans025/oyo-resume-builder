@@ -7,6 +7,12 @@ import { ApiError } from "@/lib/api";
 import { ThemeProvider } from "@/lib/auth";
 import { ConfirmProvider, TooltipProvider } from "@/components/ui/Overlay";
 import { App } from "./App";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/geist-mono/400.css";
+import "@fontsource/geist-mono/500.css";
 import "./styles/index.css";
 
 const queryClient = new QueryClient({

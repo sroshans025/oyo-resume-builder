@@ -15,8 +15,8 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
               cover letters, applications, interview practice and learning plans. Files are kept in private storage and downloaded only through
               short-lived links tied to your session.
             </Section>
-            <Section title="AI processing">
-              AI Resume Builder uses no third-party AI services. Writing suggestions come from a built-in offline assistant on our servers,
+            <Section title="Assistant and models">
+              AI Resume Builder uses no third-party AI services. Writing suggestions come from a built-in, template-based assistant on our servers (it does not generate free-form text),
               and resume parsing, job matching and interview scoring may use models that Infyro trains in-house, from scratch, without
               downloaded or pretrained weights. We log operational metadata (feature, engine, timing, sizes) but not your content.
             </Section>
@@ -36,7 +36,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
             </Section>
             <Section title="Retention exceptions">
               Security audit records are kept after account deletion with your identity removed (only an irreversible reference remains).
-              AI usage logs (metadata only) are kept without a link to you. Backups taken before deletion expire on the operator's backup
+              Assistant usage logs (metadata only) are kept without a link to you. Backups taken before deletion expire on the operator's backup
               schedule.
             </Section>
             <Section title="What we never do">
@@ -46,7 +46,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
         ) : (
           <>
             <Section title="Your content">You own what you create. You're responsible for making sure your resume and applications are accurate.</Section>
-            <Section title="AI suggestions">
+            <Section title="Suggestions">
               Suggestions may be inaccurate or incomplete. Review every suggestion before use. Infyro does not guarantee interviews, ATS
               passage, shortlisting or job offers.
             </Section>

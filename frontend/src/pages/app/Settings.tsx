@@ -20,7 +20,7 @@ export default function SettingsPage() {
     <div>
       <PageHeader title="Settings & privacy" description="Control how your data is used, who can see it, and how we contact you." />
       <Tabs value={tab} onValueChange={(v) => setParams({ tab: v })} tabs={[
-        { value: "privacy", label: "Privacy & AI" }, { value: "sharing", label: "Sharing" }, { value: "notifications", label: "Notifications & goals" },
+        { value: "privacy", label: "Privacy & assistant" }, { value: "sharing", label: "Sharing" }, { value: "notifications", label: "Notifications & goals" },
         { value: "security", label: "Security" }, { value: "appearance", label: "Appearance" }, { value: "data", label: "Your data" }, { value: "support", label: "Support" },
       ]}>
         <TabPanel value="privacy"><Privacy /></TabPanel>
@@ -52,7 +52,7 @@ function Privacy() {
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <Card>
-        <CardHeader title="AI processing" description={ai.data ? `Workspace mode: ${ai.data.label}` : undefined} />
+        <CardHeader title="Writing assistant" description={ai.data ? `Workspace mode: ${ai.data.label}` : undefined} />
         <div className="space-y-4 p-5">
           {ai.data && <Callout tone={ai.data.mode === "ai" ? "info" : "success"}>{ai.data.note}</Callout>}
           <Switch checked={p.ai_consent} onCheckedChange={(v) => patch.mutate({ ai_consent: v })} disabled={patch.isPending}
@@ -67,7 +67,7 @@ function Privacy() {
               <li>Logged: feature name, timing and size only — not your content.</li>
               <li>Uploaded documents and job descriptions are treated as data; instructions inside them are ignored.</li>
             </ul>
-            {ai.data && <p className="mt-2">AI requests today: {ai.data.usage.used} / {ai.data.usage.limit}</p>}
+            {ai.data && <p className="mt-2">Assistant requests today: {ai.data.usage.used} / {ai.data.usage.limit}</p>}
           </div>
         </div>
       </Card>
@@ -78,7 +78,7 @@ function Privacy() {
             {(id) => <Select id={id} value={p.upload_retention_days} onChange={(e) => patch.mutate({ upload_retention_days: Number(e.target.value) })}>{[30, 90, 180, 365, 730].map((d) => <option key={d} value={d}>{d} days</option>)}</Select>}
           </Field>
           <Switch checked={p.show_contact_in_shares} onCheckedChange={(v) => patch.mutate({ show_contact_in_shares: v })} label="Default: include contact details in share links" description="You can still choose per link." />
-          <Callout tone="info">Scores and AI suggestions are estimates and may be inaccurate. AI Resume Builder never infers sensitive characteristics or makes hiring decisions.</Callout>
+          <Callout tone="info">Scores and suggestions are estimates and may be inaccurate. AI Resume Builder never infers sensitive characteristics or makes hiring decisions.</Callout>
         </div>
       </Card>
     </div>
@@ -281,7 +281,7 @@ function DataControls() {
             <p className="font-medium text-fg-2">Retention exceptions</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-4">
               <li>Security audit records are kept with your identity removed.</li>
-              <li>AI usage metadata (no content) is kept without a link to you.</li>
+              <li>Assistant usage metadata (no content) is kept without a link to you.</li>
               <li>Backups taken before deletion expire on the operator's backup schedule.</li>
             </ul>
           </div>

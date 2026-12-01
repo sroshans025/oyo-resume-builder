@@ -156,7 +156,7 @@ function ExamplesStrip() {
 
 /* ---- Principles ------------------------------------------------------------------------------ */
 const PRINCIPLES = [
-  ["Your facts, never invented", "AI drafts are labelled and checked: numbers that aren't in your input become a visible placeholder, unfamiliar skills are flagged."],
+  ["Your facts, never invented", "Drafts are labelled and checked: numbers that aren't in your input become a visible placeholder, unfamiliar skills are flagged."],
   ["Private by default", "Files are stored privately behind short-lived signed links. Share only when you choose; revoke any time."],
   ["Built in-house", "Scoring and parsing models are trained by Infyro from scratch — no third-party AI services, no downloaded models. Your data trains them only if you opt in."],
   ["Scores that explain themselves", "Every score shows its formula and evidence. None of them promise interviews or offers."],
@@ -182,10 +182,10 @@ function Principles() {
 
 /* ---- FAQ ---------------------------------------------------------------------------------------- */
 export const FAQS = [
-  ["Will AI Resume Builder make up achievements or skills?", "No. AI suggestions are drafts grounded in what you provide. Numbers that don't appear in your input are replaced with a visible placeholder, unfamiliar skills are flagged, and nothing is saved until you accept it."],
+  ["Will AI Resume Builder make up achievements or skills?", "No. Suggestions are drafts built from what you provide. Numbers that don't appear in your input are replaced with a visible placeholder, unfamiliar skills are flagged, and nothing is saved until you accept it."],
   ["Is it ATS-friendly?", "Every template is single-column with standard headings and real, selectable text. The built-in ATS check explains anything that commonly trips up parsers — unusual headings, missing dates, thin skills — and how to fix it."],
   ["Does a high score mean I'll get an interview?", "No. Scores are estimates of resume quality and job-description coverage based on documented rules. They don't reproduce any employer's screening system and can't predict hiring decisions."],
-  ["Does my resume get sent to an AI company?", "No. Writing help comes from a built-in assistant, and scoring and parsing use models Infyro trains in-house. Nothing is sent to third-party AI services, and your content helps train Infyro's models only if you opt in under Settings → Privacy."],
+  ["Does my resume get sent to an AI company?", "No. Writing help comes from a built-in, template-based assistant that works only from your own text, and scoring and parsing use small models Infyro trains in-house. Nothing is sent to third-party AI services, and your content helps train Infyro's models only if you opt in under Settings → Privacy."],
   ["Can I import my existing resume or LinkedIn profile?", "Yes — upload a PDF or DOCX, or the PDF LinkedIn generates from “More → Save to PDF” on your profile. You review the extracted sections before a new resume is created; existing resumes are never overwritten."],
   ["Who can see my resume?", "Only you. You can create time-limited, revocable share links for a coach or reviewer, choose whether contact details are included, and whether the PDF can be downloaded."],
   ["Can I delete my data?", "Yes. Export everything as a ZIP or permanently delete your account from Settings. Retention exceptions (anonymised audit records, backups) are disclosed there."],

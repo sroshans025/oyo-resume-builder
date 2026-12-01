@@ -23,7 +23,7 @@ export const PLANS = [
     audience: "Candidates in an intensive search",
     cta: "Start with Free",
     to: "/register",
-    features: ["Everything in Pro", "Application tracking & reminders", "Expanded AI usage", "Skill plans", "Full interview history"],
+    features: ["Everything in Pro", "Application tracking & reminders", "Higher writing-assistant limits", "Skill plans", "Full interview history"],
   },
   {
     name: "Campus",
@@ -47,7 +47,7 @@ export default function Pricing() {
       <div className="mx-auto max-w-2xl text-center">
         <p className="eyebrow">Pricing</p>
         <h1 className="mt-3 display text-[44px] leading-[1.05] sm:text-[52px]">Plans that grow with your search</h1>
-        <p className="mt-4 text-muted">Every plan keeps the same principles: your data is private, AI never invents facts, and scores are explained.</p>
+        <p className="mt-4 text-muted">Every plan keeps the same principles: your data is private, the assistant never invents facts, and scores are explained.</p>
       </div>
       <Callout tone="info" className="mx-auto mt-8 max-w-2xl" title="Prices are not yet set">
         Plan contents and pricing are placeholders and will be configured after user research and cost validation. During this

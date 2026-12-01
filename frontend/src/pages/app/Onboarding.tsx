@@ -126,7 +126,7 @@ export default function Onboarding() {
                 <Switch checked={form.ai_consent} onCheckedChange={(v) => setForm({ ...form, ai_consent: v })} label="Allow optional writing assistants"
                   description="Writing help uses Infyro's built-in offline assistant, which never sends your content anywhere. If an additional assistant is ever enabled for this workspace, it is used only with this consent. Without it, the offline assistant is used instead." />
                 <Switch checked={form.notify_in_app} onCheckedChange={(v) => setForm({ ...form, notify_in_app: v })} label="In-app reminders" description="Show reminders you create for follow-ups, deadlines and interviews." />
-                <Callout tone="info">AI suggestions are always drafts. AI Resume Builder never adds experience, skills, dates or metrics you didn't provide.</Callout>
+                <Callout tone="info">Suggestions are always drafts. AI Resume Builder never adds experience, skills, dates or metrics you didn't provide.</Callout>
               </div>
             )}
           </motion.div>
