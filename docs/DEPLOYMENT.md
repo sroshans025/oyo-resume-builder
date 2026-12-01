@@ -28,8 +28,7 @@ still works, with relative preview URLs and no sitemap.
 - **Database and backups** — PostgreSQL, automated backups, and a tested restore.
 - **Email** — a verified sending domain and SPF/DKIM so password resets and reminders arrive.
 - **Monitoring** — uptime on `/api/health/`, error alerts from the application log, and disk alerts for `/data`.
-- **Legal** — have the Privacy and Terms pages reviewed for your jurisdiction and add a company contact address; pick and
-  add a software licence (the repository has none).
+- **Legal** — have the Privacy and Terms pages reviewed for your jurisdiction and add a company contact address.
 - **Models** — optional. Run `python -m ml.train all` then `python -m ml.evaluate`, and enable with `ML_ENABLED=1`.
 
 ## Production checklist
