@@ -3,25 +3,29 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** The product mark: a resume page with one highlighted line. */
+/** Compact mark: a bold R on a yellow note, used where the wordmark does not fit (favicon, small badges). */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="8" fill="#1d3fb8" />
-      <path d="M9.5 6h9.2l5.8 5.8V25a1.5 1.5 0 0 1-1.5 1.5h-13.5A1.5 1.5 0 0 1 8 25V7.5A1.5 1.5 0 0 1 9.5 6Z" fill="#ffffff" />
-      <path d="M18.7 6v4.3a1.5 1.5 0 0 0 1.5 1.5h4.3L18.7 6Z" fill="#b8c7f3" />
-      <rect x="11" y="13.2" width="7" height="1.8" rx=".9" fill="#1d3fb8" />
-      <rect x="10.2" y="17.1" width="13" height="4" rx="1" fill="#ffd84d" />
-      <rect x="11.2" y="18.2" width="9.5" height="1.8" rx=".9" fill="#1d3fb8" />
+      <rect width="32" height="32" rx="5" fill="#ffd84d" />
+      <path d="M11.4 25.5V7h5.2a4.8 4.8 0 0 1 0 9.6h-5.2M16.4 16.6l6 8.9" fill="none" stroke="#15191f" strokeWidth="3.3" strokeLinejoin="round" />
     </svg>
   );
 }
 
+/** Logo: the wordmark with "Resume" on a highlighter stroke. The highlight keeps dark text in both themes. */
 export function Logo({ className, to = "/", compact }: { className?: string; to?: string; compact?: boolean; variant?: "light" | "dark" }) {
   return (
-    <Link to={to} className={cn("inline-flex shrink-0 items-center gap-2.5", className)} aria-label="AI Resume Builder — home">
-      <LogoMark className="size-7" />
-      {!compact && <span className="text-[16px] font-semibold tracking-[-0.02em] text-fg">AI Resume Builder</span>}
+    <Link to={to} className={cn("inline-flex shrink-0 items-center", className)} aria-label="AI Resume Builder — home">
+      {compact ? (
+        <LogoMark className="size-7" />
+      ) : (
+        <span className="text-[18px] font-bold leading-none tracking-[-0.03em] text-fg">
+          AI{" "}
+          <span className="relative mx-[1px] rounded-[3px] bg-[#ffd84d] px-1.5 py-[3px] text-[#15191f] [box-decoration-break:clone]">Resume</span>{" "}
+          Builder
+        </span>
+      )}
     </Link>
   );
 }
