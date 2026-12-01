@@ -2,12 +2,16 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import os from "node:os";
 import path from "node:path";
 
 const API = process.env.VITE_API_PROXY ?? "http://127.0.0.1:8000";
 const SITE_URL = (process.env.VITE_SITE_URL ?? "").replace(/\/$/, "");
 
 export default defineConfig({
+  // Keep the dev-server dependency cache out of the project folder: synced folders (OneDrive, Dropbox) can lock or
+  // delete cache files mid-run, which leaves the app blank with "useLocation() may be used only in the context of a Router".
+  cacheDir: path.join(os.tmpdir(), "ai-resume-builder-vite"),
   plugins: [
     react(),
     tailwindcss(),
