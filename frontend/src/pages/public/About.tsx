@@ -12,7 +12,7 @@ const principles = [
 export default function About() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-20">
-      <p className="eyebrow">About AI Resume Builder · by Infyro</p>
+      <p className="eyebrow">About AI Resume Builder</p>
       <h1 className="mt-3 display text-[44px] leading-[1.05] sm:text-[52px]">A career-readiness workspace you can trust</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">
         AI Resume Builder, made by Infyro, helps students, graduates and experienced professionals create accurate resumes, tailor them to real roles,

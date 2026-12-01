@@ -126,7 +126,7 @@ function banner({ webUrl, apiUrl, notes }) {
 }
 
 async function main() {
-  console.log(`\n${c.bold("AI Resume Builder")} ${c.dim("by Infyro · local environment")}\n`);
+  console.log(`\n${c.bold("AI Resume Builder")} ${c.dim("local environment")}\n`);
   checkNode();
   setupBackend();
   setupFrontend();

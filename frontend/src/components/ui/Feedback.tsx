@@ -3,6 +3,7 @@ import { AlertTriangle, CheckCircle2, Info, Loader2, RefreshCw, XCircle } from "
 import { motion } from "framer-motion";
 import { cn, scoreTone } from "@/lib/utils";
 import { Button } from "./Button";
+import { LogoMark } from "./Layout";
 
 type Tone = "neutral" | "brand" | "success" | "warning" | "danger" | "violet";
 const tones: Record<Tone, string> = {
@@ -39,7 +40,7 @@ export function FullPageLoader() {
       <div className="flex flex-col items-center gap-3" role="status">
         <span className="relative flex size-8 items-center justify-center">
           <span className="absolute inset-0 animate-spin rounded-full border-2 border-line border-t-fg" />
-          <img src="/brand/infyro-mark.png" alt="" className="size-4" />
+          <LogoMark className="size-4" />
         </span>
         <span className="sr-only">Loading</span>
       </div>

@@ -1,7 +1,5 @@
 # AI Resume Builder
 
-*by Infyro*
-
 Build resumes with a page-accurate live preview, check them against clear ATS and quality rules, tailor them to job
 descriptions, and export text-selectable PDF and Word files. Around the resume sits the rest of a job search:
 cover letters, an application tracker, interview practice, a skill planner and a document vault.

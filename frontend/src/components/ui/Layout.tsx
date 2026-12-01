@@ -3,17 +3,25 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Brand mark + wordmark. The mark is the supplied logo; the word is set in type so it adapts to the theme. */
+/** The product mark: a resume page with one highlighted line. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+      <rect width="32" height="32" rx="8" fill="#1d3fb8" />
+      <path d="M9.5 6h9.2l5.8 5.8V25a1.5 1.5 0 0 1-1.5 1.5h-13.5A1.5 1.5 0 0 1 8 25V7.5A1.5 1.5 0 0 1 9.5 6Z" fill="#ffffff" />
+      <path d="M18.7 6v4.3a1.5 1.5 0 0 0 1.5 1.5h4.3L18.7 6Z" fill="#b8c7f3" />
+      <rect x="11" y="13.2" width="7" height="1.8" rx=".9" fill="#1d3fb8" />
+      <rect x="10.2" y="17.1" width="13" height="4" rx="1" fill="#ffd84d" />
+      <rect x="11.2" y="18.2" width="9.5" height="1.8" rx=".9" fill="#1d3fb8" />
+    </svg>
+  );
+}
+
 export function Logo({ className, to = "/", compact }: { className?: string; to?: string; compact?: boolean; variant?: "light" | "dark" }) {
   return (
-    <Link to={to} className={cn("group inline-flex shrink-0 items-center gap-2", className)} aria-label="AI Resume Builder by Infyro — home">
-      <img src="/brand/infyro-mark.png" alt="" className="size-6 transition-transform duration-300 group-hover:-rotate-6" width={24} height={24} />
-      {!compact && (
-        <span className="flex flex-col leading-none">
-          <span className="text-[15.5px] font-semibold tracking-[-0.02em] text-fg">AI Resume Builder</span>
-          <span className="mt-0.5 text-[11px] text-muted">by Infyro</span>
-        </span>
-      )}
+    <Link to={to} className={cn("inline-flex shrink-0 items-center gap-2.5", className)} aria-label="AI Resume Builder — home">
+      <LogoMark className="size-7" />
+      {!compact && <span className="text-[16px] font-semibold tracking-[-0.02em] text-fg">AI Resume Builder</span>}
     </Link>
   );
 }

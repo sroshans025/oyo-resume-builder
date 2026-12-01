@@ -171,7 +171,7 @@ def render_letter_pdf(letter, user) -> bytes:
         bottomMargin=20 * mm,
         title=letter.title,
         author=name,
-        creator="AI Resume Builder by Infyro",
+        creator="AI Resume Builder",
     ).build(story)
     return buf.getvalue()
 

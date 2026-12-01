@@ -350,7 +350,7 @@ def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes
         title=title,
         author=p.get("full_name", ""),
         subject="Resume",
-        creator="AI Resume Builder by Infyro",
+        creator="AI Resume Builder",
     )
     doc.build(story, onFirstPage=first_page)
     return buf.getvalue(), doc.page

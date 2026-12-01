@@ -2,7 +2,7 @@
   "name": "infyro-ai-resume-builder",
   "private": true,
   "version": "2.0.0",
-  "description": "AI Resume Builder by Infyro — resume builder, ATS checker and job-search workspace (Django API + React app)",
+  "description": "AI Resume Builder — resume builder, ATS checker and job-search workspace (Django API + React app)",
   "type": "module",
   "engines": {
     "node": ">=18"

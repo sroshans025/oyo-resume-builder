@@ -107,7 +107,7 @@ def build_export(user) -> bytes:
         zf.writestr("infyro-data.json", json.dumps(data, cls=DjangoJSONEncoder, indent=2, ensure_ascii=False))
         zf.writestr(
             "README.txt",
-            "Your AI Resume Builder (by Infyro) data export.\n\ninfyro-data.json contains all records linked to your "
+            "Your AI Resume Builder data export.\n\ninfyro-data.json contains all records linked to your "
             "account. uploads/ and exports/ contain your stored files.\n",
         )
         for doc in UploadedDocument.objects.filter(owner=user):
