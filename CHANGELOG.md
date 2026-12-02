@@ -3,6 +3,9 @@
 ## 2.0.0
 
 ### Added
+- **Spoken interview answers.** A *Record answer* button in interview practice records from the microphone and transcribes it
+  with OpenAI's open-source Whisper model (faster-whisper), run on the server: no audio leaves it, none is stored, and the
+  transcript lands in the editable answer box before feedback. Configure with `WHISPER_*` settings; the first use downloads the model.
 - **18 resume templates** across Classic, Modern, Compact, Executive, Graduate, Corporate, Creative, Minimal, ATS-friendly,
   Tech, Finance, Consulting, Healthcare, Academic, Sales and Legal, with new style options (heading bands and underlines,
   a heavy header rule, upper-case names, dash and square bullets) supported in the preview, PDF and Word export.

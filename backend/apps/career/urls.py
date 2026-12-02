@@ -12,6 +12,7 @@ router.register("learning-items", views.LearningPlanItemViewSet, basename="learn
 
 urlpatterns = [
     path("interview-questions/<int:pk>/answers/", views.question_answers, name="question-answers"),
+    path("interview/transcribe/", views.transcribe_answer, name="transcribe-answer"),
     path("interview/star/", views.star_outline, name="star-outline"),
     *router.urls,
 ]

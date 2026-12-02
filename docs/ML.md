@@ -1,7 +1,8 @@
 # In-house models — AI Resume Builder (Infyro)
 
 AI Resume Builder's models are built entirely by Infyro: no third-party AI services, no pretrained or downloaded
-weights, no vendor embeddings. Every model is trained from scratch on our own data, is optional at runtime, and is
+weights, no vendor embeddings. (The one exception outside these models is local Whisper speech-to-text for spoken
+interview answers; see `docs/ARCHITECTURE.md`.) Every model is trained from scratch on our own data, is optional at runtime, and is
 used only where it measurably beats the existing rules on held-out data.
 
 Measured results: [backend/ml/RESULTS.md](../backend/ml/RESULTS.md). Labelling: [ML_LABELLING.md](ML_LABELLING.md).

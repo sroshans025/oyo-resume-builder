@@ -49,8 +49,11 @@ Layers are separated by module, not by service:
    `ML_ENABLED` is on, the model passed its evaluation gate on held-out hand-written data, and its confidence clears a
    threshold; otherwise the rule decides. Every finding, requirement and rubric records which engine decided, and each
    report records model versions.
-6. **No third-party AI.** There are no external AI APIs, hosted services or pretrained/downloaded weights. Writing
-   help is the offline rule/template assistant. The `AIProvider` interface remains so a future in-house generative
+6. **No third-party AI.** There are no external AI APIs or hosted services. Writing help is the offline rule/template
+   assistant, and scoring/parsing use only in-house models. The single pretrained component is OpenAI's open-source
+   Whisper, run locally via faster-whisper to transcribe spoken interview answers (`apps/career/transcribe.py`): the
+   browser sends 16 kHz mono WAV, it is decoded in memory, never stored or sent to a third party, and only the
+   transcript is returned. The `AIProvider` interface remains so a future in-house generative
    provider can be registered; it would automatically inherit consent gating, schema validation, `enforce_facts` and
    metadata-only logging.
 7. **Owner scoping everywhere.** `OwnedViewSetMixin` filters every queryset by `owner` and stamps it on create;

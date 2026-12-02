@@ -2026,6 +2026,47 @@ paths:
       responses:
         '200':
           description: No response body
+  /api/interview/transcribe/:
+    get:
+      operationId: interview_transcribe_retrieve
+      summary: Is speech-to-text available?
+      tags:
+      - interview
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  available:
+                    type: boolean
+          description: ''
+    post:
+      operationId: interview_transcribe_create
+      summary: Transcribe a spoken answer (local Whisper). The audio is not stored.
+      tags:
+      - interview
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranscribeRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  text:
+                    type: string
+          description: ''
   /api/job-descriptions/:
     get:
       operationId: job_descriptions_list
@@ -7961,6 +8002,14 @@ components:
         * `technical` - technical
         * `leadership` - leadership
         * `fresher` - fresher
+    TranscribeRequest:
+      type: object
+      properties:
+        audio:
+          type: string
+          format: binary
+      required:
+      - audio
     UploadedDocument:
       type: object
       properties:

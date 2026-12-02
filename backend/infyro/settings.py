@@ -227,6 +227,18 @@ ML_THRESHOLDS = {
 AI_PROVIDER = os.getenv("AI_PROVIDER", "offline").strip().lower()
 AI_DAILY_REQUEST_LIMIT = int(os.getenv("AI_DAILY_REQUEST_LIMIT", 100))
 
+# --- Speech-to-text for spoken interview answers ------------------------------------------------
+# OpenAI's open-source Whisper model, run locally via faster-whisper. Audio never leaves the server and
+# is never stored. The first request downloads the model weights once (base.en is ~140 MB).
+WHISPER_ENABLED = env_bool("WHISPER_ENABLED", True)
+WHISPER_MODEL = os.getenv("WHISPER_MODEL", "base.en")  # tiny.en | base.en | small.en | medium.en | small | large-v3 …
+WHISPER_LANGUAGE = os.getenv("WHISPER_LANGUAGE", "en")  # "" = auto-detect (needs a multilingual model, e.g. "small")
+WHISPER_DEVICE = os.getenv("WHISPER_DEVICE", "cpu")  # cpu | cuda | auto
+WHISPER_COMPUTE_TYPE = os.getenv("WHISPER_COMPUTE_TYPE", "int8")
+WHISPER_MODEL_DIR = os.getenv("WHISPER_MODEL_DIR", "")  # where weights are cached; default is the Hugging Face cache
+WHISPER_MAX_SECONDS = int(os.getenv("WHISPER_MAX_SECONDS", 300))  # the browser sends 16 kHz mono WAV: ~32 KB per second
+WHISPER_MAX_BYTES = WHISPER_MAX_SECONDS * 32000 + 1024 * 1024
+
 # --- Email ---------------------------------------------------------------------
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 EMAIL_HOST = os.getenv("EMAIL_HOST", "")

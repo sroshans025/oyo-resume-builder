@@ -125,6 +125,10 @@ class StarRequestSerializer(serializers.Serializer):
     notes = serializers.CharField(max_length=4000)
 
 
+class TranscribeSerializer(serializers.Serializer):
+    audio = serializers.FileField(allow_empty_file=False)
+
+
 class PortfolioProjectSerializer(serializers.ModelSerializer):
     link_verification = serializers.SerializerMethodField()
 

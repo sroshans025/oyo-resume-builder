@@ -1,10 +1,13 @@
+from django.conf import settings
 from django.db import transaction
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, serializers, status, viewsets
-from rest_framework.decorators import action, api_view, throttle_classes
+from rest_framework.decorators import action, api_view, parser_classes, throttle_classes
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 
 from apps.core.common import AIThrottle, OwnedViewSetMixin, audit
+from apps.core.exceptions import ServiceUnavailable
 from apps.intelligence import jobmatch, lexicon
 from apps.intelligence.ai import offline
 from apps.intelligence.ai import schemas as S
@@ -14,6 +17,7 @@ from apps.intelligence.models import AnalysisReport, JobDescription
 from apps.resumes import content as C
 from apps.resumes.models import Resume
 
+from . import transcribe
 from .models import AnswerDraft, InterviewQuestion, InterviewSession, LearningPlan, LearningPlanItem, PortfolioProject
 from .rubric import score_answer
 from .serializers import (
@@ -27,6 +31,7 @@ from .serializers import (
     PortfolioProjectSerializer,
     SessionCreateSerializer,
     StarRequestSerializer,
+    TranscribeSerializer,
 )
 
 
@@ -196,6 +201,47 @@ def star_outline(request):
             fenced={"user_notes": d["notes"]},
         )
     )
+
+@extend_schema(
+    methods=["GET"],
+    responses={200: {"type": "object", "properties": {"available": {"type": "boolean"}}}},
+    summary="Is speech-to-text available?",
+)
+@extend_schema(
+    methods=["POST"],
+    request={"multipart/form-data": TranscribeSerializer},
+    responses={200: {"type": "object", "properties": {"text": {"type": "string"}}}},
+    summary="Transcribe a spoken answer (local Whisper). The audio is not stored.",
+)
+@api_view(["GET", "POST"])
+@parser_classes([MultiPartParser])
+@throttle_classes([AIThrottle])
+def transcribe_answer(request):
+    if request.method == "GET":
+        ready = transcribe.available()
+        if ready:
+            transcribe.warm_up()
+        return Response(
+            {
+                "available": ready,
+                "model": settings.WHISPER_MODEL,
+                "max_seconds": settings.WHISPER_MAX_SECONDS,
+            }
+        )
+    s = TranscribeSerializer(data=request.data)
+    s.is_valid(raise_exception=True)
+    audio = s.validated_data["audio"]
+    if audio.size > settings.WHISPER_MAX_BYTES:
+        raise serializers.ValidationError(
+            {"audio": f"That recording is too large (limit {settings.WHISPER_MAX_BYTES // (1024 * 1024)} MB)."}
+        )
+    try:
+        result = transcribe.transcribe(audio.read())
+    except transcribe.TranscriptionUnavailable as exc:
+        raise ServiceUnavailable(str(exc))
+    except transcribe.UnreadableAudio as exc:
+        raise serializers.ValidationError({"audio": str(exc)})
+    return Response(result)
 
 
 class PortfolioProjectViewSet(OwnedViewSetMixin, viewsets.ModelViewSet):

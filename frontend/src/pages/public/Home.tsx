@@ -158,7 +158,7 @@ function ExamplesStrip() {
 const PRINCIPLES = [
   ["Your facts, never invented", "Drafts are labelled and checked: numbers that aren't in your input become a visible placeholder, unfamiliar skills are flagged."],
   ["Private by default", "Files are stored privately behind short-lived signed links. Share only when you choose; revoke any time."],
-  ["Built in-house", "Scoring and parsing models are trained by Infyro from scratch — no third-party AI services, no downloaded models. Your data trains them only if you opt in."],
+  ["Built in-house", "Scoring and parsing models are trained by Infyro from scratch — no third-party AI services. (Spoken interview answers are transcribed on our servers with the open-source Whisper model; audio is never stored.) Your data trains them only if you opt in."],
   ["Scores that explain themselves", "Every score shows its formula and evidence. None of them promise interviews or offers."],
 ];
 

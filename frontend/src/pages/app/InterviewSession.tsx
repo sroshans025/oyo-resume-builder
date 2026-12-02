@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, History, Lightbulb, ListChecks, Plus, RefreshCw, Send, Star, Timer, Wand2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, History, Lightbulb, ListChecks, Mic, Plus, RefreshCw, Send, Square, Star, Timer, Wand2 } from "lucide-react";
 import { toast } from "sonner";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
+import { MicError, Recorder, micSupported } from "@/lib/recorder";
 import type { AIResult, Answer, InterviewSession as Session, Question } from "@/lib/types";
 import { cn, formatDateTime } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/Layout";
@@ -107,6 +108,9 @@ function QuestionPanel({ q, session, index, total, onPrev, onNext }: { q: Questi
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-xs text-muted">{words} words · ~{Math.max(1, Math.round(words / 140))} min spoken</span>
           <div className="ml-auto flex flex-wrap gap-2">
+            <MicButton disabled={submit.isPending}
+              onStart={() => { if (session.timed && !running && !started.current) { started.current = Date.now(); setElapsed(0); setRunning(true); } }}
+              onTranscript={(t) => setText((prev) => `${prev.trim() ? prev.trimEnd() + " " : ""}${t}`.slice(0, 6000))} />
             <Button variant="secondary" size="sm" icon={<ListChecks className="size-4" />} onClick={() => setStarOpen(true)}>STAR builder</Button>
             {q.attempts > 0 && <Button variant="ghost" size="sm" icon={<History className="size-4" />} onClick={() => setHistoryOpen(true)}>History ({q.attempts})</Button>}
             <Button size="sm" icon={<Send className="size-4" />} loading={submit.isPending} disabled={words < 3} onClick={() => submit.mutate()}>Get feedback</Button>
@@ -121,6 +125,71 @@ function QuestionPanel({ q, session, index, total, onPrev, onNext }: { q: Questi
       <StarBuilder open={starOpen} onOpenChange={setStarOpen} question={q.text} onUse={(t) => setText(t)} />
       <HistoryDrawer open={historyOpen} onOpenChange={setHistoryOpen} questionId={q.id} onUse={(t) => { setText(t); setHistoryOpen(false); }} />
     </section>
+  );
+}
+
+/** Record a spoken answer; the server transcribes it with a local Whisper model and the transcript lands in the editable answer box. */
+function MicButton({ onTranscript, onStart, disabled }: { onTranscript: (text: string) => void; onStart: () => void; disabled?: boolean }) {
+  const supported = micSupported();
+  const status = useQuery({ queryKey: ["transcribe-status"], queryFn: () => api.get<{ available: boolean; max_seconds: number }>("/interview/transcribe/"), staleTime: Infinity, enabled: supported });
+  const [phase, setPhase] = useState<"idle" | "recording" | "transcribing">("idle");
+  const [secs, setSecs] = useState(0);
+  const rec = useRef<Recorder | null>(null);
+  const maxSeconds = status.data?.max_seconds ?? 300;
+
+  useEffect(() => {
+    if (phase !== "recording") return;
+    const t0 = Date.now();
+    const t = window.setInterval(() => setSecs(Math.floor((Date.now() - t0) / 1000)), 250);
+    return () => window.clearInterval(t);
+  }, [phase]);
+  useEffect(() => () => rec.current?.cancel(), []); // leaving the page must switch the microphone off
+
+  const send = useMutation({
+    mutationFn: (wav: Blob) => { const f = new FormData(); f.append("audio", wav, "answer.wav"); return api.upload<{ text: string }>("/interview/transcribe/", f); },
+  });
+  const start = async () => {
+    try {
+      rec.current = await Recorder.start();
+      setSecs(0);
+      setPhase("recording");
+      onStart();
+    } catch (e) {
+      toast.error(e instanceof MicError ? e.message : "Couldn't start the microphone.");
+    }
+  };
+  const stop = async () => {
+    const r = rec.current;
+    if (!r) return;
+    rec.current = null;
+    setPhase("transcribing");
+    try {
+      const { text } = await send.mutateAsync(await r.stop());
+      if (text.trim()) { onTranscript(text.trim()); toast.success("Transcript added to your answer. Edit it, then get feedback."); }
+      else toast.info("We didn't catch any speech. Check your microphone and try again.");
+    } catch (e) {
+      toast.error(e instanceof ApiError ? (e.field("audio") ?? e.message) : e instanceof Error ? e.message : "Couldn't transcribe that recording.");
+    } finally { setPhase("idle"); }
+  };
+  const stopRef = useRef(stop);
+  stopRef.current = stop;
+  useEffect(() => { if (phase === "recording" && secs >= maxSeconds) void stopRef.current(); }, [phase, secs, maxSeconds]);
+
+  if (!supported || status.data?.available === false) return null;
+  const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+  return (
+    <>
+      {phase === "recording" ? (
+        <Button size="sm" variant="danger" icon={<Square className="size-3.5 fill-current" />} onClick={stop} aria-label={`Stop recording, ${clock} so far`}>
+          <span className="size-2 animate-pulse rounded-full bg-white" aria-hidden /> Stop · <span className="tabular-nums">{clock}</span>
+        </Button>
+      ) : (
+        <Button size="sm" variant="secondary" icon={<Mic className="size-4" />} loading={phase === "transcribing"} disabled={disabled || phase === "transcribing"} onClick={start}>
+          {phase === "transcribing" ? "Transcribing…" : "Record answer"}
+        </Button>
+      )}
+      <span className="sr-only" role="status" aria-live="polite">{phase === "recording" ? "Recording" : phase === "transcribing" ? "Transcribing your answer" : ""}</span>
+    </>
   );
 }
 

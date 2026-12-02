@@ -20,7 +20,10 @@ RUN useradd --create-home --uid 10001 infyro \
     && chown -R infyro /data /app
 USER infyro
 
-ENV PRIVATE_MEDIA_ROOT=/data/private_media
+ENV PRIVATE_MEDIA_ROOT=/data/private_media     HF_HOME=/app/hf_cache     WHISPER_MODEL=base.en
+# Bake the Whisper weights into the image so the first spoken answer doesn't wait on a download.
+# (If the build has no network this is skipped and the model is fetched on first use instead.)
+RUN python -c "import os; from faster_whisper import download_model; download_model(os.environ['WHISPER_MODEL'])"     || echo "Whisper model not pre-downloaded"
 RUN DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput
 
 EXPOSE 8000

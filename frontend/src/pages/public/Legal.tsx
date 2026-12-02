@@ -18,7 +18,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
             <Section title="Assistant and models">
               AI Resume Builder uses no third-party AI services. Writing suggestions come from a built-in, template-based assistant on our servers (it does not generate free-form text),
               and resume parsing, job matching and interview scoring may use models that Infyro trains in-house, from scratch, without
-              downloaded or pretrained weights. We log operational metadata (feature, engine, timing, sizes) but not your content.
+              downloaded or pretrained weights. The one exception is speech-to-text: if you record a spoken interview answer, it is transcribed on our servers by OpenAI’s open-source Whisper model (no audio is sent to any third party). The recording is processed in memory and discarded; only the transcript you then choose to submit is saved. We log operational metadata (feature, engine, timing, sizes) but not your content.
             </Section>
             <Section title="Model improvement (opt-in)">
               Your content is never used to train models unless you turn on “Contribute to model improvement” in Settings → Privacy (off by
