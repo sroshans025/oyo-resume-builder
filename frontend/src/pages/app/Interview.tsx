@@ -56,14 +56,21 @@ export default function Interview() {
 
 function NewSession({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const jds = useQuery({ queryKey: ["jds"], queryFn: () => api.get<Paginated<JobDescription>>("/job-descriptions/?page_size=100"), enabled: open });
   const resumes = useQuery({ queryKey: ["resumes", "active", ""], queryFn: () => api.get<Paginated<ResumeSummary>>("/resumes/?page_size=100"), enabled: open });
+  const samples = useQuery({ queryKey: ["jd-samples"], queryFn: () => api.get<{ slug: string; title: string; company: string; field: string }[]>("/job-descriptions/samples/"), enabled: open });
   const [f, setF] = useState({ title: "", target_role: "", job_description: "", resume: "", mode: "practice", timed: false, seconds_per_question: 120, question_count: 8 });
   const create = useMutation({
-    mutationFn: () => api.post<InterviewSession>("/interview-sessions/", {
-      ...f, title: f.title || `${f.target_role || "Interview"} practice`, job_description: f.job_description ? Number(f.job_description) : null, resume: f.resume ? Number(f.resume) : null,
-    }),
-    onSuccess: (s) => { onOpenChange(false); navigate(`/app/interview/${s.id}`); },
+    mutationFn: async () => {
+      // "sample:<slug>" saves a copy of a built-in job description first.
+      let jdId = f.job_description;
+      if (jdId.startsWith("sample:")) jdId = String((await api.post<JobDescription>("/job-descriptions/add-sample/", { slug: jdId.slice(7) })).id);
+      return api.post<InterviewSession>("/interview-sessions/", {
+        ...f, title: f.title || `${f.target_role || "Interview"} practice`, job_description: jdId ? Number(jdId) : null, resume: f.resume ? Number(f.resume) : null,
+      });
+    },
+    onSuccess: (s) => { qc.invalidateQueries({ queryKey: ["jds"] }); onOpenChange(false); navigate(`/app/interview/${s.id}`); },
   });
   return (
     <Dialog open={open} onOpenChange={onOpenChange} title="New practice session" size="lg"
@@ -71,7 +78,7 @@ function NewSession({ open, onOpenChange }: { open: boolean; onOpenChange: (v: b
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Target role">{(id) => <Input id={id} value={f.target_role} onChange={(e) => setF({ ...f, target_role: e.target.value })} />}</Field>
         <Field label="Session name (optional)">{(id) => <Input id={id} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />}</Field>
-        <Field label="Job description" hint="Technical questions come from its requirements.">{(id) => <Select id={id} value={f.job_description} onChange={(e) => { const jd = jds.data?.results.find((j) => String(j.id) === e.target.value); setF({ ...f, job_description: e.target.value, target_role: f.target_role || jd?.display_title || "" }); }}><option value="">None — general questions</option>{jds.data?.results.map((j) => <option key={j.id} value={j.id}>{j.display_title}</option>)}</Select>}</Field>
+        <Field label="Job description" hint="Pick your own, or a sample role. Technical questions come from its requirements.">{(id) => <Select id={id} value={f.job_description} onChange={(e) => { const v = e.target.value; const jd = jds.data?.results.find((j) => String(j.id) === v); const sm = samples.data?.find((j) => `sample:${j.slug}` === v); setF({ ...f, job_description: v, target_role: f.target_role || jd?.display_title || sm?.title || "" }); }}><option value="">None — general questions</option>{!!jds.data?.results.length && <optgroup label="Your saved jobs">{jds.data.results.map((j) => <option key={j.id} value={j.id}>{j.display_title}</option>)}</optgroup>}{!!samples.data?.length && <optgroup label="Sample roles">{samples.data.map((j) => <option key={j.slug} value={`sample:${j.slug}`}>{j.title} · {j.field}</option>)}</optgroup>}</Select>}</Field>
         <Field label="Resume" hint="Role questions probe your own projects.">{(id) => <Select id={id} value={f.resume} onChange={(e) => setF({ ...f, resume: e.target.value })}><option value="">None</option>{resumes.data?.results.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}</Select>}</Field>
         <Field label="Number of questions">{(id) => <Select id={id} value={f.question_count} onChange={(e) => setF({ ...f, question_count: Number(e.target.value) })}>{[5, 8, 10, 12].map((n) => <option key={n} value={n}>{n}</option>)}</Select>}</Field>
         <Field label="Mode">{(id) => <Select id={id} value={f.mode} onChange={(e) => setF({ ...f, mode: e.target.value })}><option value="practice">Practice — see questions, answer any order</option><option value="mock">Mock interview — one at a time</option></Select>}</Field>

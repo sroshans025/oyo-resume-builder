@@ -3,6 +3,8 @@
 ## 2.0.0
 
 ### Added
+- **One-page resumes.** The preview, print view, PDF and Word export all shrink the text (down to 60%, then compact spacing)
+  until the resume fits a single page, so what you see is what you export.
 - **Spoken interview answers.** A *Record answer* button in interview practice records from the microphone and transcribes it
   with OpenAI's open-source Whisper model (faster-whisper), run on the server: no audio leaves it, none is stored, and the
   transcript lands in the editable answer box before feedback. Configure with `WHISPER_*` settings; the first use downloads the model.

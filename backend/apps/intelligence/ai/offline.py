@@ -610,55 +610,113 @@ BEHAVIORAL_BANK = [
 
 
 def interview_questions(
-    role: str, requirements: list[str], responsibilities: list[str], projects: list[str], count: int = 8
+    role: str,
+    requirements: list[str],
+    responsibilities: list[str],
+    projects: list[str],
+    count: int = 8,
+    exclude: set[str] | None = None,
 ) -> S.QuestionsOut:
+    """Interviewer-style questions: skill-specific, craft questions for the role family, resume probes,
+    responsibilities, situational/behavioural and closing. `exclude` holds texts already asked."""
+    from apps.career import question_bank as B
+
+    seen = {t.strip().lower() for t in (exclude or set())}
+    level = B.seniority(role)
+    family = B.detect_family(role, requirements)
+    fam = B.FAMILIES.get(family or "", {"technical": [], "role": []})
+
+    def make(category, text, why, follow_ups):
+        return S.InterviewQuestion(category=category, text=text[:400], why=why[:300], follow_ups=follow_ups[:3])
+
+    def take(pool, category, n, fmt=None):
+        out = []
+        for text, why, fu in pool:
+            if len(out) >= n:
+                break
+            if fmt:
+                text, why, fu = text.format(**fmt), why.format(**fmt), [f.format(**fmt) for f in fu]
+            if text.strip().lower() in seen:
+                continue
+            seen.add(text.strip().lower())
+            out.append(make(category, text, why, fu))
+        return out
+
+    # Budget by share of the session; every part falls back to the next so counts are always met.
+    n_skill = min(len(requirements), max(1, round(count * 0.3))) if requirements else 0
+    n_craft = max(1, round(count * 0.2))
+    n_role = max(1, round(count * 0.2))
     qs: list[S.InterviewQuestion] = []
-    n_tech = max(1, round(count * 0.4)) if requirements else 0
-    n_role = max(1, round(count * 0.25))
-    for skill in requirements[:n_tech]:
-        qs.append(
-            S.InterviewQuestion(
-                category="technical",
-                text=f"Walk me through a time you used {skill}. What problem were you solving and what trade-offs did you make?",
-                why=f"The job description lists {skill}.",
-                follow_ups=[f"What would you do differently with {skill} next time?"],
-            )
+
+    for i, skill in enumerate(requirements[:n_skill]):
+        template = B.SKILL_QUESTIONS[i % len(B.SKILL_QUESTIONS)]
+        qs += take([template], "technical", 1, {"skill": skill})
+    qs += take(fam["technical"] or B.GENERIC_TECHNICAL, "technical", n_craft)
+
+    qs += take([B.MOTIVATION[0]] if not exclude else [], "role", 1)  # opener, first in line for the role share
+    for resp in responsibilities:
+        if len([q for q in qs if q.category == "role"]) >= n_role - 1:
+            break
+        text = f"The role involves: “{resp.rstrip('.')[:160]}”. How have you done something similar, or how would you approach it?"
+        qs += take(
+            [
+                (
+                    text,
+                    "Taken from the responsibilities in the job description.",
+                    ["How would you measure success here?"],
+                )
+            ],
+            "role",
+            1,
         )
-    role_sources = [("resp", r) for r in responsibilities] + [("proj", p) for p in projects]
-    for kind, item in role_sources[:n_role]:
-        if kind == "resp":
-            qs.append(
-                S.InterviewQuestion(
-                    category="role",
-                    text=f"This role involves: “{item.rstrip('.')[:160]}”. How have you done something similar, or how would you approach it?",
-                    why="Taken from the responsibilities in the job description.",
-                    follow_ups=["How would you measure success here?"],
+    for proj in projects[:2]:
+        text = f"Your resume mentions “{proj[:120]}”. What was your exact contribution, and what was the result?"
+        qs += take(
+            [
+                (
+                    text,
+                    "Interviewers often probe resume claims.",
+                    ["What was the hardest part?", "What would you change?"],
                 )
-            )
-        else:
-            qs.append(
-                S.InterviewQuestion(
-                    category="role",
-                    text=f"On your resume you mention “{item[:120]}”. What was your exact contribution and the result?",
-                    why="Interviewers often probe resume claims.",
-                    follow_ups=["What was the hardest part?"],
-                )
-            )
-    for text, why in BEHAVIORAL_BANK:
+            ],
+            "role",
+            1,
+        )
+    qs += take(fam["role"], "role", 1)
+
+    behavioral = list(B.BEHAVIORAL)
+    if level == "senior":
+        behavioral = B.LEADERSHIP + behavioral
+    elif level == "junior":
+        behavioral = B.JUNIOR_EXTRA + behavioral
+    qs += take(B.SITUATIONAL[:2], "behavioral", 1)
+    qs += take(behavioral, "behavioral", max(0, count - len(qs) - 1))
+    # Still short (repeat use): draw from the remaining pools.
+    for pool, cat in (
+        (B.SITUATIONAL, "behavioral"),
+        (B.MOTIVATION, "role"),
+        (fam["technical"], "technical"),
+        (B.LEADERSHIP, "behavioral"),
+    ):
         if len(qs) >= count:
             break
-        qs.append(
-            S.InterviewQuestion(
-                category="behavioral", text=text, why=why, follow_ups=["What was the outcome, and how do you know?"]
-            )
-        )
-    if not qs:
-        qs.append(
-            S.InterviewQuestion(
-                category="behavioral", text=f"Why are you interested in {role or 'this role'}?", why="Common opener."
-            )
-        )
-    return S.QuestionsOut(questions=qs[: max(count, 1)])
+        qs += take(pool, cat, count - len(qs))
+    if len(qs) < count:
+        qs += take(B.CLOSING, "role", count - len(qs))
+    # Keep a balanced mix: at most 40% technical and 30% role-specific, the rest behavioural.
+    by = {c: [q for q in qs if q.category == c] for c in ("technical", "role", "behavioral")}
+    cap = {"technical": max(1, round(count * 0.4)), "role": max(1, round(count * 0.3))}
+    chosen = by["technical"][: cap["technical"]] + by["role"][: cap["role"]]
+    chosen += by["behavioral"][: max(0, count - len(chosen))]
+    spare = [q for q in qs if q not in chosen]
+    chosen += spare[: max(0, count - len(chosen))]
+    if not chosen:
+        chosen.append(make("behavioral", f"Why are you interested in {role or 'this role'}?", "Common opener.", []))
+    # Conventional order: opener (motivation) first, then role, technical, behavioural.
+    order = {"role": 0, "technical": 1, "behavioral": 2}
+    opener = next((q for q in chosen if "interested in this role" in q.text), None)
+    rest = sorted([q for q in chosen if q is not opener], key=lambda q: order[q.category])
+    return S.QuestionsOut(questions=(([opener] if opener else []) + rest)[: max(count, 1)])
 
 
 def star_outline(question: str, notes: str) -> S.StarOut:

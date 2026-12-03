@@ -3,16 +3,13 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** The mark: a white R on a blue tile whose leg is a yellow check — a resume that has been checked. */
+/** The mark: a resume with a wrench and a rising arrow. Transparent background; a lighter copy is used in the dark theme. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="15" fill="#1d3fb8" />
-      <g transform="translate(-3 0)" fill="none" strokeWidth="6.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M30 37l8.5 10L51 26" stroke="#ffc933" />
-        <path d="M21 47V17H33a9.5 9.5 0 0 1 0 19H21" stroke="#ffffff" />
-      </g>
-    </svg>
+    <>
+      <img src="/brand/logo-mark.png" alt="" aria-hidden="true" draggable={false} className={cn("object-contain dark:hidden", className)} />
+      <img src="/brand/logo-mark-dark.png" alt="" aria-hidden="true" draggable={false} className={cn("hidden object-contain dark:block", className)} />
+    </>
   );
 }
 
@@ -20,8 +17,8 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ className, to = "/", compact }: { className?: string; to?: string; compact?: boolean; variant?: "light" | "dark" }) {
   return (
     <Link to={to} className={cn("inline-flex shrink-0 items-center gap-2.5", className)} aria-label="AI Resume Builder — home">
-      <LogoMark className="size-8" />
-      {!compact && <span className="text-[17px] font-semibold leading-none tracking-[-0.02em] text-fg">AI Resume Builder</span>}
+      <LogoMark className="size-11" />
+      {!compact && <span className="text-[19px] font-semibold leading-none tracking-[-0.02em] text-fg">AI Resume Builder</span>}
     </Link>
   );
 }

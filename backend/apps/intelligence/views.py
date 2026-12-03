@@ -53,6 +53,33 @@ class JobDescriptionViewSet(OwnedViewSetMixin, viewsets.ModelViewSet):
         title = serializer.validated_data.get("title", inst.title)
         serializer.save(parsed=jobmatch.parse_job_description(text, title))
 
+    @extend_schema(summary="Built-in sample job descriptions (fictional companies) for trying the tools")
+    @action(detail=False, methods=["get"])
+    def samples(self, request):
+        from .sample_jobs import SAMPLE_JOBS
+
+        return Response([{k: j[k] for k in ("slug", "title", "company", "field")} for j in SAMPLE_JOBS])
+
+    @extend_schema(summary="Save a copy of a sample job description to your account")
+    @action(detail=False, methods=["post"], url_path="add-sample")
+    def add_sample(self, request):
+        from .sample_jobs import SAMPLE_BY_SLUG
+
+        sample = SAMPLE_BY_SLUG.get(str(request.data.get("slug", "")))
+        if sample is None:
+            return Response({"error": {"code": "not_found", "message": "Unknown sample job description."}}, status=404)
+        label = f"Sample — {sample['title']}"
+        jd = self.get_queryset().filter(title=label).first()  # reuse an earlier copy rather than duplicating
+        if jd is None:
+            jd = JobDescription.objects.create(
+                owner=request.user,
+                title=label,
+                company=sample["company"],
+                text=sample["text"],
+                parsed=jobmatch.parse_job_description(sample["text"], sample["title"]),
+            )
+        return Response(JobDescriptionSerializer(jd).data, status=201)
+
     @extend_schema(
         parameters=[OpenApiParameter("other", int, required=True)],
         summary="Compare skill emphasis with another saved JD",

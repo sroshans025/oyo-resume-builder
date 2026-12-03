@@ -78,7 +78,12 @@ class InterviewSessionViewSet(OwnedViewSetMixin, viewsets.ModelViewSet):
             "interview_questions",
             S.QuestionsOut,
             lambda: offline.interview_questions(
-                session.target_role, req_skills, parsed["responsibilities"], projects, count
+                session.target_role,
+                req_skills,
+                parsed["responsibilities"],
+                projects,
+                count,
+                exclude=set(session.questions.values_list("text", flat=True)),
             ),
             instructions=f"Target role: {session.target_role or 'not specified'}. Generate exactly {count} questions: a mix of technical, behavioral and role-specific.",
             fenced=fenced,
@@ -201,6 +206,7 @@ def star_outline(request):
             fenced={"user_notes": d["notes"]},
         )
     )
+
 
 @extend_schema(
     methods=["GET"],

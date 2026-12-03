@@ -10,6 +10,7 @@ is never lost when switching templates or design options.
 from __future__ import annotations
 
 import io
+import json
 import os
 from dataclasses import dataclass
 from functools import lru_cache
@@ -169,7 +170,72 @@ def _contact_markup(item: tuple[str, str | None]) -> str:
 
 
 # --- PDF --------------------------------------------------------------------------------
+FIT_FLOOR = 0.6
+FIT_STEP = 0.03
+
+
+def shrunk_style(style: dict, factor: float) -> dict:
+    """Style with the text scaled by `factor` (compact spacing once it shrinks a lot). Mirrors shrunkStyle() in ResumePreview.tsx."""
+    if factor >= 1:
+        return style
+    out = {**style, "font_scale": float(style.get("font_scale") or 1.0) * factor}
+    if factor < 0.88:
+        out["density"] = "compact"
+    return out
+
+
+def fit_one_page(content: dict, style: dict | None, title: str = "Resume") -> tuple[dict, bytes, int]:
+    """Shrink the text until the resume fits on one page. Returns (style used, PDF bytes, page count).
+
+    If it still spills at the smallest size, the smallest version is returned rather than unreadable text.
+    """
+    base = full_style(style)
+    key = (json.dumps(content, sort_keys=True, default=str), json.dumps(base, sort_keys=True, default=str), title)
+    if key in _FIT_CACHE:  # the same resume is often exported as PDF and Word back to back
+        return _FIT_CACHE[key]
+    result = _fit(content, base, title)
+    if len(_FIT_CACHE) >= 64:
+        _FIT_CACHE.pop(next(iter(_FIT_CACHE)))
+    _FIT_CACHE[key] = result
+    return result
+
+
+_FIT_CACHE: dict = {}
+
+
+def _fit(content: dict, base: dict, title: str) -> tuple[dict, bytes, int]:
+    steps = int(round((1.0 - FIT_FLOOR) / FIT_STEP))  # factor = 1 - k * FIT_STEP, k = 0..steps
+
+    def attempt(k: int):
+        used = shrunk_style(base, round(1.0 - k * FIT_STEP, 2) if k < steps else FIT_FLOOR)
+        data, pages = _render_pdf(content, used, title)
+        return used, data, pages
+
+    best = attempt(0)
+    if best[2] <= 1:
+        return best
+    smallest = attempt(steps)
+    if smallest[2] > 1:  # hopeless even at the floor: don't spend more renders
+        return smallest
+    # Binary search for the largest text size that still fits (about four renders, not fourteen).
+    lo, hi, best = 0, steps, smallest  # lo does not fit, hi fits
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        trial = attempt(mid)
+        if trial[2] <= 1:
+            hi, best = mid, trial
+        else:
+            lo = mid
+    return best
+
+
 def render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes, int]:
+    """PDF that always tries to fit on a single page."""
+    _, data, pages = fit_one_page(content, style, title)
+    return data, pages
+
+
+def _render_pdf(content: dict, style: dict, title: str = "Resume") -> tuple[bytes, int]:
     style = full_style(style)
     regular, bold, italic = resolve_font(style["font"])
     accent_hex = style["accent"]
@@ -393,7 +459,12 @@ def render_docx(content: dict, style: dict, title: str = "Resume") -> bytes:
     from docx.oxml.ns import qn
     from docx.shared import Mm, Pt, RGBColor
 
-    style = full_style(style)
+    # Word has no page count to measure, so reuse the size the PDF needed to fit one page.
+    requested = full_style(style)
+    style = fit_one_page(content, requested, title)[0]
+    shrank = style["font_scale"] != requested["font_scale"]
+    if shrank:  # leave Word a little slack: its line breaks differ slightly from the PDF's
+        style = shrunk_style(style, 0.97)
     m = metrics_for(style)
     accent_hex = style["accent"]
     accent = RGBColor.from_string(accent_hex.lstrip("#").upper())

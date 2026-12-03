@@ -38,6 +38,42 @@ export function withDefaults(style?: Partial<TemplateStyle> | null): TemplateSty
   return { ...DEFAULT_STYLE, ...(style ?? {}) } as TemplateStyle;
 }
 
+/** Smallest text scale the one-page fit will use before it lets the resume spill. */
+export const FIT_FLOOR = 0.6;
+const FIT_STEP = 0.03;
+
+/** Style with the text scaled by `factor` (and compact spacing once it shrinks a lot). Mirrors fit_style() in renderers.py. */
+export function shrunkStyle(style: TemplateStyle, factor: number): TemplateStyle {
+  if (factor >= 1) return style;
+  return { ...style, font_scale: (style.font_scale || 1) * factor, density: factor < 0.88 ? "compact" : style.density };
+}
+
+/**
+ * Keeps a resume on one page: shrinks the text step by step until the rendered
+ * document is no taller than `maxHeight` px. Attach `ref` to the element that wraps the document.
+ */
+export function useFitOnePage(content: ResumeContent, rawStyle: Partial<TemplateStyle> | undefined, maxHeight: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const base = withDefaults(rawStyle);
+  const [fit, setFit] = useState(1);
+  const seen = useRef<unknown[]>([]);
+  const styleKey = JSON.stringify(base);
+
+  useLayoutEffect(() => {
+    const inputs = [content, styleKey, maxHeight];
+    const changed = inputs.some((v, i) => v !== seen.current[i]);
+    seen.current = inputs;
+    if (changed && fit !== 1) {
+      setFit(1);
+      return;
+    }
+    const el = ref.current;
+    if (el && el.scrollHeight > maxHeight + 1 && fit > FIT_FLOOR) setFit(Math.max(FIT_FLOOR, +(fit - FIT_STEP).toFixed(2)));
+  }, [content, styleKey, maxHeight, fit]);
+
+  return { ref, style: shrunkStyle(base, fit), fit };
+}
+
 function mix(hex: string, other: string, t: number) {
   const a = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const b = [1, 3, 5].map((i) => parseInt(other.slice(i, i + 2), 16));
@@ -300,9 +336,10 @@ export function ScaledPreview({
 }) {
   const page = PAGE_SIZES[withDefaults(style).page_size] ?? PAGE_SIZES.a4;
   const wrap = useRef<HTMLDivElement>(null);
-  const doc = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const [height, setHeight] = useState<number>(page.h);
+  // Always one page: the text shrinks until the resume fits.
+  const { ref: doc, style: fitted } = useFitOnePage(content, style, page.h);
 
   useLayoutEffect(() => {
     const el = wrap.current;
@@ -320,7 +357,7 @@ export function ScaledPreview({
     const ro = new ResizeObserver(() => setHeight(Math.max(page.h, el.scrollHeight)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [page.h]);
+  }, [page.h, doc]);
 
   const pages = Math.max(1, Math.ceil((height - 2) / page.h));
   useEffect(() => {
@@ -335,7 +372,7 @@ export function ScaledPreview({
           style={{ width: page.w, minHeight: pages * page.h, transform: `scale(${scale})` }}
         >
           <div ref={doc}>
-            <ResumeDocument content={content} style={style} highlightKey={highlightKey} />
+            <ResumeDocument content={content} style={fitted} highlightKey={highlightKey} />
           </div>
           {showBreaks &&
             Array.from({ length: pages - 1 }).map((_, i) => (
