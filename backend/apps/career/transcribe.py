@@ -117,8 +117,7 @@ def read_wav(data: bytes) -> np.ndarray:
                 raise UnreadableAudio("Unsupported recording format. Please try recording again.")
             if w.getnframes() / SAMPLE_RATE > settings.WHISPER_MAX_SECONDS:
                 raise AudioTooLong(
-                    f"That recording is longer than {settings.WHISPER_MAX_SECONDS // 60} minutes. "
-                    "Try a shorter answer."
+                    f"That recording is longer than {settings.WHISPER_MAX_SECONDS // 60} minutes. Try a shorter answer."
                 )
             pcm = w.readframes(w.getnframes())
     except (wave.Error, EOFError) as exc:

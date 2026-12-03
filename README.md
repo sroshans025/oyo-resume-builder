@@ -110,7 +110,8 @@ For real email delivery set the `EMAIL_*` SMTP variables.
 - Guided sections: personal details (with per-resume privacy toggles), summary, experience, education, skills,
   projects, certifications, languages, awards, volunteering, publications, references and custom sections.
 - Drag-and-drop (and keyboard) section ordering; show/hide sections; add, remove and reorder entries.
-- Live, page-accurate preview with page-break markers and a page counter; debounced autosave with conflict detection
+- Live, page-accurate preview that keeps the resume to **one page** (the text shrinks to fit; preview, print, PDF
+  and Word all match), with page-break markers if it still spills; debounced autosave with conflict detection
   between tabs, plus Ctrl/⌘+S; edits are flushed if you leave the editor mid-debounce.
 - Start blank, from **9 profession-specific examples**, or by **importing** a PDF, Word file or **LinkedIn profile
   PDF** (More → Save to PDF), reviewed before anything is saved.
@@ -138,8 +139,8 @@ For real email delivery set the `EMAIL_*` SMTP variables.
 **Workspace**
 - Dashboard with quick actions, stats, recent resumes with completion, next steps, pipeline and deadlines.
 - ⌘K / Ctrl+K command palette for pages, resumes and actions; light, dark and system themes.
-- Cover letters, application tracker (board/list, reminders), interview practice (STAR builder, rubric), skill
-  planner, portfolio, document vault, account settings, data export and account deletion.
+- Cover letters, application tracker (board/list, reminders), interview practice (role-aware questions,
+  14 sample roles, spoken answers, STAR builder, rubric), skill planner, portfolio, document vault, account settings, data export and account deletion.
 
 ---
 

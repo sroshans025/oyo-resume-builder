@@ -5,7 +5,7 @@ const principles = [
   { icon: UserCheck, title: "You stay in control", text: "Suggestions are drafts. Nothing changes your resume until you review and accept it." },
   { icon: ShieldCheck, title: "Facts are never invented", text: "We don't add employers, degrees, tools, dates or metrics you didn't give us. Missing details become clear placeholders and questions." },
   { icon: Scale, title: "Scores are explained", text: "Every estimate shows the categories, evidence and formula behind it, and what it can't tell you." },
-  { icon: Cpu, title: "Models built in-house", text: "Infyro trains its own models from scratch on synthetic and opted-in data — no third-party AI services. A model is used only after it beats the rules on held-out tests, and every report shows whether a model or the rules scored it." },
+  { icon: Cpu, title: "Models built in-house", text: "Infyro trains its own models from scratch on synthetic and opted-in data — no third-party AI services. A model is used only after it beats the rules on held-out tests, and every report shows whether a model or the rules scored it. The one exception is speech-to-text: spoken interview answers are transcribed on our own servers with the open-source Whisper model, and audio is never stored." },
   { icon: Compass, title: "Gaps are not judgements", text: "A missing keyword isn't proof you lack a skill. We ask you to verify, and help you plan learning separately from resume claims." },
 ];
 
